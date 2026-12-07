@@ -274,3 +274,17 @@ body.starry{background:transparent}
 
 /* the not-found page */
 @media(max-width:820px){.notfound .more{display:table;margin:0 auto}}
+
+/* the trailer: the poster in the Screens pictures' frame, with the pixel play mark in the sky above the children;
+   a click puts YouTube's player in the same box */
+.trailer{background:var(--night2)}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.facade{position:absolute;inset:0;display:block;cursor:pointer}
+.facade img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.playmark{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:clamp(56px,8.5%,96px);aspect-ratio:1;border-radius:50%;background:#05070dd9;border:3px solid var(--ember);display:grid;place-items:center;color:var(--cream);transition:color .15s,border-color .15s}
+.playmark svg{display:block;width:46%;height:auto;fill:currentColor;shape-rendering:crispEdges}
+.facade:hover .playmark,.facade:focus-visible .playmark{color:var(--ember);border-color:var(--cream)}
+.facade:focus-visible{outline:2px solid var(--cream);outline-offset:-5px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.trailer .more{display:table;margin:22px auto 0}
+@media(prefers-reduced-motion:reduce){.playmark{transition:none}}

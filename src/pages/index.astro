@@ -4,11 +4,31 @@ import NightSky from '../components/NightSky.astro';
 import { getPosts, shortDate, isoDate, postUrl } from '../lib/news';
 
 const latest = (await getPosts()).slice(0, 3);
+
+const trailerVideo = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'One Flame Game Trailer',
+  description: 'Two children. One fire. A whole ice age to cross.',
+  thumbnailUrl: ['https://oneflamegame.com/img/trailer-poster.png'],
+  uploadDate: '2026-12-07T05:25:25-08:00',
+  duration: 'PT1M3S',
+  embedUrl: 'https://www.youtube.com/embed/NBwTuVSLOwc',
+};
 ---
 <Base title="One Flame" description="Two children. One fire. A whole ice age to cross." home>
 
 <header class="hero"><NightSky /><div><picture><source srcset="/img/title-art.png" media="(prefers-reduced-motion: reduce)"><img src="/img/title-art-animated.gif" alt="One Flame: two children with a torch on a snowfield at night, mountains and a smoking volcano behind" width="1024" height="636"></picture>
 <p class="tag">Two children. One fire. A whole ice age to cross.</p><p class="cue">SCROLL<b>&#9660;</b></p></div></header>
+
+<section class="trailer" id="trailer"><div class="wrap">
+<h2>The trailer</h2>
+<div class="player">
+<a class="facade" href="https://www.youtube.com/watch?v=NBwTuVSLOwc" data-video="NBwTuVSLOwc" aria-label="Play the One Flame trailer"><img src="/img/trailer-poster.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="playmark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2h1v1H5zM5 3h2v1H5zM5 4h4v1H5zM5 5h6v1H5zM5 6h7v1H5zM5 7h9v1H5zM5 8h9v1H5zM5 9h7v1H5zM5 10h6v1H5zM5 11h4v1H5zM5 12h2v1H5zM5 13h1v1H5z"/></svg></span></a>
+</div>
+<a class="more" href="https://www.youtube.com/watch?v=NBwTuVSLOwc" target="_blank" rel="noopener">WATCH ON YOUTUBE &#8594;</a>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(trailerVideo)} />
+</div></section>
 
 <section class="tale" id="tale"><div class="wrap"><div>
 <h2>The tale</h2>
@@ -78,5 +98,49 @@ const latest = (await getPosts()).slice(0, 3);
 <a class="more" href="/news/">ALL NEWS &#8594;</a>
 </div></section>
 )}
+
+<script>
+  // The trailer: the poster is a link to the video's YouTube page. A plain click plays it here instead,
+  // in YouTube's privacy-enhanced player, which loads only then. Set up on every page change,
+  // since the client-side router swaps in a new page without reloading.
+  const PLAYER_ORIGIN = 'https://www.youtube-nocookie.com';
+  const music = () => document.getElementById('music') as HTMLAudioElement | null;
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLAnchorElement>('.facade').forEach((facade) => {
+      if (facade.dataset.ready) return;
+      facade.dataset.ready = 'yes';
+      facade.addEventListener('click', (event) => {
+        // With Ctrl, Cmd, Shift or Alt held, the browser follows the link as usual.
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const audio = music();
+        if (audio && !audio.paused) audio.pause();
+        const query = `?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+        const player = document.createElement('iframe');
+        player.src = `${PLAYER_ORIGIN}/embed/${facade.dataset.video}${query}`;
+        player.title = 'One Flame trailer';
+        player.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        player.setAttribute('allowfullscreen', '');
+        player.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        player.width = '1920';
+        player.height = '1080';
+        facade.replaceWith(player);
+        player.focus();
+      });
+    });
+
+    // The music and the trailer never play at once: when the music starts, the trailer pauses.
+    // The music is kept across page changes, so this is set up on it only once.
+    const audio = music();
+    if (audio && !audio.dataset.trailer) {
+      audio.dataset.trailer = 'yes';
+      audio.addEventListener('play', () => {
+        const player = document.querySelector<HTMLIFrameElement>('.player iframe');
+        player?.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', PLAYER_ORIGIN);
+      });
+    }
+  });
+</script>
 
 </Base>
