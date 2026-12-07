@@ -1,6 +1,6 @@
 {
   "title": "Privacy",
-  "updated": "Last updated November 26, 2026.",
+  "updated": "Last updated December 7, 2026.",
   "intro": "OneFlameGame.com is the website for One Flame, an independent game by Rance9 LLC. We built this site and the game to collect as little as possible. This page explains what is collected, by whom, and why.",
   "sections": [
     {
@@ -53,9 +53,16 @@
       "items": []
     },
     {
+      "head": "The trailer",
+      "paragraphs": [
+        "The One Flame trailer on our main page is played by YouTube, a Google service. Nothing is loaded from YouTube until you press play. When you do, the player opens in YouTube's privacy-enhanced mode; YouTube receives your IP address and details about your browser and device, and may store information in your browser, under Google's Privacy Policy. The rest of the site works the same if you never press play."
+      ],
+      "items": []
+    },
+    {
       "head": "Cookies",
       "paragraphs": [
-        "This site does not set cookies. Our own pages and our analytics use no cookies or similar tracking technologies."
+        "This site does not set cookies. Our own pages and our analytics use no cookies or similar tracking technologies. The one exception is the trailer: once you press play, YouTube may store information in your browser, as described above."
       ],
       "items": []
     },
