@@ -317,12 +317,18 @@ body.starry{background:transparent}
 /* Silkscreen has no Russian letters: Cyrillic in Silkscreen texts shows in Pixelify Sans, at Silkscreen's apparent size */
 @font-face{font-family:'Silkscreen';font-style:normal;font-display:swap;font-weight:400;size-adjust:98%;src:url(../../node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-500-normal.woff2) format('woff2'),url(../../node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-500-normal.woff) format('woff');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
+/* the translated App Store badges keep the English badge's height, at their own width, never stretched */
+.store.asw.native .as{width:100%;transform:none}
+
 /* on the translated Terms and Privacy pages, the English text is marked as English without changing its layout */
 .in-english{display:contents}
 /* the cart box's words are longest in French and German: in those languages only, the gap between the cartridge
    and the words is narrowed just enough to keep them on one line, 6px or more inside the border, at every width */
 html[lang="fr"] .stores .cart{gap:calc(13px * var(--k))}
 html[lang="de"] .stores .cart{gap:calc(9.3px * var(--k))}
+
+/* on Japanese pages, the small top line in the two boxes shows its characters 10px tall (DotGothic16 is drawn at 115%) */
+html[lang="ja"] .rom small{font-size:calc(10px / 1.15)}
 /* On the narrowest phones (under 350px) the menu bar's side margins and the space beside the logo narrow to 10px,
    so the logo, the language button, the music button and the menu button all fit at their own sizes. */
 @media(max-width:349px){nav{padding-left:10px;padding-right:10px;gap:10px}}

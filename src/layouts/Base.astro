@@ -6,6 +6,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/site.css';
+import japaneseFonts from '../styles/fonts-ja.css?url';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import NightSky from '../components/NightSky.astro';
@@ -88,6 +89,7 @@ const firstVisit = lang === 'en' && canonical;
 <meta property="og:image" content={imageUrl}>
 <meta property="og:image:alt" content={imageAlt ?? t(lang, 'home.title_alt')}>
 <meta name="twitter:card" content="summary_large_image">
+{lang === 'ja' && <link rel="stylesheet" href={japaneseFonts}>}
 <ClientRouter />
 {beaconToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beaconToken, spa: true })}></script>}
 </head>

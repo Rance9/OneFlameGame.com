@@ -70,5 +70,12 @@ const ENGLISH_BADGES = {
 
 /** The store badges: each company's own badge in each language, used exactly as supplied. */
 export const BADGES: Record<Lang, { apple: Badge; google: Badge }> = {
-  en: ENGLISH_BADGES, es: ENGLISH_BADGES, fr: ENGLISH_BADGES, de: ENGLISH_BADGES, it: ENGLISH_BADGES, 'pt-br': ENGLISH_BADGES, ru: ENGLISH_BADGES, ja: ENGLISH_BADGES,
+  en: ENGLISH_BADGES,
+  es: { apple: { src: '/img/appstore-badge-black-es.svg', alt: 'Descárgalo en el App Store', ratio: 119.66407 / 40 }, google: { src: '/img/googleplay-badge-es.png', alt: 'Descargar en Google Play' } },
+  fr: { apple: { src: '/img/appstore-badge-black-fr.svg', alt: 'Télécharger dans l’App Store', ratio: 126.50751 / 40 }, google: { src: '/img/googleplay-badge-fr.png', alt: 'Disponible sur Google Play' } },
+  de: { apple: { src: '/img/appstore-badge-black-de.svg', alt: 'Laden im App Store', ratio: 119.66407 / 40 }, google: { src: '/img/googleplay-badge-de.png', alt: 'Jetzt bei Google Play' } },
+  it: { apple: { src: '/img/appstore-badge-black-it.svg', alt: 'Scarica su App Store', ratio: 119.66407 / 40 }, google: { src: '/img/googleplay-badge-it.png', alt: 'Disponibile su Google Play' } },
+  'pt-br': { apple: { src: '/img/appstore-badge-black-pt-br.svg', alt: 'Baixar na App Store', ratio: 119.66407 / 40 }, google: { src: '/img/googleplay-badge-pt-br.png', alt: 'Disponível no Google Play' } },
+  ru: { apple: { src: '/img/appstore-badge-black-ru.svg', alt: 'Загрузите в App Store', ratio: 119.66407 / 40 }, google: { src: '/img/googleplay-badge-ru.png', alt: 'Скачать из Google Play' } },
+  ja: { apple: { src: '/img/appstore-badge-black-ja.svg', alt: 'App Storeからダウンロード', ratio: 108.85157 / 40 }, google: { src: '/img/googleplay-badge-ja.png', alt: 'Google Play で手に入れよう' } },
 };
