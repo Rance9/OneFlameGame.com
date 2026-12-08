@@ -13,6 +13,14 @@ public_folder: /news
 output:
   omit_empty_optional_fields: true
 
+# The news in eight languages: each language's posts sit in its own folder, src/content/news/<locale>/.
+# A new post starts in English only; translations can be added to it later, one language at a time.
+i18n:
+  structure: multiple_folders
+  locales: [en, es, fr, de, it, pt-br, ru, ja]
+  default_locale: en
+  initial_locales: default
+
 collections:
   - name: news
     label: News
@@ -21,6 +29,7 @@ collections:
     folder: src/content/news
     extension: md
     format: frontmatter
+    i18n: true
     create: true
     delete: true
     slug: '{{slug}}'
@@ -47,37 +56,45 @@ collections:
       - name: title
         label: Title
         widget: string
+        i18n: true
       - name: date
         label: Date
         widget: datetime
         type: date
         format: YYYY-MM-DD
         default: '{{now}}'
+        i18n: duplicate
       - name: summary
         label: Summary
         widget: text
+        i18n: true
         hint: One or two sentences for the cards on the main page and the News page.
       - name: cover
         label: Cover picture
         widget: image
+        i18n: duplicate
         hint: Shown on the cards and at the top of the post.
       - name: coverAlt
         label: Cover picture description
         widget: string
+        i18n: true
         hint: What the cover picture shows, for people who can't see it.
       - name: coverCaption
         label: Cover caption
         widget: string
+        i18n: true
         required: false
         hint: Optional. Shown under the cover picture on the post.
       - name: draft
         label: Draft
         widget: boolean
+        i18n: duplicate
         default: true
         hint: Drafts show on localhost only. Turn this off to publish the post.
       - name: body
         label: Body
         widget: richtext
+        i18n: true
         format: html
         # No heading 1: the post title is the page's heading 1.
         buttons: [bold, italic, strikethrough, code, link, heading-two, heading-three, heading-four, heading-five, heading-six, quote, bulleted-list, numbered-list, align]
