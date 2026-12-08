@@ -1,0 +1,1443 @@
+{
+ "languages": [
+  {
+   "folder": "en",
+   "hreflang": "en",
+   "htmlLang": "en",
+   "ogLocale": "en_US",
+   "code": "EN",
+   "name": "English"
+  },
+  {
+   "folder": "es",
+   "hreflang": "es",
+   "htmlLang": "es",
+   "ogLocale": "es_LA",
+   "code": "ES",
+   "name": "Español"
+  },
+  {
+   "folder": "fr",
+   "hreflang": "fr",
+   "htmlLang": "fr",
+   "ogLocale": "fr_FR",
+   "code": "FR",
+   "name": "Français"
+  },
+  {
+   "folder": "de",
+   "hreflang": "de",
+   "htmlLang": "de",
+   "ogLocale": "de_DE",
+   "code": "DE",
+   "name": "Deutsch"
+  },
+  {
+   "folder": "it",
+   "hreflang": "it",
+   "htmlLang": "it",
+   "ogLocale": "it_IT",
+   "code": "IT",
+   "name": "Italiano"
+  },
+  {
+   "folder": "pt-br",
+   "hreflang": "pt-BR",
+   "htmlLang": "pt-BR",
+   "ogLocale": "pt_BR",
+   "code": "PT",
+   "name": "Português"
+  },
+  {
+   "folder": "ru",
+   "hreflang": "ru",
+   "htmlLang": "ru",
+   "ogLocale": "ru_RU",
+   "code": "RU",
+   "name": "Русский"
+  },
+  {
+   "folder": "ja",
+   "hreflang": "ja",
+   "htmlLang": "ja",
+   "ogLocale": "ja_JP",
+   "code": "JA",
+   "name": "日本語"
+  }
+ ],
+ "strings": {
+  "nav.tale": {
+   "en": "The tale",
+   "es": "La historia",
+   "fr": "L'histoire",
+   "de": "Die Geschichte",
+   "it": "La storia",
+   "pt-br": "A história",
+   "ru": "История",
+   "ja": "物語"
+  },
+  "nav.play": {
+   "en": "How it plays",
+   "es": "Cómo se juega",
+   "fr": "Comment jouer",
+   "de": "Spielprinzip",
+   "it": "Come si gioca",
+   "pt-br": "Como se joga",
+   "ru": "Как играть",
+   "ja": "遊び方"
+  },
+  "nav.screens": {
+   "en": "Screens",
+   "es": "Imágenes",
+   "fr": "Captures",
+   "de": "Screenshots",
+   "it": "Immagini",
+   "pt-br": "Imagens",
+   "ru": "Скриншоты",
+   "ja": "画面"
+  },
+  "nav.where": {
+   "en": "Where to play",
+   "es": "Dónde jugar",
+   "fr": "Où jouer",
+   "de": "Wo spielen",
+   "it": "Dove giocare",
+   "pt-br": "Onde jogar",
+   "ru": "Где играть",
+   "ja": "遊べる場所"
+  },
+  "nav.home": {
+   "en": "Home",
+   "es": "Inicio",
+   "fr": "Accueil",
+   "de": "Start",
+   "it": "Home",
+   "pt-br": "Início",
+   "ru": "Главная",
+   "ja": "ホーム"
+  },
+  "nav.news": {
+   "en": "News",
+   "es": "Noticias",
+   "fr": "Actualités",
+   "de": "News",
+   "it": "Notizie",
+   "pt-br": "Notícias",
+   "ru": "Новости",
+   "ja": "ニュース"
+  },
+  "nav.rance9": {
+   "en": "Rance9",
+   "es": "Rance9",
+   "fr": "Rance9",
+   "de": "Rance9",
+   "it": "Rance9",
+   "pt-br": "Rance9",
+   "ru": "Rance9",
+   "ja": "Rance9"
+  },
+  "nav.menu": {
+   "en": "Menu",
+   "es": "Menú",
+   "fr": "Menu",
+   "de": "Menü",
+   "it": "Menu",
+   "pt-br": "Menu",
+   "ru": "Меню",
+   "ja": "メニュー"
+  },
+  "nav.music.play": {
+   "en": "Play the music",
+   "es": "Reproducir la música",
+   "fr": "Lancer la musique",
+   "de": "Musik abspielen",
+   "it": "Riproduci la musica",
+   "pt-br": "Tocar a música",
+   "ru": "Включить музыку",
+   "ja": "音楽を再生"
+  },
+  "nav.music.pause": {
+   "en": "Pause the music",
+   "es": "Pausar la música",
+   "fr": "Mettre la musique en pause",
+   "de": "Musik pausieren",
+   "it": "Metti in pausa la musica",
+   "pt-br": "Pausar a música",
+   "ru": "Приостановить музыку",
+   "ja": "音楽を一時停止"
+  },
+  "nav.language": {
+   "en": "Language",
+   "es": "Idioma",
+   "fr": "Langue",
+   "de": "Sprache",
+   "it": "Lingua",
+   "pt-br": "Idioma",
+   "ru": "Язык",
+   "ja": "言語"
+  },
+  "footer.news": {
+   "en": "NEWS",
+   "es": "NOTICIAS",
+   "fr": "ACTUALITÉS",
+   "de": "NEWS",
+   "it": "NOTIZIE",
+   "pt-br": "NOTÍCIAS",
+   "ru": "НОВОСТИ",
+   "ja": "ニュース"
+  },
+  "footer.terms": {
+   "en": "TERMS",
+   "es": "TÉRMINOS",
+   "fr": "CONDITIONS",
+   "de": "BEDINGUNGEN",
+   "it": "TERMINI",
+   "pt-br": "TERMOS",
+   "ru": "УСЛОВИЯ",
+   "ja": "利用規約"
+  },
+  "footer.privacy": {
+   "en": "PRIVACY",
+   "es": "PRIVACIDAD",
+   "fr": "CONFIDENTIALITÉ",
+   "de": "DATENSCHUTZ",
+   "it": "PRIVACY",
+   "pt-br": "PRIVACIDADE",
+   "ru": "КОНФИДЕНЦИАЛЬНОСТЬ",
+   "ja": "プライバシー"
+  },
+  "footer.top": {
+   "en": "BACK TO TOP ↑",
+   "es": "VOLVER ARRIBA ↑",
+   "fr": "HAUT DE PAGE ↑",
+   "de": "NACH OBEN ↑",
+   "it": "TORNA SU ↑",
+   "pt-br": "VOLTAR AO TOPO ↑",
+   "ru": "НАВЕРХ ↑",
+   "ja": "ページの先頭へ ↑"
+  },
+  "footer.indie": {
+   "en": "One Flame is an independent game by Rance9. It is not affiliated with, endorsed by, sponsored by or licensed by Nintendo.",
+   "es": "One Flame es un juego independiente de Rance9. No está afiliado a Nintendo ni respaldado, patrocinado o autorizado por Nintendo.",
+   "fr": "One Flame est un jeu indépendant de Rance9. Il n'est ni affilié à Nintendo, ni approuvé, parrainé ou sous licence de Nintendo.",
+   "de": "One Flame ist ein unabhängiges Spiel von Rance9. Es steht in keiner Verbindung zu Nintendo und wird von Nintendo weder unterstützt noch gesponsert oder lizenziert.",
+   "it": "One Flame è un gioco indipendente di Rance9. Non è affiliato, approvato, sponsorizzato né concesso in licenza da Nintendo.",
+   "pt-br": "One Flame é um jogo independente da Rance9. Não é afiliado, endossado, patrocinado nem licenciado pela Nintendo.",
+   "ru": "One Flame — независимая игра от Rance9. Она не связана с Nintendo и не одобрена, не спонсирована и не лицензирована Nintendo.",
+   "ja": "One Flame は Rance9 によるインディーゲームです。任天堂とは関係がなく、任天堂による承認、後援、ライセンスを受けたものではありません。"
+  },
+  "footer.marks": {
+   "en": "Nintendo, NES and NES Classic Edition are trademarks of Nintendo. All other trademarks are the property of their respective owners.",
+   "es": "Nintendo, NES y NES Classic Edition son marcas comerciales de Nintendo. Todas las demás marcas comerciales pertenecen a sus respectivos propietarios.",
+   "fr": "Nintendo, NES et NES Classic Edition sont des marques de Nintendo. Toutes les autres marques appartiennent à leurs propriétaires respectifs.",
+   "de": "Nintendo, NES und NES Classic Edition sind Marken von Nintendo. Alle anderen Marken sind Eigentum ihrer jeweiligen Inhaber.",
+   "it": "Nintendo, NES e NES Classic Edition sono marchi di Nintendo. Tutti gli altri marchi appartengono ai rispettivi proprietari.",
+   "pt-br": "Nintendo, NES e NES Classic Edition são marcas comerciais da Nintendo. Todas as outras marcas pertencem aos seus respectivos proprietários.",
+   "ru": "Nintendo, NES и NES Classic Edition являются товарными знаками Nintendo. Все остальные товарные знаки принадлежат их владельцам.",
+   "ja": "任天堂、NES、NES Classic Edition、ファミコンは任天堂の商標です。その他の商標は、それぞれの所有者に帰属します。"
+  },
+  "footer.credits": {
+   "en": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "es": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "fr": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "de": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "it": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "pt-br": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "ru": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.",
+   "ja": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. ©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries."
+  },
+  "footer.copy": {
+   "en": "© 2026 Rance9 LLC. All rights reserved.",
+   "es": "© 2026 Rance9 LLC. Todos los derechos reservados.",
+   "fr": "© 2026 Rance9 LLC. Tous droits réservés.",
+   "de": "© 2026 Rance9 LLC. Alle Rechte vorbehalten.",
+   "it": "© 2026 Rance9 LLC. Tutti i diritti riservati.",
+   "pt-br": "© 2026 Rance9 LLC. Todos os direitos reservados.",
+   "ru": "© 2026 Rance9 LLC. Все права защищены.",
+   "ja": "© 2026 Rance9 LLC. All rights reserved."
+  },
+  "legal.page": {
+   "en": null,
+   "es": "Esta página está en inglés; la versión en inglés es la que rige.",
+   "fr": "Cette page est en anglais ; la version anglaise fait foi.",
+   "de": "Diese Seite ist auf Englisch; maßgeblich ist die englische Fassung.",
+   "it": "Questa pagina è in inglese; fa fede la versione inglese.",
+   "pt-br": "Esta página está em inglês; a versão em inglês é a que prevalece.",
+   "ru": "Эта страница на английском языке; действующей является английская версия.",
+   "ja": "このページは英語です。英語版が正式な内容となります。"
+  },
+  "legal.terms": {
+   "en": null,
+   "es": "Los términos están en inglés; la versión en inglés es la que rige.",
+   "fr": "Les conditions sont en anglais ; la version anglaise fait foi.",
+   "de": "Die Bedingungen sind auf Englisch; maßgeblich ist die englische Fassung.",
+   "it": "I termini sono in inglese; fa fede la versione inglese.",
+   "pt-br": "Os termos estão em inglês; a versão em inglês é a que prevalece.",
+   "ru": "Условия приведены на английском языке; действующей является английская версия.",
+   "ja": "利用規約は英語です。英語版が正式な内容となります。"
+  },
+  "home.tagline": {
+   "en": "Two children. One fire. A whole ice age to cross.",
+   "es": "Dos niños. Un fuego. Toda una glaciación por cruzar.",
+   "fr": "Deux enfants. Un feu. Toute une ère glaciaire à traverser.",
+   "de": "Zwei Kinder. Ein Feuer. Eine ganze Eiszeit zu durchqueren.",
+   "it": "Due bambini. Un fuoco. Un'intera era glaciale da attraversare.",
+   "pt-br": "Duas crianças. Um fogo. Uma era do gelo inteira pela frente.",
+   "ru": "Двое детей. Один огонь. Целый ледниковый период впереди.",
+   "ja": "ふたりの子ども。ひとつの火。氷河期を越える旅。"
+  },
+  "home.title_alt": {
+   "en": "One Flame: two children with a torch on a snowfield at night, mountains and a smoking volcano behind",
+   "es": "One Flame: dos niños con una antorcha en un campo nevado de noche, con montañas y un volcán humeante al fondo",
+   "fr": "One Flame : deux enfants avec une torche dans un champ de neige la nuit, des montagnes et un volcan fumant en arrière-plan",
+   "de": "One Flame: zwei Kinder mit einer Fackel nachts auf einem Schneefeld, dahinter Berge und ein rauchender Vulkan",
+   "it": "One Flame: due bambini con una torcia su un campo innevato di notte, con montagne e un vulcano fumante sullo sfondo",
+   "pt-br": "One Flame: duas crianças com uma tocha em um campo de neve à noite, com montanhas e um vulcão fumegante ao fundo",
+   "ru": "One Flame: двое детей с факелом на снежном поле ночью, позади горы и дымящийся вулкан",
+   "ja": "One Flame：夜の雪原でたいまつを持つふたりの子ども。後ろには山々と、煙を上げる火山。"
+  },
+  "home.scroll": {
+   "en": "SCROLL",
+   "es": "DESLIZA",
+   "fr": "DÉFILER",
+   "de": "SCROLLEN",
+   "it": "SCORRI",
+   "pt-br": "ROLE",
+   "ru": "ЛИСТАЙТЕ",
+   "ja": "スクロール"
+  },
+  "trailer.heading": {
+   "en": "The trailer",
+   "es": "El tráiler",
+   "fr": "La bande-annonce",
+   "de": "Der Trailer",
+   "it": "Il trailer",
+   "pt-br": "O trailer",
+   "ru": "Трейлер",
+   "ja": "トレーラー"
+  },
+  "trailer.play": {
+   "en": "Play the One Flame trailer",
+   "es": "Reproducir el tráiler de One Flame",
+   "fr": "Lire la bande-annonce de One Flame",
+   "de": "Trailer von One Flame abspielen",
+   "it": "Riproduci il trailer di One Flame",
+   "pt-br": "Reproduzir o trailer de One Flame",
+   "ru": "Воспроизвести трейлер One Flame",
+   "ja": "One Flame のトレーラーを再生"
+  },
+  "trailer.frame": {
+   "en": "One Flame trailer",
+   "es": "Tráiler de One Flame",
+   "fr": "Bande-annonce de One Flame",
+   "de": "Trailer von One Flame",
+   "it": "Trailer di One Flame",
+   "pt-br": "Trailer de One Flame",
+   "ru": "Трейлер One Flame",
+   "ja": "One Flame のトレーラー"
+  },
+  "trailer.youtube": {
+   "en": "WATCH ON YOUTUBE →",
+   "es": "VER EN YOUTUBE →",
+   "fr": "REGARDER SUR YOUTUBE →",
+   "de": "AUF YOUTUBE ANSEHEN →",
+   "it": "GUARDA SU YOUTUBE →",
+   "pt-br": "ASSISTIR NO YOUTUBE →",
+   "ru": "СМОТРЕТЬ НА YOUTUBE →",
+   "ja": "YouTube で見る →"
+  },
+  "tale.heading": {
+   "en": "The tale",
+   "es": "La historia",
+   "fr": "L'histoire",
+   "de": "Die Geschichte",
+   "it": "La storia",
+   "pt-br": "A história",
+   "ru": "История",
+   "ja": "物語"
+  },
+  "tale.p1": {
+   "en": "The cold came and did not leave. Winter by winter the ice walked down the valley, and one by one the fires of the Eld went out, until there was a single fire left in the back of the cave, and then a single torch lit from it.",
+   "es": "El frío llegó y no se fue. Invierno tras invierno, el hielo bajó por el valle y, uno a uno, los fuegos de los Eld se apagaron, hasta que solo quedó uno al fondo de la cueva, y luego una sola antorcha encendida con él.",
+   "fr": "Le froid vint et ne repartit plus. Hiver après hiver, la glace descendit la vallée, et un à un les feux des Eld s'éteignirent, jusqu'à ce qu'il ne reste qu'un seul feu au fond de la grotte, puis une seule torche allumée à sa flamme.",
+   "de": "Die Kälte kam und ging nicht mehr. Winter um Winter wanderte das Eis das Tal hinab, und eins nach dem anderen erloschen die Feuer der Eld, bis nur noch ein einziges Feuer hinten in der Höhle brannte und schließlich eine einzige Fackel, an ihm entzündet.",
+   "it": "Il freddo arrivò e non se ne andò più. Inverno dopo inverno il ghiaccio scese lungo la valle, e uno dopo l'altro i fuochi degli Eld si spensero, finché ne rimase uno solo in fondo alla caverna, e poi un'unica torcia accesa da quello.",
+   "pt-br": "O frio chegou e não foi mais embora. Inverno após inverno, o gelo desceu o vale e, um a um, os fogos dos Eld se apagaram, até restar um único fogo no fundo da caverna e, depois, uma única tocha acesa nele.",
+   "ru": "Пришёл холод и больше не ушёл. Зима за зимой лёд спускался в долину, и один за другим гасли костры племени Элд, пока в глубине пещеры не остался последний огонь, а потом — лишь один факел, зажжённый от него.",
+   "ja": "寒さがやって来て、そのまま去らなかった。冬が来るたびに氷は谷を下り、エルドの火はひとつ、またひとつと消えていった。やがて洞窟の奥に残る火はひとつだけになり、最後には、その火から灯した一本のたいまつだけになった。"
+  },
+  "tale.p2": {
+   "en": "The old ones of the tribe remembered a mountain that smoked. They called it the Great Ember. It lay eight days away as most told it, and eleven as the old ones told it. Its fire had never gone out. If the Eld could reach it, they could live.",
+   "es": "Los ancianos de la tribu recordaban una montaña que echaba humo. La llamaban la Gran Brasa. Estaba a ocho días de camino, según contaba la mayoría, y a once, según contaban los ancianos. Su fuego nunca se había apagado. Si los Eld lograban llegar a ella, podrían vivir.",
+   "fr": "Les anciens de la tribu se souvenaient d'une montagne qui fumait. Ils l'appelaient la Grande Braise. Elle se trouvait à huit jours de marche selon la plupart, et à onze selon les anciens. Son feu ne s'était jamais éteint. Si les Eld parvenaient à l'atteindre, ils pourraient vivre.",
+   "de": "Die Alten des Stammes erinnerten sich an einen Berg, der rauchte. Sie nannten ihn die Große Glut. Acht Tage weit war er, wie die meisten erzählten, und elf, wie die Alten erzählten. Sein Feuer war nie erloschen. Wenn die Eld ihn erreichten, konnten sie leben.",
+   "it": "Gli anziani della tribù ricordavano una montagna che fumava. La chiamavano la Grande Brace. Era a otto giorni di cammino, a sentire i più, e a undici a sentire gli anziani. Il suo fuoco non si era mai spento. Se gli Eld fossero riusciti a raggiungerla, avrebbero potuto vivere.",
+   "pt-br": "Os anciãos da tribo se lembravam de uma montanha que soltava fumaça. Eles a chamavam de Grande Brasa. Ficava a oito dias de caminhada, como a maioria contava, e a onze, como contavam os anciãos. Seu fogo nunca tinha se apagado. Se os Eld conseguissem chegar até ela, poderiam viver.",
+   "ru": "Старейшины племени помнили гору, над которой поднимался дым. Они называли её Великим Жаром. До неё было восемь дней пути, как говорили многие, и одиннадцать, как говорили старейшины. Её огонь никогда не гас. Если племя Элд доберётся до неё, оно выживет.",
+   "ja": "部族の年寄りたちは、煙を吐く山のことを覚えていた。その山は「おおいなるひだね」と呼ばれていた。たいていの者は八日の道のりだと言い、年寄りたちは十一日だと言った。その火は一度も消えたことがない。エルドがそこにたどり着ければ、生きのびられる。"
+  },
+  "tale.p3": {
+   "en": "A girl named Kesa and a boy named Brimi were chosen because they were quick, because they were light enough to cross ice that would not hold a grown hunter, and because neither had ever been seen without the other.",
+   "es": "Eligieron a una niña llamada Kesa y a un niño llamado Brimi porque eran rápidos, porque pesaban tan poco que podían cruzar un hielo que no habría aguantado a un cazador adulto, y porque nadie había visto nunca a uno sin el otro.",
+   "fr": "Une fille nommée Kesa et un garçon nommé Brimi furent choisis parce qu'ils étaient vifs, parce qu'ils étaient assez légers pour traverser une glace qui n'aurait pas porté un chasseur adulte, et parce qu'on ne les avait jamais vus l'un sans l'autre.",
+   "de": "Ein Mädchen namens Kesa und ein Junge namens Brimi wurden ausgewählt, weil sie flink waren, weil sie leicht genug waren, um über Eis zu gehen, das keinen erwachsenen Jäger getragen hätte, und weil man nie den einen ohne den anderen gesehen hatte.",
+   "it": "Una bambina di nome Kesa e un bambino di nome Brimi furono scelti perché erano svelti, perché erano abbastanza leggeri da attraversare un ghiaccio che non avrebbe retto un cacciatore adulto, e perché nessuno li aveva mai visti l'uno senza l'altra.",
+   "pt-br": "Uma menina chamada Kesa e um menino chamado Brimi foram escolhidos porque eram rápidos, porque eram leves o bastante para atravessar um gelo que não aguentaria um caçador adulto e porque ninguém nunca tinha visto um sem o outro.",
+   "ru": "Девочку по имени Кеса и мальчика по имени Брими выбрали потому, что они были быстрыми, потому, что были достаточно лёгкими, чтобы пройти по льду, который не выдержал бы взрослого охотника, и потому, что их никогда не видели друг без друга.",
+   "ja": "ケサという女の子とブリミという男の子が選ばれた。すばしこいから。大人の狩人なら割れてしまう氷の上も渡れるほど軽いから。そして、ふたりが離れているところを誰も見たことがなかったから。"
+  },
+  "tale.p4": {
+   "en": "They were given the torch and a bundle of wood. They were told one thing: light every hearth you find. Each hearth they lit would warm the Eld for a night on the road behind them and show them the way. If Kesa and Brimi could carry the fire all the way to the Great Ember, the whole tribe could follow it out of the ice.",
+   "es": "Les dieron la antorcha y un haz de leña. Les dijeron una sola cosa: que encendieran cada hoguera que encontraran. Cada hoguera que encendieran daría calor a los Eld durante una noche en el camino detrás de ellos y les mostraría el rumbo. Si Kesa y Brimi lograban llevar el fuego hasta la Gran Brasa, toda la tribu podría seguirlo para salir del hielo.",
+   "fr": "On leur donna la torche et un fagot de bois. On ne leur dit qu'une chose : allumez chaque foyer que vous trouverez. Chaque foyer allumé réchaufferait les Eld pendant une nuit sur la route derrière eux et leur montrerait le chemin. Si Kesa et Brimi parvenaient à porter le feu jusqu'à la Grande Braise, toute la tribu pourrait le suivre pour sortir des glaces.",
+   "de": "Sie bekamen die Fackel und ein Bündel Holz. Man sagte ihnen nur eines: Entzündet jede Feuerstelle, die ihr findet. Jede Feuerstelle, die sie entzündeten, würde die Eld für eine Nacht auf dem Weg hinter ihnen wärmen und ihnen den Weg zeigen. Wenn Kesa und Brimi das Feuer bis zur Großen Glut tragen konnten, konnte der ganze Stamm ihm aus dem Eis folgen.",
+   "it": "Ricevettero la torcia e una fascina di legna. Fu detta loro una cosa sola: accendete ogni focolare che trovate. Ogni focolare acceso avrebbe scaldato gli Eld per una notte lungo la strada dietro di loro e avrebbe indicato la via. Se Kesa e Brimi fossero riusciti a portare il fuoco fino alla Grande Brace, l'intera tribù avrebbe potuto seguirlo fuori dal ghiaccio.",
+   "pt-br": "Eles receberam a tocha e um feixe de lenha. Ouviram uma única coisa: acendam toda fogueira que encontrarem. Cada fogueira acesa aqueceria os Eld por uma noite na estrada atrás deles e mostraria o caminho. Se Kesa e Brimi conseguissem levar o fogo até a Grande Brasa, a tribo inteira poderia segui-lo para fora do gelo.",
+   "ru": "Им дали факел и вязанку дров. Им сказали только одно: зажигайте каждый очаг, который найдёте. Каждый зажжённый очаг согреет племя Элд на одну ночь на пути позади них и укажет дорогу. Если Кеса и Брими донесут огонь до Великого Жара, всё племя сможет пойти за ним и выбраться из льдов.",
+   "ja": "ふたりはたいまつと、ひと束の薪を渡された。言われたことはひとつだけ。「見つけたたきびには、ぜんぶ火をつけなさい」。ふたりが火をつけたたきびは、あとに続くエルドの民をひと晩あたため、道を示す。ケサとブリミが火を「おおいなるひだね」まで運べれば、部族のみんながその火をたどって氷の世界から抜け出せる。"
+  },
+  "tale.p5": {
+   "en": "Then Kesa and Brimi walked out of the cave, and the red trail began.",
+   "es": "Entonces Kesa y Brimi salieron de la cueva, y comenzó el rastro rojo.",
+   "fr": "Alors Kesa et Brimi sortirent de la grotte, et la piste rouge commença.",
+   "de": "Dann traten Kesa und Brimi aus der Höhle, und die rote Spur begann.",
+   "it": "Poi Kesa e Brimi uscirono dalla caverna, e cominciò la pista rossa.",
+   "pt-br": "Então Kesa e Brimi saíram da caverna, e a trilha vermelha começou.",
+   "ru": "И Кеса с Брими вышли из пещеры, и начался красный след.",
+   "ja": "こうしてケサとブリミは洞窟を出た。赤い道のりの始まりだった。"
+  },
+  "img.pair": {
+   "en": "Kesa holding the torch, beside Brimi",
+   "es": "Kesa con la antorcha, junto a Brimi",
+   "fr": "Kesa tenant la torche, à côté de Brimi",
+   "de": "Kesa mit der Fackel, neben Brimi",
+   "it": "Kesa con la torcia, accanto a Brimi",
+   "pt-br": "Kesa segurando a tocha, ao lado de Brimi",
+   "ru": "Кеса с факелом рядом с Брими",
+   "ja": "たいまつを持つケサと、そのとなりのブリミ"
+  },
+  "play.heading": {
+   "en": "How it plays",
+   "es": "Cómo se juega",
+   "fr": "Comment jouer",
+   "de": "Spielprinzip",
+   "it": "Come si gioca",
+   "pt-br": "Como se joga",
+   "ru": "Как играть",
+   "ja": "遊び方"
+  },
+  "play.lead": {
+   "en": "Two children, one torch. Keep it lit and keep each other close, all the way to the Great Ember.",
+   "es": "Dos niños, una antorcha. Mantén la antorcha encendida y a los dos juntos, hasta llegar a la Gran Brasa.",
+   "fr": "Deux enfants, une torche. Gardez-la allumée et restez proches l'un de l'autre, jusqu'à la Grande Braise.",
+   "de": "Zwei Kinder, eine Fackel. Lass sie nicht ausgehen und halte die beiden beieinander, bis zur Großen Glut.",
+   "it": "Due bambini, una torcia. Tienila accesa e tieni i due vicini, fino alla Grande Brace.",
+   "pt-br": "Duas crianças, uma tocha. Mantenha a tocha acesa e as duas sempre juntas, até a Grande Brasa.",
+   "ru": "Двое детей, один факел. Не дайте ему погаснуть и держитесь вместе до самого Великого Жара.",
+   "ja": "子どもがふたり、たいまつはひとつ。火を絶やさず、ふたり離れずに、「おおいなるひだね」まで進もう。"
+  },
+  "play.card1.title": {
+   "en": "1. Pass the fire",
+   "es": "1. Pasa el fuego",
+   "fr": "1. Passez le feu",
+   "de": "1. Gib das Feuer weiter",
+   "it": "1. Passa il fuoco",
+   "pt-br": "1. Passe o fogo",
+   "ru": "1. Передавайте огонь",
+   "ja": "1. 火をわたす"
+  },
+  "play.card1.text": {
+   "en": "Hand the torch over when you're side by side, or throw it across a gap. Handing it over is free; every throw costs some flame.",
+   "es": "Entrega la antorcha cuando estén lado a lado, o lánzala por encima de un hueco. Entregarla no cuesta nada; cada lanzamiento gasta algo de llama.",
+   "fr": "Passez la torche quand vous êtes côte à côte, ou lancez-la par-dessus un vide. La passer ne coûte rien ; chaque lancer coûte un peu de flamme.",
+   "de": "Reich die Fackel weiter, wenn ihr nebeneinander steht, oder wirf sie über einen Abgrund. Weiterreichen kostet nichts; jeder Wurf kostet etwas Flamme.",
+   "it": "Passa la torcia quando siete fianco a fianco, o lanciala oltre un vuoto. Passarla non costa nulla; ogni lancio consuma un po' di fiamma.",
+   "pt-br": "Entregue a tocha quando estiverem lado a lado ou jogue-a por cima de um vão. Entregar não custa nada; cada arremesso gasta um pouco da chama.",
+   "ru": "Передайте факел, когда дети стоят рядом, или бросьте его через пропасть. Передать можно даром; каждый бросок стоит части пламени.",
+   "ja": "ふたりが並んでいるときはたいまつを手わたしし、すき間があれば投げてわたす。手わたしなら炎は減らないが、投げるたびに炎が少し減る。"
+  },
+  "play.card1.alt": {
+   "en": "Kesa throws the torch over the water to Brimi at the old fish weir",
+   "es": "Kesa lanza la antorcha sobre el agua a Brimi junto a la vieja trampa de peces",
+   "fr": "Kesa lance la torche par-dessus l'eau à Brimi, près du vieux barrage à poissons",
+   "de": "Kesa wirft Brimi die Fackel über das Wasser zu, am alten Fischwehr",
+   "it": "Kesa lancia la torcia sopra l'acqua a Brimi, presso la vecchia chiusa per i pesci",
+   "pt-br": "Kesa joga a tocha por cima da água para Brimi, na velha armadilha de peixes",
+   "ru": "Кеса бросает факел через воду Брими у старой рыболовной запруды",
+   "ja": "古い魚とりの仕掛けのそばで、ケサが水の上を越えてブリミにたいまつを投げる"
+  },
+  "play.card2.title": {
+   "en": "2. Feed the flame",
+   "es": "2. Alimenta la llama",
+   "fr": "2. Nourrissez la flamme",
+   "de": "2. Nähre die Flamme",
+   "it": "2. Alimenta la fiamma",
+   "pt-br": "2. Alimente a chama",
+   "ru": "2. Подкармливайте пламя",
+   "ja": "2. 炎を育てる"
+  },
+  "play.card2.text": {
+   "en": "The torch burns its wood by itself, and the light shrinks as it goes. Pick up wood to bring it back.",
+   "es": "La antorcha quema su leña sola, y la luz se encoge a medida que arde. Recoge leña para avivarla.",
+   "fr": "La torche brûle son bois toute seule, et la lumière rétrécit à mesure. Ramassez du bois pour la raviver.",
+   "de": "Die Fackel verbrennt ihr Holz von selbst, und das Licht wird dabei kleiner. Sammle Holz, um es zurückzuholen.",
+   "it": "La torcia brucia la sua legna da sola, e la luce si restringe man mano. Raccogli legna per ravvivarla.",
+   "pt-br": "A tocha queima a lenha sozinha, e a luz diminui com o tempo. Pegue lenha para trazê-la de volta.",
+   "ru": "Факел сам сжигает свои дрова, и свет понемногу сжимается. Подбирайте дрова, чтобы вернуть его.",
+   "ja": "たいまつの薪はひとりでに燃えていき、そのぶん明かりも小さくなる。薪を拾えば、明かりがもどる。"
+  },
+  "play.card2.alt": {
+   "en": "Kesa, with the torch, walks to a bundle of wood at the edge of her light in a dark cave",
+   "es": "Kesa, con la antorcha, camina hacia un haz de leña al borde de su luz en una cueva oscura",
+   "fr": "Kesa, torche en main, marche vers un fagot de bois au bord de sa lumière dans une grotte sombre",
+   "de": "Kesa geht mit der Fackel in einer dunklen Höhle zu einem Holzbündel am Rand ihres Lichts",
+   "it": "Kesa, con la torcia, va verso una fascina di legna al limite della sua luce in una caverna buia",
+   "pt-br": "Kesa, com a tocha, caminha até um feixe de lenha na borda da sua luz em uma caverna escura",
+   "ru": "Кеса с факелом идёт к вязанке дров на краю своего света в тёмной пещере",
+   "ja": "暗い洞窟で、たいまつを持ったケサが明かりのふちにある薪の束へ歩いていく"
+  },
+  "play.card3.title": {
+   "en": "3. Stay in the light",
+   "es": "3. Quédate en la luz",
+   "fr": "3. Restez dans la lumière",
+   "de": "3. Bleib im Licht",
+   "it": "3. Resta nella luce",
+   "pt-br": "3. Fique na luz",
+   "ru": "3. Оставайтесь в свете",
+   "ja": "3. 明かりの中にいる"
+  },
+  "play.card3.text": {
+   "en": "In caves, deep woods and at night, the torch is the only light. Whatever waits in the dark stays hidden until it reaches the edge.",
+   "es": "En las cuevas, en lo hondo del bosque y de noche, la antorcha es la única luz. Lo que espera en la oscuridad sigue oculto hasta que llega al borde.",
+   "fr": "Dans les grottes, au fond des bois et la nuit, la torche est la seule lumière. Ce qui attend dans le noir reste caché jusqu'à ce qu'il en atteigne le bord.",
+   "de": "In Höhlen, tiefen Wäldern und bei Nacht ist die Fackel das einzige Licht. Was im Dunkeln wartet, bleibt verborgen, bis es den Rand erreicht.",
+   "it": "Nelle caverne, nel folto dei boschi e di notte, la torcia è l'unica luce. Ciò che aspetta nel buio resta nascosto finché non ne raggiunge il bordo.",
+   "pt-br": "Em cavernas, no meio da mata e à noite, a tocha é a única luz. O que espera no escuro fica escondido até chegar à borda.",
+   "ru": "В пещерах, в глухом лесу и ночью факел — единственный свет. Что бы ни ждало во тьме, оно остаётся невидимым, пока не подойдёт к краю.",
+   "ja": "洞窟の中、深い森、そして夜には、たいまつだけが明かりだ。暗やみにひそむものは、明かりのふちに来るまで見えない。"
+  },
+  "play.card3.alt": {
+   "en": "Kesa and Brimi inside the torch's light on a cave ledge, a wolf's eyes in the dark beyond",
+   "es": "Kesa y Brimi dentro de la luz de la antorcha en una cornisa de la cueva; más allá, en la oscuridad, los ojos de un lobo",
+   "fr": "Kesa et Brimi dans la lumière de la torche sur une corniche de la grotte, les yeux d'un loup dans le noir au-delà",
+   "de": "Kesa und Brimi im Licht der Fackel auf einem Felsvorsprung in der Höhle, dahinter im Dunkeln die Augen eines Wolfs",
+   "it": "Kesa e Brimi nella luce della torcia su una sporgenza della caverna, gli occhi di un lupo nel buio più in là",
+   "pt-br": "Kesa e Brimi dentro da luz da tocha em uma saliência da caverna, com olhos de lobo no escuro mais adiante",
+   "ru": "Кеса и Брими в свете факела на уступе пещеры, а дальше во тьме — глаза волка",
+   "ja": "洞窟の岩棚で、たいまつの明かりの中にいるケサとブリミ。その先の暗やみにオオカミの目"
+  },
+  "play.card4.title": {
+   "en": "4. One carries, one fights",
+   "es": "4. Uno lleva, el otro pelea",
+   "fr": "4. L'un porte, l'autre se bat",
+   "de": "4. Einer trägt, einer kämpft",
+   "it": "4. Uno porta, l'altro combatte",
+   "pt-br": "4. Um carrega, o outro luta",
+   "ru": "4. Один несёт, другой сражается",
+   "ja": "4. ひとりが持ち、ひとりが戦う"
+  },
+  "play.card4.text": {
+   "en": "The one holding the torch can barely fight. The other finds clubs, spears and axes along the trail.",
+   "es": "Quien sostiene la antorcha apenas puede pelear. El otro encuentra garrotes, lanzas y hachas por el camino.",
+   "fr": "Celui qui tient la torche peut à peine se battre. L'autre trouve des massues, des lances et des haches le long de la piste.",
+   "de": "Wer die Fackel hält, kann kaum kämpfen. Das andere Kind findet unterwegs Keulen, Speere und Äxte.",
+   "it": "Chi tiene la torcia riesce a malapena a combattere. L'altro trova clave, lance e asce lungo il cammino.",
+   "pt-br": "Quem segura a tocha mal consegue lutar. O outro encontra porretes, lanças e machados pelo caminho.",
+   "ru": "Тот, кто держит факел, почти не может сражаться. Другой находит по пути дубинки, копья и топоры.",
+   "ja": "たいまつを持っている子は、ほとんど戦えない。もうひとりは、道中でこん棒や槍や斧を見つける。"
+  },
+  "play.card4.alt": {
+   "en": "Brimi drives a glass-tipped spear at a wolf's eyes while Kesa holds the torch in the dark woods",
+   "es": "Brimi lanza una estocada con una lanza de punta de vidrio hacia los ojos de un lobo mientras Kesa sostiene la antorcha en el bosque oscuro",
+   "fr": "Brimi pointe une lance à pointe de verre vers les yeux d'un loup pendant que Kesa tient la torche dans les bois sombres",
+   "de": "Brimi stößt einen Speer mit Glasspitze nach den Augen eines Wolfs, während Kesa im dunklen Wald die Fackel hält",
+   "it": "Brimi affonda una lancia dalla punta di vetro verso gli occhi di un lupo mentre Kesa tiene la torcia nel bosco buio",
+   "pt-br": "Brimi avança com uma lança de ponta de vidro contra os olhos de um lobo enquanto Kesa segura a tocha na mata escura",
+   "ru": "Брими бьёт копьём со стеклянным наконечником в сторону глаз волка, пока Кеса держит факел в тёмном лесу",
+   "ja": "暗い森でケサがたいまつを持ち、ブリミがガラスの穂先の槍をオオカミの目に向けて突き出す"
+  },
+  "play.card5.title": {
+   "en": "5. Light every hearth",
+   "es": "5. Enciende cada hoguera",
+   "fr": "5. Allumez chaque foyer",
+   "de": "5. Entzünde jede Feuerstelle",
+   "it": "5. Accendi ogni focolare",
+   "pt-br": "5. Acenda cada fogueira",
+   "ru": "5. Зажигайте каждый очаг",
+   "ja": "5. たきびに火をつける"
+  },
+  "play.card5.text": {
+   "en": "Each hearth you light is a night the Eld will live through, and the place you start again.",
+   "es": "Cada hoguera que enciendes es una noche más que vivirán los Eld, y el lugar donde vuelves a empezar.",
+   "fr": "Chaque foyer que vous allumez est une nuit que les Eld traverseront, et l'endroit où vous recommencerez.",
+   "de": "Jede Feuerstelle, die du entzündest, ist eine Nacht, die die Eld überleben, und der Ort, an dem du neu beginnst.",
+   "it": "Ogni focolare che accendi è una notte in cui gli Eld sopravvivranno, e il punto da cui ripartirai.",
+   "pt-br": "Cada fogueira que você acende é uma noite que os Eld vão sobreviver e o lugar onde você recomeça.",
+   "ru": "Каждый зажжённый вами очаг — это ночь, которую переживёт племя Элд, и место, откуда вы начнёте снова.",
+   "ja": "火をつけたたきびの数だけ、エルドの民は夜を越えられる。そしてそこが、やり直す場所になる。"
+  },
+  "play.card5.alt": {
+   "en": "Kesa and Brimi beside a hearth they have just lit on its pillar above the river",
+   "es": "Kesa y Brimi junto a una hoguera que acaban de encender sobre su pilar, encima del río",
+   "fr": "Kesa et Brimi à côté d'un foyer qu'ils viennent d'allumer sur son pilier au-dessus de la rivière",
+   "de": "Kesa und Brimi neben einer Feuerstelle, die sie gerade auf ihrer Säule über dem Fluss entzündet haben",
+   "it": "Kesa e Brimi accanto a un focolare appena acceso sul suo pilastro sopra il fiume",
+   "pt-br": "Kesa e Brimi ao lado de uma fogueira que acabaram de acender sobre seu pilar, acima do rio",
+   "ru": "Кеса и Брими у очага, который они только что зажгли на его столбе над рекой",
+   "ja": "川の上の柱にあるたきびに、火をつけたばかりのケサとブリミ"
+  },
+  "play.card6.title": {
+   "en": "6. Reach the Great Ember",
+   "es": "6. Llega a la Gran Brasa",
+   "fr": "6. Atteignez la Grande Braise",
+   "de": "6. Erreiche die Große Glut",
+   "it": "6. Raggiungi la Grande Brace",
+   "pt-br": "6. Chegue à Grande Brasa",
+   "ru": "6. Дойдите до Великого Жара",
+   "ja": "6. 「おおいなるひだね」へ"
+  },
+  "play.card6.text": {
+   "en": "Carry the torch to the mountain that smokes. The Eld follow your trail of hearths all the way to the Great Ember.",
+   "es": "Lleva la antorcha hasta la montaña que echa humo. Los Eld siguen tu rastro de hogueras hasta la Gran Brasa.",
+   "fr": "Portez la torche jusqu'à la montagne qui fume. Les Eld suivent votre piste de foyers jusqu'à la Grande Braise.",
+   "de": "Trag die Fackel zum rauchenden Berg. Die Eld folgen deiner Spur aus Feuerstellen bis zur Großen Glut.",
+   "it": "Porta la torcia fino alla montagna che fuma. Gli Eld seguono la tua scia di focolari fino alla Grande Brace.",
+   "pt-br": "Leve a tocha até a montanha que solta fumaça. Os Eld seguem sua trilha de fogueiras até a Grande Brasa.",
+   "ru": "Донесите факел до дымящейся горы. Племя Элд идёт по вашей цепочке очагов до самого Великого Жара.",
+   "ja": "たいまつを、煙を吐く山まで運ぼう。エルドの民は、きみが火をつけたたきびをたどって「おおいなるひだね」まで進む。"
+  },
+  "play.card6.alt": {
+   "en": "Kesa and Brimi with the torch on a snowfield at night, the smoking mountain far off",
+   "es": "Kesa y Brimi con la antorcha en un campo nevado de noche, con la montaña humeante a lo lejos",
+   "fr": "Kesa et Brimi avec la torche dans un champ de neige la nuit, la montagne fumante au loin",
+   "de": "Kesa und Brimi mit der Fackel nachts auf einem Schneefeld, in der Ferne der rauchende Berg",
+   "it": "Kesa e Brimi con la torcia su un campo innevato di notte, la montagna fumante in lontananza",
+   "pt-br": "Kesa e Brimi com a tocha em um campo de neve à noite, com a montanha fumegante ao longe",
+   "ru": "Кеса и Брими с факелом на снежном поле ночью, вдали дымящаяся гора",
+   "ja": "夜の雪原でたいまつを持つケサとブリミ。遠くに煙を上げる山"
+  },
+  "play.together.label": {
+   "en": "TOGETHER",
+   "es": "JUNTOS",
+   "fr": "ENSEMBLE",
+   "de": "ZUSAMMEN",
+   "it": "INSIEME",
+   "pt-br": "JUNTOS",
+   "ru": "ВМЕСТЕ",
+   "ja": "ふたりで"
+  },
+  "play.together.text": {
+   "en": "Two players, one child each, side by side on one screen.",
+   "es": "Dos jugadores, un niño cada uno, lado a lado en una misma pantalla.",
+   "fr": "Deux joueurs, un enfant chacun, côte à côte sur un même écran.",
+   "de": "Zwei Spieler, jeder ein Kind, Seite an Seite auf einem Bildschirm.",
+   "it": "Due giocatori, un bambino ciascuno, fianco a fianco sullo stesso schermo.",
+   "pt-br": "Dois jogadores, uma criança cada, lado a lado na mesma tela.",
+   "ru": "Два игрока, у каждого свой ребёнок, рядом на одном экране.",
+   "ja": "ふたりプレイ。それぞれがひとりずつ子どもを動かし、ひとつの画面で並んで進む。"
+  },
+  "play.alone.label": {
+   "en": "ALONE",
+   "es": "EN SOLITARIO",
+   "fr": "EN SOLO",
+   "de": "ALLEIN",
+   "it": "IN SOLITARIO",
+   "pt-br": "SOLO",
+   "ru": "В ОДИНОЧКУ",
+   "ja": "ひとりで"
+  },
+  "play.alone.text": {
+   "en": "One player. The computer plays the other child.",
+   "es": "Un jugador. El juego controla al otro niño.",
+   "fr": "Un joueur. L'ordinateur joue l'autre enfant.",
+   "de": "Ein Spieler. Der Computer spielt das andere Kind.",
+   "it": "Un giocatore. Il computer controlla l'altro bambino.",
+   "pt-br": "Um jogador. O computador controla a outra criança.",
+   "ru": "Один игрок. Второго ребёнка ведёт компьютер.",
+   "ja": "ひとりプレイ。もうひとりの子どもはコンピューターが動かす。"
+  },
+  "screens.heading": {
+   "en": "Screens",
+   "es": "Imágenes",
+   "fr": "Captures",
+   "de": "Screenshots",
+   "it": "Immagini",
+   "pt-br": "Imagens",
+   "ru": "Скриншоты",
+   "ja": "画面"
+  },
+  "screens.lead": {
+   "en": "Day 1: the cave of the Eld, the snow, the frozen woods, and what waits under the ice.",
+   "es": "Día 1: la cueva de los Eld, la nieve, el bosque helado y lo que espera bajo el hielo.",
+   "fr": "Jour 1 : la grotte des Eld, la neige, les bois gelés et ce qui attend sous la glace.",
+   "de": "Tag 1: die Höhle der Eld, der Schnee, der gefrorene Wald und das, was unter dem Eis wartet.",
+   "it": "Giorno 1: la caverna degli Eld, la neve, i boschi gelati e ciò che aspetta sotto il ghiaccio.",
+   "pt-br": "Dia 1: a caverna dos Eld, a neve, a mata congelada e o que espera sob o gelo.",
+   "ru": "День 1: пещера племени Элд, снег, замёрзший лес и то, что ждёт подо льдом.",
+   "ja": "1 日目：エルドの洞窟、雪原、凍った森、そして氷の下で待つもの。"
+  },
+  "screens.s1.caption": {
+   "en": "THE CAVE OF THE ELD",
+   "es": "LA CUEVA DE LOS ELD",
+   "fr": "LA GROTTE DES ELD",
+   "de": "DIE HÖHLE DER ELD",
+   "it": "LA CAVERNA DEGLI ELD",
+   "pt-br": "A CAVERNA DOS ELD",
+   "ru": "ПЕЩЕРА ПЛЕМЕНИ ЭЛД",
+   "ja": "エルドの洞窟"
+  },
+  "screens.s1.alt": {
+   "en": "The cave of the Eld, the elders around the fire",
+   "es": "La cueva de los Eld, con los ancianos alrededor del fuego",
+   "fr": "La grotte des Eld, les anciens autour du feu",
+   "de": "Die Höhle der Eld, die Alten um das Feuer",
+   "it": "La caverna degli Eld, gli anziani intorno al fuoco",
+   "pt-br": "A caverna dos Eld, com os anciãos em volta do fogo",
+   "ru": "Пещера племени Элд, старейшины у огня",
+   "ja": "エルドの洞窟。火を囲む年寄りたち"
+  },
+  "screens.s2.caption": {
+   "en": "OUT ON THE SNOW",
+   "es": "EN LA NIEVE",
+   "fr": "SUR LA NEIGE",
+   "de": "DRAUSSEN IM SCHNEE",
+   "it": "FUORI SULLA NEVE",
+   "pt-br": "LÁ FORA, NA NEVE",
+   "ru": "НА СНЕГУ",
+   "ja": "雪原へ"
+  },
+  "screens.s2.alt": {
+   "en": "Out on the snow: the first stone with its red handprints",
+   "es": "En la nieve: la primera piedra con sus huellas de manos rojas",
+   "fr": "Sur la neige : la première pierre et ses empreintes de mains rouges",
+   "de": "Draußen im Schnee: der erste Stein mit seinen roten Handabdrücken",
+   "it": "Fuori sulla neve: la prima pietra con le sue impronte di mani rosse",
+   "pt-br": "Lá fora, na neve: a primeira pedra com marcas de mãos vermelhas",
+   "ru": "На снегу: первый камень с красными отпечатками ладоней",
+   "ja": "雪原へ。赤い手形のついた最初の石"
+  },
+  "screens.s3.caption": {
+   "en": "THE FROZEN WOODS",
+   "es": "EL BOSQUE HELADO",
+   "fr": "LES BOIS GELÉS",
+   "de": "DER GEFRORENE WALD",
+   "it": "I BOSCHI GELATI",
+   "pt-br": "A MATA CONGELADA",
+   "ru": "ЗАМЁРЗШИЙ ЛЕС",
+   "ja": "凍った森"
+  },
+  "screens.s3.alt": {
+   "en": "The frozen woods",
+   "es": "El bosque helado",
+   "fr": "Les bois gelés",
+   "de": "Der gefrorene Wald",
+   "it": "I boschi gelati",
+   "pt-br": "A mata congelada",
+   "ru": "Замёрзший лес",
+   "ja": "凍った森"
+  },
+  "screens.s4.caption": {
+   "en": "DOUSA",
+   "es": "DOUSA",
+   "fr": "DOUSA",
+   "de": "DOUSA",
+   "it": "DOUSA",
+   "pt-br": "DOUSA",
+   "ru": "ДОУСА",
+   "ja": "ドウサ"
+  },
+  "screens.s4.alt": {
+   "en": "Dousa rising from the ice",
+   "es": "Dousa surgiendo del hielo",
+   "fr": "Dousa surgissant de la glace",
+   "de": "Dousa steigt aus dem Eis",
+   "it": "Dousa che emerge dal ghiaccio",
+   "pt-br": "Dousa surgindo do gelo",
+   "ru": "Доуса поднимается изо льда",
+   "ja": "氷の中から現れるドウサ"
+  },
+  "where.heading": {
+   "en": "Where to play",
+   "es": "Dónde jugar",
+   "fr": "Où jouer",
+   "de": "Wo spielen",
+   "it": "Dove giocare",
+   "pt-br": "Onde jogar",
+   "ru": "Где играть",
+   "ja": "遊べる場所"
+  },
+  "where.lead": {
+   "en": "One Flame is an original NES game, still being made. When it's out, you'll be able to play it:",
+   "es": "One Flame es un juego original de NES que aún está en desarrollo. Cuando salga, podrás jugarlo:",
+   "fr": "One Flame est un jeu NES original, encore en cours de création. À sa sortie, vous pourrez y jouer :",
+   "de": "One Flame ist ein originales NES-Spiel und entsteht noch. Wenn es erscheint, kannst du es spielen:",
+   "it": "One Flame è un gioco originale per NES, ancora in lavorazione. Quando uscirà, potrai giocarci:",
+   "pt-br": "One Flame é um jogo original de NES, ainda em produção. Quando for lançado, você poderá jogar:",
+   "ru": "One Flame — оригинальная игра для NES, которая ещё создаётся. Когда она выйдет, в неё можно будет играть:",
+   "ja": "One Flame は、いま制作中の NES（海外版ファミコン）用オリジナルゲームです。発売後は、次の方法で遊べます。"
+  },
+  "where.steam": {
+   "en": "free on Steam, including Steam Deck and Steam Machine;",
+   "es": "gratis en Steam, incluidos Steam Deck y Steam Machine;",
+   "fr": "gratuitement sur Steam, y compris sur Steam Deck et Steam Machine ;",
+   "de": "kostenlos auf Steam, auch auf Steam Deck und Steam Machine;",
+   "it": "gratis su Steam, anche su Steam Deck e Steam Machine;",
+   "pt-br": "de graça na Steam, inclusive no Steam Deck e na Steam Machine;",
+   "ru": "бесплатно в Steam, в том числе на Steam Deck и Steam Machine;",
+   "ja": "Steam（Steam Deck、Steam Machine を含む）で無料。"
+  },
+  "where.mobile": {
+   "en": "free on iPhone and iPad from the App Store, and on Android phones and tablets from Google Play;",
+   "es": "gratis en iPhone y iPad desde la App Store, y en teléfonos y tabletas Android desde Google Play;",
+   "fr": "gratuitement sur iPhone et iPad via l'App Store, et sur les téléphones et tablettes Android via Google Play ;",
+   "de": "kostenlos auf iPhone und iPad aus dem App Store und auf Android-Smartphones und -Tablets aus Google Play;",
+   "it": "gratis su iPhone e iPad dall'App Store, e su telefoni e tablet Android da Google Play;",
+   "pt-br": "de graça no iPhone e no iPad pela App Store, e em celulares e tablets Android pelo Google Play;",
+   "ru": "бесплатно на iPhone и iPad в App Store, а также на Android-смартфонах и планшетах в Google Play;",
+   "ja": "iPhone・iPad は App Store で、Android のスマートフォンとタブレットは Google Play で無料。"
+  },
+  "where.ccs": {
+   "en": "in Classic Cart Studio, the free app that puts your NES and SNES library on your phone, tablet and computer;",
+   "es": "en Classic Cart Studio, la app gratuita que lleva tu biblioteca de NES y SNES a tu teléfono, tableta y PC;",
+   "fr": "dans Classic Cart Studio, l'appli gratuite qui met votre ludothèque NES et SNES sur votre téléphone, votre tablette et votre ordinateur ;",
+   "de": "in Classic Cart Studio, der kostenlosen App, die deine NES- und SNES-Sammlung auf dein Smartphone, Tablet und deinen Computer bringt;",
+   "it": "in Classic Cart Studio, l'app gratuita che porta la tua raccolta NES e SNES su telefono, tablet e computer;",
+   "pt-br": "no Classic Cart Studio, o app gratuito que coloca sua biblioteca de NES e SNES no seu celular, tablet e computador;",
+   "ru": "в Classic Cart Studio — бесплатном приложении, которое переносит вашу библиотеку игр NES и SNES на телефон, планшет и компьютер;",
+   "ja": "Classic Cart Studio で。NES と SNES のライブラリーを、スマートフォン、タブレット、パソコンで遊べる無料アプリです。"
+  },
+  "where.cart": {
+   "en": "on an NES cartridge, to play on the original console;",
+   "es": "en un cartucho de NES, para jugar en la consola original;",
+   "fr": "sur une cartouche NES, pour jouer sur la console d'origine ;",
+   "de": "auf einem NES-Modul, für die Originalkonsole;",
+   "it": "su una cartuccia NES, da giocare sulla console originale;",
+   "pt-br": "em um cartucho de NES, para jogar no console original;",
+   "ru": "на картридже NES — для оригинальной консоли;",
+   "ja": "NES カートリッジで。オリジナルの NES 本体で遊べます。"
+  },
+  "where.classic": {
+   "en": "on an NES Classic Edition, added with Classic Cart Studio or hakchi2 CE;",
+   "es": "en una NES Classic Edition, añadido con Classic Cart Studio o hakchi2 CE;",
+   "fr": "sur une NES Classic Edition, ajouté avec Classic Cart Studio ou hakchi2 CE ;",
+   "de": "auf einem NES Classic Edition, hinzugefügt mit Classic Cart Studio oder hakchi2 CE;",
+   "it": "su un NES Classic Edition, aggiunto con Classic Cart Studio o hakchi2 CE;",
+   "pt-br": "em um NES Classic Edition, adicionado com o Classic Cart Studio ou o hakchi2 CE;",
+   "ru": "на NES Classic Edition — с помощью Classic Cart Studio или hakchi2 CE;",
+   "ja": "NES Classic Edition で。Classic Cart Studio か hakchi2 CE で追加できます。"
+  },
+  "where.emulator": {
+   "en": "in an NES emulator on your computer, phone or handheld.",
+   "es": "en un emulador de NES en tu PC, teléfono o consola portátil.",
+   "fr": "dans un émulateur NES sur votre ordinateur, votre téléphone ou votre console portable.",
+   "de": "in einem NES-Emulator auf deinem Computer, Smartphone oder Handheld.",
+   "it": "in un emulatore NES su computer, telefono o console portatile.",
+   "pt-br": "em um emulador de NES no seu computador, celular ou portátil.",
+   "ru": "в эмуляторе NES на компьютере, телефоне или портативной консоли.",
+   "ja": "パソコン、スマートフォン、携帯ゲーム機の NES エミュレーターで。"
+  },
+  "where.rom.title": {
+   "en": "Download the NES ROM",
+   "es": "Descarga la ROM de NES",
+   "fr": "Télécharger la ROM NES",
+   "de": "NES-ROM herunterladen",
+   "it": "Scarica la ROM NES",
+   "pt-br": "Baixe a ROM de NES",
+   "ru": "Скачать ROM для NES",
+   "ja": "NES 用 ROM をダウンロード"
+  },
+  "where.rom.small": {
+   "en": "DOWNLOAD THE",
+   "es": "DESCARGA LA",
+   "fr": "TÉLÉCHARGEZ LA",
+   "de": "HOL DIR DIE",
+   "it": "SCARICA LA",
+   "pt-br": "BAIXE A",
+   "ru": "СКАЧАЙТЕ",
+   "ja": "ダウンロード"
+  },
+  "where.rom.big": {
+   "en": "NES ROM",
+   "es": "ROM NES",
+   "fr": "ROM NES",
+   "de": "NES-ROM",
+   "it": "ROM NES",
+   "pt-br": "ROM NES",
+   "ru": "ROM NES",
+   "ja": "NES ROM"
+  },
+  "where.cartbox.small": {
+   "en": "ORDER THE",
+   "es": "PIDE EL",
+   "fr": "COMMANDEZ LA",
+   "de": "BESTELL DAS",
+   "it": "ORDINA LA",
+   "pt-br": "PEÇA O",
+   "ru": "ЗАКАЖИТЕ",
+   "ja": "カートリッジを"
+  },
+  "where.cartbox.big": {
+   "en": "NES CART",
+   "es": "CARTUCHO",
+   "fr": "CARTOUCHE",
+   "de": "NES-MODUL",
+   "it": "CARTUCCIA",
+   "pt-br": "CARTUCHO",
+   "ru": "КАРТРИДЖ",
+   "ja": "注文する"
+  },
+  "where.badge.apple": {
+   "en": "Download on the App Store",
+   "es": null,
+   "fr": null,
+   "de": null,
+   "it": null,
+   "pt-br": null,
+   "ru": null,
+   "ja": null
+  },
+  "where.badge.google": {
+   "en": "Get it on Google Play",
+   "es": null,
+   "fr": null,
+   "de": null,
+   "it": null,
+   "pt-br": null,
+   "ru": null,
+   "ja": null
+  },
+  "news.latest": {
+   "en": "Latest news",
+   "es": "Últimas noticias",
+   "fr": "Dernières actualités",
+   "de": "Neueste News",
+   "it": "Ultime notizie",
+   "pt-br": "Últimas notícias",
+   "ru": "Последние новости",
+   "ja": "最新ニュース"
+  },
+  "news.all": {
+   "en": "ALL NEWS →",
+   "es": "TODAS LAS NOTICIAS →",
+   "fr": "TOUTES LES ACTUALITÉS →",
+   "de": "ALLE NEWS →",
+   "it": "TUTTE LE NOTIZIE →",
+   "pt-br": "TODAS AS NOTÍCIAS →",
+   "ru": "ВСЕ НОВОСТИ →",
+   "ja": "ニュース一覧 →"
+  },
+  "news.back": {
+   "en": "← ALL NEWS",
+   "es": "← TODAS LAS NOTICIAS",
+   "fr": "← TOUTES LES ACTUALITÉS",
+   "de": "← ALLE NEWS",
+   "it": "← TUTTE LE NOTIZIE",
+   "pt-br": "← TODAS AS NOTÍCIAS",
+   "ru": "← ВСЕ НОВОСТИ",
+   "ja": "← ニュース一覧"
+  },
+  "news.title": {
+   "en": "News",
+   "es": "Noticias",
+   "fr": "Actualités",
+   "de": "News",
+   "it": "Notizie",
+   "pt-br": "Notícias",
+   "ru": "Новости",
+   "ja": "ニュース"
+  },
+  "news.lead": {
+   "en": "How One Flame is coming along, newest first.",
+   "es": "Cómo avanza One Flame, de lo más reciente a lo más antiguo.",
+   "fr": "L'avancée de One Flame, des plus récentes aux plus anciennes.",
+   "de": "Wie One Flame vorankommt, das Neueste zuerst.",
+   "it": "Come procede One Flame, dalle notizie più recenti.",
+   "pt-br": "Como One Flame está avançando, das mais recentes para as mais antigas.",
+   "ru": "Как продвигается One Flame — сначала самое новое.",
+   "ja": "One Flame の開発の様子を、新しい順にお届けします。"
+  },
+  "news.page_n": {
+   "en": "News, page {n} - One Flame",
+   "es": "Noticias, página {n} - One Flame",
+   "fr": "Actualités, page {n} - One Flame",
+   "de": "News, Seite {n} - One Flame",
+   "it": "Notizie, pagina {n} - One Flame",
+   "pt-br": "Notícias, página {n} - One Flame",
+   "ru": "Новости, страница {n} - One Flame",
+   "ja": "ニュース {n} ページ目 - One Flame"
+  },
+  "news.read": {
+   "en": "READ →",
+   "es": "LEER →",
+   "fr": "LIRE →",
+   "de": "LESEN →",
+   "it": "LEGGI →",
+   "pt-br": "LER →",
+   "ru": "ЧИТАТЬ →",
+   "ja": "読む →"
+  },
+  "news.newer_posts": {
+   "en": "← NEWER POSTS",
+   "es": "← MÁS RECIENTES",
+   "fr": "← PLUS RÉCENTS",
+   "de": "← NEUERE BEITRÄGE",
+   "it": "← PIÙ RECENTI",
+   "pt-br": "← MAIS RECENTES",
+   "ru": "← БОЛЕЕ НОВЫЕ",
+   "ja": "← 新しい記事"
+  },
+  "news.older_posts": {
+   "en": "OLDER POSTS →",
+   "es": "ANTERIORES →",
+   "fr": "PLUS ANCIENS →",
+   "de": "ÄLTERE BEITRÄGE →",
+   "it": "MENO RECENTI →",
+   "pt-br": "MAIS ANTIGOS →",
+   "ru": "БОЛЕЕ СТАРЫЕ →",
+   "ja": "古い記事 →"
+  },
+  "news.newer": {
+   "en": "← NEWER",
+   "es": "← MÁS RECIENTE",
+   "fr": "← PLUS RÉCENT",
+   "de": "← NEUER",
+   "it": "← PIÙ RECENTE",
+   "pt-br": "← MAIS RECENTE",
+   "ru": "← НОВЕЕ",
+   "ja": "← 新しい記事"
+  },
+  "news.older": {
+   "en": "OLDER →",
+   "es": "ANTERIOR →",
+   "fr": "PLUS ANCIEN →",
+   "de": "ÄLTER →",
+   "it": "MENO RECENTE →",
+   "pt-br": "MAIS ANTIGO →",
+   "ru": "СТАРЕЕ →",
+   "ja": "古い記事 →"
+  },
+  "news.in_english": {
+   "en": null,
+   "es": "Esta publicación está en inglés.",
+   "fr": "Cet article est en anglais.",
+   "de": "Dieser Beitrag ist auf Englisch.",
+   "it": "Questo articolo è in inglese.",
+   "pt-br": "Esta publicação está em inglês.",
+   "ru": "Эта запись на английском языке.",
+   "ja": "この記事は英語です。"
+  },
+  "dl.heading": {
+   "en": "Download",
+   "es": "Descargar",
+   "fr": "Télécharger",
+   "de": "Download",
+   "it": "Scarica",
+   "pt-br": "Baixar",
+   "ru": "Скачать",
+   "ja": "ダウンロード"
+  },
+  "dl.lead": {
+   "en": "One Flame for the NES, free.",
+   "es": "One Flame para NES, gratis.",
+   "fr": "One Flame pour la NES, gratuit.",
+   "de": "One Flame für das NES, kostenlos.",
+   "it": "One Flame per NES, gratis.",
+   "pt-br": "One Flame para NES, de graça.",
+   "ru": "One Flame для NES, бесплатно.",
+   "ja": "NES 用の One Flame。無料です。"
+  },
+  "dl.file": {
+   "en": "NES ROM, iNES file:",
+   "es": "ROM de NES, archivo iNES:",
+   "fr": "ROM NES, fichier iNES :",
+   "de": "NES-ROM, iNES-Datei:",
+   "it": "ROM NES, file iNES:",
+   "pt-br": "ROM de NES, arquivo iNES:",
+   "ru": "ROM для NES, файл iNES:",
+   "ja": "NES 用 ROM（iNES ファイル）："
+  },
+  "dl.size": {
+   "en": "Size:",
+   "es": "Tamaño:",
+   "fr": "Taille :",
+   "de": "Größe:",
+   "it": "Dimensione:",
+   "pt-br": "Tamanho:",
+   "ru": "Размер:",
+   "ja": "サイズ："
+  },
+  "dl.sha": {
+   "en": "SHA-256:",
+   "es": "SHA-256:",
+   "fr": "SHA-256 :",
+   "de": "SHA-256:",
+   "it": "SHA-256:",
+   "pt-br": "SHA-256:",
+   "ru": "SHA-256:",
+   "ja": "SHA-256："
+  },
+  "dl.button": {
+   "en": "DOWNLOAD ONE FLAME V{version}",
+   "es": "DESCARGAR ONE FLAME V{version}",
+   "fr": "TÉLÉCHARGER ONE FLAME V{version}",
+   "de": "ONE FLAME V{version} HERUNTERLADEN",
+   "it": "SCARICA ONE FLAME V{version}",
+   "pt-br": "BAIXAR ONE FLAME V{version}",
+   "ru": "СКАЧАТЬ ONE FLAME V{version}",
+   "ja": "ONE FLAME V{version} をダウンロード"
+  },
+  "dl.free": {
+   "en": "Free. No sign-up, no email, nothing to fill in.",
+   "es": "Gratis. Sin registro, sin correo, nada que completar.",
+   "fr": "Gratuit. Sans inscription, sans e-mail, rien à remplir.",
+   "de": "Kostenlos. Keine Anmeldung, keine E-Mail, nichts auszufüllen.",
+   "it": "Gratis. Nessuna registrazione, nessuna email, niente da compilare.",
+   "pt-br": "De graça. Sem cadastro, sem e-mail, nada para preencher.",
+   "ru": "Бесплатно. Без регистрации, без почты, ничего не нужно заполнять.",
+   "ja": "無料です。登録もメールアドレスも不要、入力するものはありません。"
+  },
+  "dl.how": {
+   "en": "How to play it",
+   "es": "Cómo jugarlo",
+   "fr": "Comment y jouer",
+   "de": "So spielst du es",
+   "it": "Come giocarci",
+   "pt-br": "Como jogar",
+   "ru": "Как играть",
+   "ja": "遊び方"
+  },
+  "dl.how.emulator": {
+   "en": "in an NES emulator on your computer, phone or handheld;",
+   "es": "en un emulador de NES en tu PC, teléfono o consola portátil;",
+   "fr": "dans un émulateur NES sur votre ordinateur, votre téléphone ou votre console portable ;",
+   "de": "in einem NES-Emulator auf deinem Computer, Smartphone oder Handheld;",
+   "it": "in un emulatore NES su computer, telefono o console portatile;",
+   "pt-br": "em um emulador de NES no seu computador, celular ou portátil;",
+   "ru": "в эмуляторе NES на компьютере, телефоне или портативной консоли;",
+   "ja": "パソコン、スマートフォン、携帯ゲーム機の NES エミュレーターで。"
+  },
+  "dl.how.ccs": {
+   "en": "in Classic Cart Studio, the free app that puts your NES and SNES library on your phone, tablet and computer;",
+   "es": "en Classic Cart Studio, la app gratuita que lleva tu biblioteca de NES y SNES a tu teléfono, tableta y PC;",
+   "fr": "dans Classic Cart Studio, l'appli gratuite qui met votre ludothèque NES et SNES sur votre téléphone, votre tablette et votre ordinateur ;",
+   "de": "in Classic Cart Studio, der kostenlosen App, die deine NES- und SNES-Sammlung auf dein Smartphone, Tablet und deinen Computer bringt;",
+   "it": "in Classic Cart Studio, l'app gratuita che porta la tua raccolta NES e SNES su telefono, tablet e computer;",
+   "pt-br": "no Classic Cart Studio, o app gratuito que coloca sua biblioteca de NES e SNES no seu celular, tablet e computador;",
+   "ru": "в Classic Cart Studio — бесплатном приложении, которое переносит вашу библиотеку игр NES и SNES на телефон, планшет и компьютер;",
+   "ja": "Classic Cart Studio で。NES と SNES のライブラリーを、スマートフォン、タブレット、パソコンで遊べる無料アプリです。"
+  },
+  "dl.how.classic": {
+   "en": "on an NES Classic Edition, added with Classic Cart Studio or hakchi2 CE.",
+   "es": "en una NES Classic Edition, añadido con Classic Cart Studio o hakchi2 CE.",
+   "fr": "sur une NES Classic Edition, ajouté avec Classic Cart Studio ou hakchi2 CE.",
+   "de": "auf einem NES Classic Edition, hinzugefügt mit Classic Cart Studio oder hakchi2 CE.",
+   "it": "su un NES Classic Edition, aggiunto con Classic Cart Studio o hakchi2 CE.",
+   "pt-br": "em um NES Classic Edition, adicionado com o Classic Cart Studio ou o hakchi2 CE.",
+   "ru": "на NES Classic Edition — с помощью Classic Cart Studio или hakchi2 CE.",
+   "ja": "NES Classic Edition で。Classic Cart Studio か hakchi2 CE で追加できます。"
+  },
+  "dl.terms": {
+   "en": "Terms",
+   "es": "Términos",
+   "fr": "Conditions",
+   "de": "Bedingungen",
+   "it": "Termini",
+   "pt-br": "Termos",
+   "ru": "Условия",
+   "ja": "利用規約"
+  },
+  "dl.read_terms": {
+   "en": "READ THE FULL TERMS →",
+   "es": "LEER LOS TÉRMINOS COMPLETOS →",
+   "fr": "LIRE LES CONDITIONS COMPLÈTES →",
+   "de": "ALLE BEDINGUNGEN LESEN →",
+   "it": "LEGGI I TERMINI COMPLETI →",
+   "pt-br": "LER OS TERMOS COMPLETOS →",
+   "ru": "ПОЛНЫЕ УСЛОВИЯ →",
+   "ja": "利用規約をすべて読む →"
+  },
+  "dl.soon": {
+   "en": "COMING SOON",
+   "es": "PRÓXIMAMENTE",
+   "fr": "BIENTÔT",
+   "de": "DEMNÄCHST",
+   "it": "PROSSIMAMENTE",
+   "pt-br": "EM BREVE",
+   "ru": "СКОРО",
+   "ja": "近日公開"
+  },
+  "dl.soon_text": {
+   "en": "One Flame is coming soon, and will be distributed free.",
+   "es": "One Flame llegará pronto y se distribuirá gratis.",
+   "fr": "One Flame arrive bientôt et sera distribué gratuitement.",
+   "de": "One Flame erscheint bald und wird kostenlos verteilt.",
+   "it": "One Flame arriverà presto e sarà distribuito gratuitamente.",
+   "pt-br": "One Flame chega em breve e será distribuído de graça.",
+   "ru": "One Flame скоро выйдет и будет распространяться бесплатно.",
+   "ja": "One Flame はまもなく登場し、無料で配布されます。"
+  },
+  "dl.copy": {
+   "en": "One Flame © 2026 Rance9 LLC. All rights reserved.",
+   "es": "One Flame © 2026 Rance9 LLC. Todos los derechos reservados.",
+   "fr": "One Flame © 2026 Rance9 LLC. Tous droits réservés.",
+   "de": "One Flame © 2026 Rance9 LLC. Alle Rechte vorbehalten.",
+   "it": "One Flame © 2026 Rance9 LLC. Tutti i diritti riservati.",
+   "pt-br": "One Flame © 2026 Rance9 LLC. Todos os direitos reservados.",
+   "ru": "One Flame © 2026 Rance9 LLC. Все права защищены.",
+   "ja": "One Flame © 2026 Rance9 LLC. All rights reserved."
+  },
+  "r9.heading": {
+   "en": "About Rance9",
+   "es": "Acerca de Rance9",
+   "fr": "À propos de Rance9",
+   "de": "Über Rance9",
+   "it": "Chi è Rance9",
+   "pt-br": "Sobre a Rance9",
+   "ru": "О Rance9",
+   "ja": "Rance9 について"
+  },
+  "r9.lead": {
+   "en": "Rance9 is my independent software studio, and the publisher of One Flame.",
+   "es": "Rance9 es mi estudio de software independiente y el editor de One Flame.",
+   "fr": "Rance9 est mon studio de logiciels indépendant, et l'éditeur de One Flame.",
+   "de": "Rance9 ist mein unabhängiges Softwarestudio und der Publisher von One Flame.",
+   "it": "Rance9 è il mio studio software indipendente e l'editore di One Flame.",
+   "pt-br": "A Rance9 é meu estúdio independente de software e a publicadora de One Flame.",
+   "ru": "Rance9 — моя независимая студия программного обеспечения и издатель One Flame.",
+   "ja": "Rance9 は私の独立系ソフトウェアスタジオで、One Flame のパブリッシャーです。"
+  },
+  "r9.p": {
+   "en": "One Flame is an original game for the NES, made to run on the console itself as well as everywhere else NES games are played today.",
+   "es": "One Flame es un juego original para NES, hecho para funcionar en la propia consola y en todos los demás lugares donde hoy se juega a NES.",
+   "fr": "One Flame est un jeu original pour la NES, conçu pour tourner sur la console elle-même comme partout ailleurs où l'on joue aux jeux NES aujourd'hui.",
+   "de": "One Flame ist ein originales Spiel für das NES, gemacht für die Konsole selbst und für überall sonst, wo heute NES-Spiele gespielt werden.",
+   "it": "One Flame è un gioco originale per NES, pensato per girare sulla console stessa e ovunque si giochi oggi ai giochi NES.",
+   "pt-br": "One Flame é um jogo original para NES, feito para rodar no próprio console e em todos os outros lugares onde se joga NES hoje.",
+   "ru": "One Flame — оригинальная игра для NES, созданная для самой консоли и для всех остальных мест, где сегодня играют в игры NES.",
+   "ja": "One Flame は NES 用のオリジナルゲームです。NES 本体はもちろん、いま NES のゲームが遊ばれているあらゆる場所で動くように作られています。"
+  },
+  "r9.also": {
+   "en": "ALSO FROM RANCE9",
+   "es": "TAMBIÉN DE RANCE9",
+   "fr": "AUSSI CHEZ RANCE9",
+   "de": "AUCH VON RANCE9",
+   "it": "ANCHE DA RANCE9",
+   "pt-br": "TAMBÉM DA RANCE9",
+   "ru": "ТАКЖЕ ОТ RANCE9",
+   "ja": "RANCE9 のほかの作品"
+  },
+  "r9.slogan": {
+   "en": "Your Classics. Your Way.",
+   "es": "Your Classics. Your Way.",
+   "fr": "Your Classics. Your Way.",
+   "de": "Your Classics. Your Way.",
+   "it": "Your Classics. Your Way.",
+   "pt-br": "Your Classics. Your Way.",
+   "ru": "Your Classics. Your Way.",
+   "ja": "Your Classics. Your Way."
+  },
+  "r9.ccs": {
+   "en": "A free, open-source app for organizing and playing your NES and SNES games. Coming February 2027.",
+   "es": "Una app gratuita y de código abierto para organizar y jugar tus juegos de NES y SNES. Llega en febrero de 2027.",
+   "fr": "Une appli gratuite et open source pour organiser vos jeux NES et SNES et y jouer. Disponible en février 2027.",
+   "de": "Eine kostenlose Open-Source-App, mit der du deine NES- und SNES-Spiele ordnest und spielst. Erscheint im Februar 2027.",
+   "it": "Un'app gratuita e open source per organizzare i tuoi giochi NES e SNES e giocarci. In arrivo a febbraio 2027.",
+   "pt-br": "Um app gratuito e de código aberto para organizar e jogar seus jogos de NES e SNES. Chega em fevereiro de 2027.",
+   "ru": "Бесплатное приложение с открытым исходным кодом, чтобы упорядочивать игры NES и SNES и играть в них. Выходит в феврале 2027 года.",
+   "ja": "NES と SNES のゲームを整理して遊べる、無料のオープンソースアプリ。2027 年 2 月登場。"
+  },
+  "r9.visit": {
+   "en": "VISIT RANCE9.COM ↗",
+   "es": "VISITA RANCE9.COM ↗",
+   "fr": "VISITER RANCE9.COM ↗",
+   "de": "RANCE9.COM BESUCHEN ↗",
+   "it": "VISITA RANCE9.COM ↗",
+   "pt-br": "VISITE RANCE9.COM ↗",
+   "ru": "ПЕРЕЙТИ НА RANCE9.COM ↗",
+   "ja": "RANCE9.COM へ ↗"
+  },
+  "r9.newtab": {
+   "en": "opens in a new tab",
+   "es": "se abre en una pestaña nueva",
+   "fr": "s'ouvre dans un nouvel onglet",
+   "de": "öffnet in einem neuen Tab",
+   "it": "si apre in una nuova scheda",
+   "pt-br": "abre em uma nova aba",
+   "ru": "откроется в новой вкладке",
+   "ja": "新しいタブで開きます"
+  },
+  "nf.heading": {
+   "en": "Page not found",
+   "es": "Página no encontrada",
+   "fr": "Page introuvable",
+   "de": "Seite nicht gefunden",
+   "it": "Pagina non trovata",
+   "pt-br": "Página não encontrada",
+   "ru": "Страница не найдена",
+   "ja": "ページが見つかりません"
+  },
+  "nf.back": {
+   "en": "Back to One Flame",
+   "es": "Volver a One Flame",
+   "fr": "Retour à One Flame",
+   "de": "Zurück zu One Flame",
+   "it": "Torna a One Flame",
+   "pt-br": "Voltar para One Flame",
+   "ru": "Назад к One Flame",
+   "ja": "One Flame のトップへ戻る"
+  },
+  "terms.heading": {
+   "en": "Terms",
+   "es": "Términos",
+   "fr": "Conditions",
+   "de": "Bedingungen",
+   "it": "Termini",
+   "pt-br": "Termos",
+   "ru": "Условия",
+   "ja": "利用規約"
+  },
+  "privacy.heading": {
+   "en": "Privacy",
+   "es": "Privacidad",
+   "fr": "Confidentialité",
+   "de": "Datenschutz",
+   "it": "Privacy",
+   "pt-br": "Privacidade",
+   "ru": "Конфиденциальность",
+   "ja": "プライバシー"
+  }
+ },
+ "dates": {
+  "en": {
+   "months": [
+    "JAN",
+    "FEB",
+    "MAR",
+    "APR",
+    "MAY",
+    "JUN",
+    "JUL",
+    "AUG",
+    "SEP",
+    "OCT",
+    "NOV",
+    "DEC"
+   ],
+   "pattern": "{MON} {d}, {yyyy}",
+   "example": "NOV 26, 2026"
+  },
+  "es": {
+   "months": [
+    "ENE",
+    "FEB",
+    "MAR",
+    "ABR",
+    "MAY",
+    "JUN",
+    "JUL",
+    "AGO",
+    "SEP",
+    "OCT",
+    "NOV",
+    "DIC"
+   ],
+   "pattern": "{d} {MON} {yyyy}",
+   "example": "26 NOV 2026"
+  },
+  "fr": {
+   "months": [
+    "JANV.",
+    "FÉVR.",
+    "MARS",
+    "AVR.",
+    "MAI",
+    "JUIN",
+    "JUIL.",
+    "AOÛT",
+    "SEPT.",
+    "OCT.",
+    "NOV.",
+    "DÉC."
+   ],
+   "pattern": "{d} {MON} {yyyy}",
+   "example": "26 NOV. 2026"
+  },
+  "de": {
+   "months": [
+    "JAN.",
+    "FEB.",
+    "MÄRZ",
+    "APR.",
+    "MAI",
+    "JUNI",
+    "JULI",
+    "AUG.",
+    "SEPT.",
+    "OKT.",
+    "NOV.",
+    "DEZ."
+   ],
+   "pattern": "{d}. {MON} {yyyy}",
+   "example": "26. NOV. 2026"
+  },
+  "it": {
+   "months": [
+    "GEN",
+    "FEB",
+    "MAR",
+    "APR",
+    "MAG",
+    "GIU",
+    "LUG",
+    "AGO",
+    "SET",
+    "OTT",
+    "NOV",
+    "DIC"
+   ],
+   "pattern": "{d} {MON} {yyyy}",
+   "example": "26 NOV 2026"
+  },
+  "pt-br": {
+   "months": [
+    "JAN",
+    "FEV",
+    "MAR",
+    "ABR",
+    "MAI",
+    "JUN",
+    "JUL",
+    "AGO",
+    "SET",
+    "OUT",
+    "NOV",
+    "DEZ"
+   ],
+   "pattern": "{d} {MON} {yyyy}",
+   "example": "26 NOV 2026"
+  },
+  "ru": {
+   "months": [
+    "ЯНВ",
+    "ФЕВ",
+    "МАР",
+    "АПР",
+    "МАЯ",
+    "ИЮН",
+    "ИЮЛ",
+    "АВГ",
+    "СЕН",
+    "ОКТ",
+    "НОЯ",
+    "ДЕК"
+   ],
+   "pattern": "{d} {MON} {yyyy}",
+   "example": "26 НОЯ 2026"
+  },
+  "ja": {
+   "months": null,
+   "pattern": "{yyyy} 年 {m} 月 {d} 日",
+   "example": "2026 年 11 月 26 日"
+  }
+ }
+}

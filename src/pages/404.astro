@@ -1,9 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { FOLDERS, language, t } from '../i18n';
+
+// When the missing address is under a language's folder, the page speaks that language; the menu and footer stay English.
+const words = Object.fromEntries(
+  FOLDERS.map((lang) => [lang, { lang: language(lang).htmlLang, heading: t(lang, 'nf.heading'), back: t(lang, 'nf.back') }]),
+);
 ---
 <Base title="Page not found - One Flame" description="Page not found." canonical={false}>
 <section class="post-page notfound"><div class="wrap">
 <h1>Page not found</h1>
 <a class="more" href="/">Back to One Flame</a>
 </div></section>
+<script is:inline type="application/json" id="notfound-words" set:html={JSON.stringify(words)} />
+<script is:inline>(function(){var w;try{w=JSON.parse(document.getElementById('notfound-words').textContent)}catch(e){return}var f=location.pathname.split('/')[1]||'';if(!Object.prototype.hasOwnProperty.call(w,f))return;var x=w[f],h=document.querySelector('.notfound h1'),a=document.querySelector('.notfound .more');document.documentElement.lang=x.lang;document.title=x.heading+' - One Flame';if(h)h.textContent=x.heading;if(a){a.textContent=x.back;a.href='/'+f+'/'}})();</script>
 </Base>

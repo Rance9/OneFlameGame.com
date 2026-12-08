@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Post from '../../../views/Post.astro';
+import { getNews } from '../../../lib/news';
+import { FOLDERS, type Lang } from '../../../i18n';
+
+export const getStaticPaths = (async () => {
+  const pages = await Promise.all(
+    FOLDERS.map(async (lang) => {
+      const items = await getNews(lang);
+      return items.map((item, i) => ({ params: { lang, slug: item.slug }, props: { item, newer: items[i - 1], older: items[i + 1] } }));
+    }),
+  );
+  return pages.flat();
+}) satisfies GetStaticPaths;
+
+const { item, newer, older } = Astro.props;
+const lang = Astro.params.lang as Lang;
+---
+<Post lang={lang} item={item} newer={newer} older={older} />

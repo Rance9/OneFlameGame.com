@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Rance9 from '../../views/Rance9.astro';
+import { FOLDERS, type Lang } from '../../i18n';
+
+export const getStaticPaths = (() => FOLDERS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+---
+<Rance9 lang={lang} />

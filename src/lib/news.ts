@@ -1,22 +1,50 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { localize, newsDate, type Lang } from '../i18n';
 
 export type Post = CollectionEntry<'news'>;
 
-/** Every post, newest first. Drafts show only on the development server. */
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('news', ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
+/**
+ * A post as one language shows it. Each post lives in src/content/news/<language>/<slug>.md. The English file decides
+ * that the post exists, its date, its cover and whether it is a draft; a language without its own file shows the
+ * English post, marked as English.
+ */
+export interface NewsItem {
+  slug: string;
+  /** The file this language shows: its own, or the English one. */
+  entry: Post;
+  /** True when this language has no file of its own and shows the English post. */
+  inEnglish: boolean;
+  date: Date;
+  cover: string;
 }
 
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+// a post saved straight in src/content/news/, outside any language's folder, is English
+const split = (post: Post) => {
+  const [first, ...rest] = post.id.split('/');
+  return rest.length ? { lang: first, slug: rest.join('/') } : { lang: 'en', slug: first };
+};
 
-/** NOV 21, 2026 */
-export const shortDate = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+/** Every post in this language, newest first. Drafts show only on the development server. */
+export async function getNews(lang: Lang): Promise<NewsItem[]> {
+  const all = await getCollection('news');
+  const english = all.filter((post) => split(post).lang === 'en' && (import.meta.env.DEV || !post.data.draft));
+  const own = new Map(all.filter((post) => split(post).lang === lang).map((post) => [split(post).slug, post]));
+  return english
+    .map((en) => {
+      const slug = split(en).slug;
+      const mine = lang === 'en' ? en : own.get(slug);
+      return { slug, entry: mine ?? en, inEnglish: !mine, date: en.data.date, cover: en.data.cover };
+    })
+    .sort((a, b) => b.date.valueOf() - a.date.valueOf() || a.slug.localeCompare(b.slug));
+}
+
+/** The date as the language writes it: NOV 26, 2026 in English. */
+export const shortDate = (lang: Lang, d: Date) => newsDate(lang, d);
 
 /** 2026-11-21 */
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
-export const postUrl = (post: Post) => `/news/${post.id}/`;
+export const postUrl = (lang: Lang, item: NewsItem) => localize(lang, `/news/${item.slug}/`);
 
 const SITE_HOSTS = new Set(['oneflamegame.com', 'www.oneflamegame.com']);
 

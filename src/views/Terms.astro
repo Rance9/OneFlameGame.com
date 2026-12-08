@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { terms, shortNotice, headings } from '../lib/terms';
+import { t, tn, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+// The English Terms are the binding version: other languages show them in English under their own heading.
+const note = tn(lang, 'legal.page');
+const heading = t(lang, 'terms.heading');
+// on translated pages the English text is marked as English, without changing its layout
+const English = lang === 'en' ? Fragment : 'div';
+const englishProps = lang === 'en' ? {} : { lang: 'en', class: 'in-english' };
+---
+<Base title={`${heading} - One Flame`} description={note ?? 'Playing and sharing One Flame.'} lang={lang} path="/terms/" englishCanonical={lang !== 'en'}>
+<section class="post-page terms legal"><div class="wrap">
+<h1>{heading}</h1>
+{note && <p class="note">{note}</p>}
+<English {...englishProps}>
+<p class="lead" style="margin:-4px 0 14px;color:var(--dim)">Playing and sharing One Flame.</p>
+<p class="vers">TERMS VERSION 1 &middot; FOR ONE FLAME V1.0.0<br><span>IN EFFECT FROM THE RELEASE OF ONE FLAME V1.0.0</span></p>
+<p class="lead intro">{terms.header[1]}</p>
+<div class="notice"><p class="nt">In short</p>{shortNotice.map((text) => <p>{text}</p>)}</div>
+<div class="body">{terms.sections.map((section) => (
+<Fragment><h2>{section.number}. {headings[section.head]}</h2>{section.paragraphs.map((text) => <p>{text}</p>)}{section.items.length > 0 && <ol>{section.items.map((item) => <li><b>{item.mark === '-' ? '•' : `${item.mark}.`}</b><span>{item.text}</span></li>)}</ol>}</Fragment>
+))}</div>
+</English>
+</div></section>
+</Base>

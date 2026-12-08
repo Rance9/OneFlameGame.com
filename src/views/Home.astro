@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import NightSky from '../components/NightSky.astro';
+import { getNews, shortDate, isoDate, postUrl } from '../lib/news';
+import { BADGES, localize, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const latest = (await getNews(lang)).slice(0, 3);
+const tagline = t(lang, 'home.tagline');
+const badges = BADGES[lang];
+// Apple's translated badges keep the English badge's height, at their own width.
+const appleWidth = badges.apple.ratio ? `calc(${(94 * badges.apple.ratio).toFixed(2)}px * var(--k))` : '';
+
+const trailerVideo = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'One Flame Game Trailer',
+  description: tagline,
+  thumbnailUrl: ['https://oneflamegame.com/img/trailer-poster.png'],
+  uploadDate: '2026-12-07T05:25:25-08:00',
+  duration: 'PT1M3S',
+  embedUrl: 'https://www.youtube.com/embed/NBwTuVSLOwc',
+};
+const cards = [1, 2, 3, 4, 5, 6] as const;
+const shots = [1, 2, 3, 4] as const;
+const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.classic', 'where.emulator'] as const;
+---
+<Base title="One Flame" description={tagline} lang={lang} path="/" home>
+
+<header class="hero"><NightSky /><div><picture><source srcset="/img/title-art.png" media="(prefers-reduced-motion: reduce)"><img src="/img/title-art-animated.gif" alt={t(lang, 'home.title_alt')} width="1024" height="636"></picture>
+<p class="tag">{tagline}</p><p class="cue">{t(lang, 'home.scroll')}<b>&#9660;</b></p></div></header>
+
+<section class="trailer" id="trailer"><div class="wrap">
+<h2>{t(lang, 'trailer.heading')}</h2>
+<div class="player">
+<a class="facade" href="https://www.youtube.com/watch?v=NBwTuVSLOwc" data-video="NBwTuVSLOwc" data-title={t(lang, 'trailer.frame')} aria-label={t(lang, 'trailer.play')}><img src="/img/trailer-poster.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="playmark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2h1v1H5zM5 3h2v1H5zM5 4h4v1H5zM5 5h6v1H5zM5 6h7v1H5zM5 7h9v1H5zM5 8h9v1H5zM5 9h7v1H5zM5 10h6v1H5zM5 11h4v1H5zM5 12h2v1H5zM5 13h1v1H5z"/></svg></span></a>
+</div>
+<a class="more" href="https://www.youtube.com/watch?v=NBwTuVSLOwc" target="_blank" rel="noopener">{t(lang, 'trailer.youtube')}</a>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(trailerVideo)} />
+</div></section>
+
+<section class="tale" id="tale"><div class="wrap"><div>
+<h2>{t(lang, 'tale.heading')}</h2>
+<p class="lead">{t(lang, 'tale.p1')}</p>
+<p>{t(lang, 'tale.p2')}</p>
+<p>{t(lang, 'tale.p3')}</p>
+<p>{t(lang, 'tale.p4')}</p>
+<p class="last">{t(lang, 'tale.p5')}</p>
+</div><div class="kids"><img src="/img/pair.png" alt={t(lang, 'img.pair')}></div></div></section>
+
+<section class="play" id="play"><div class="wrap">
+<h2>{t(lang, 'play.heading')}</h2>
+<p class="lead">{t(lang, 'play.lead')}</p>
+<div class="cards">
+{cards.map((n) => <div class="card"><img src={`/img/how-${n}.png`} alt={t(lang, `play.card${n}.alt`)} width="256" height="192"><h3>{t(lang, `play.card${n}.title`)}</h3><p>{t(lang, `play.card${n}.text`)}</p></div>)}
+</div>
+<div class="modes">
+<div class="mode"><b>{t(lang, 'play.together.label')}</b><span>{t(lang, 'play.together.text')}</span></div>
+<div class="mode"><b>{t(lang, 'play.alone.label')}</b><span>{t(lang, 'play.alone.text')}</span></div>
+</div></div></section>
+
+<section class="screens" id="screens"><div class="wrap">
+<h2>{t(lang, 'screens.heading')}</h2>
+<p class="lead">{t(lang, 'screens.lead')}</p>
+<div class="shots">
+{shots.map((n) => <figure><img src={`/img/s${n}.png`} alt={t(lang, `screens.s${n}.alt`)}><figcaption>{t(lang, `screens.s${n}.caption`)}</figcaption></figure>)}
+</div>
+</div></section>
+
+<section class="where" id="where"><div class="wrap">
+<h2>{t(lang, 'where.heading')}</h2>
+<p class="lead">{t(lang, 'where.lead')}</p>
+<ul>
+{where.map((key) => <li>{t(lang, key)}</li>)}
+</ul>
+<div class="stores">
+{!appleWidth ? (
+<span class="store asw"><img class="as" src={badges.apple.src} alt={badges.apple.alt}></span>
+) : (
+<span class="store asw native" style={`width:${appleWidth}`}><img class="as" src={badges.apple.src} alt={badges.apple.alt}></span>
+)}
+<span class="store gpw"><img class="gp" src={badges.google.src} alt={badges.google.alt}></span>
+<span class="store box steam"><img class="st" src="/img/steam-logo-white.png" alt="Steam"></span>
+<span class="box ccs"><img class="ci" src="/img/ccs-icon.png" alt=""><img class="cw" src="/img/ccs-wordmark.png" alt="Classic Cart Studio"></span>
+<a class="box rom" href={localize(lang, '/download/')} title={t(lang, 'where.rom.title')}><img class="ri" src="/img/rom-chip.png" alt=""><span><small>{t(lang, 'where.rom.small')}</small><b>{t(lang, 'where.rom.big')}</b></span></a>
+<span class="box rom cart"><img class="ci" src="/img/one-flame-cart.png" alt=""><span><small>{t(lang, 'where.cartbox.small')}</small><b>{t(lang, 'where.cartbox.big')}</b></span></span>
+</div>
+</div></section>
+
+{latest.length > 0 && (
+<section class="news" id="news"><div class="wrap">
+<h2>{t(lang, 'news.latest')}</h2>
+<div class="grid" data-count={latest.length}>
+{latest.map((item) => (
+<a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={item.inEnglish ? 'en' : undefined}>{item.entry.data.title}</h3><p lang={item.inEnglish ? 'en' : undefined}>{item.entry.data.summary}</p></div></article></a>
+))}
+</div>
+<a class="more" href={localize(lang, '/news/')}>{t(lang, 'news.all')}</a>
+</div></section>
+)}
+
+<script>
+  // The trailer: the poster is a link to the video's YouTube page. A plain click plays it here instead,
+  // in YouTube's privacy-enhanced player, which loads only then, in the page's language. Set up on every
+  // page change, since the client-side router swaps in a new page without reloading.
+  const PLAYER_ORIGIN = 'https://www.youtube-nocookie.com';
+  const music = () => document.getElementById('music') as HTMLAudioElement | null;
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLAnchorElement>('.facade').forEach((facade) => {
+      if (facade.dataset.ready) return;
+      facade.dataset.ready = 'yes';
+      facade.addEventListener('click', (event) => {
+        // With Ctrl, Cmd, Shift or Alt held, the browser follows the link as usual.
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const audio = music();
+        if (audio && !audio.paused) audio.pause();
+        const query = `?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&hl=${encodeURIComponent(document.documentElement.lang)}`;
+        const player = document.createElement('iframe');
+        player.src = `${PLAYER_ORIGIN}/embed/${facade.dataset.video}${query}`;
+        player.title = facade.dataset.title ?? '';
+        player.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        player.setAttribute('allowfullscreen', '');
+        player.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        player.width = '1920';
+        player.height = '1080';
+        facade.replaceWith(player);
+        player.focus();
+      });
+    });
+
+    // The music and the trailer never play at once: when the music starts, the trailer pauses.
+    // The music is kept across page changes, so this is set up on it only once.
+    const audio = music();
+    if (audio && !audio.dataset.trailer) {
+      audio.dataset.trailer = 'yes';
+      audio.addEventListener('play', () => {
+        const player = document.querySelector<HTMLIFrameElement>('.player iframe');
+        player?.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', PLAYER_ORIGIN);
+      });
+    }
+  });
+</script>
+
+</Base>

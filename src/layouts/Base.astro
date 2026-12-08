@@ -10,12 +10,17 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import NightSky from '../components/NightSky.astro';
 import { ClientRouter } from 'astro:transitions';
+import { LANGUAGES, language, localize, t, type Lang } from '../i18n';
 
 interface Props {
   /** The page title, shown in the browser tab and on share cards. */
   title: string;
   /** One line from the page, for search results and share cards. */
   description: string;
+  /** The page's language. */
+  lang?: Lang;
+  /** The page's English address, for example /news/; each language's address is made from it. */
+  path?: string;
   /** Site path of the share card picture. */
   image?: string;
   imageAlt?: string;
@@ -25,6 +30,8 @@ interface Props {
   active?: 'news' | 'rance9';
   /** False on the not-found page, which has no address of its own. */
   canonical?: boolean;
+  /** True on the translated Terms and Privacy pages: the English page is the canonical one, with no alternates. */
+  englishCanonical?: boolean;
   /** True for a twinkling night sky behind the whole page. */
   starry?: boolean;
 }
@@ -32,25 +39,36 @@ interface Props {
 const {
   title,
   description,
+  lang = 'en',
+  path = Astro.url.pathname,
   image = '/img/title-art.png',
-  imageAlt = 'One Flame: two children with a torch on a snowfield at night, mountains and a smoking volcano behind',
+  imageAlt,
   type = 'website',
   home = false,
   active,
   canonical = true,
+  englishCanonical = false,
   starry = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://oneflamegame.com');
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const pageUrl = new URL(path, site).href.toLowerCase();
+const here = language(lang);
+const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const urlFor = (l: Lang) => new URL(withSlash(localize(l, path)), site).href.toLowerCase();
+const pageUrl = englishCanonical ? urlFor('en') : urlFor(lang);
+// the English Terms and Privacy pages are the binding versions, and the translated ones point to them
+const legal = path === '/terms/' || path === '/privacy/';
+const alternates = canonical && !legal;
 const imageUrl = new URL(image, site).href;
 const beaconToken = import.meta.env.PROD ? import.meta.env.PUBLIC_CF_BEACON_TOKEN : undefined;
+// A first visit follows the browser's language, on English pages only; the visitor's own pick, once saved, always wins.
+const firstVisit = lang === 'en' && canonical;
 ---
 <!DOCTYPE html>
-<html lang="en" transition:animate="none">
+<html lang={here.htmlLang} transition:animate="none">
 <head>
 <meta charset="utf-8">
+{firstVisit && <script is:inline>(function(){try{if(localStorage.getItem('oneflame-language')!==null)return}catch(e){return}var f={en:'',es:'es',fr:'fr',de:'de',it:'it',pt:'pt-br',ru:'ru',ja:'ja'};var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var b=String(l[i]).toLowerCase().split('-')[0];if(Object.prototype.hasOwnProperty.call(f,b)){if(f[b])location.replace('/'+f[b]+location.pathname+location.search+location.hash);return}}})();</script>}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
@@ -58,22 +76,26 @@ const beaconToken = import.meta.env.PROD ? import.meta.env.PUBLIC_CF_BEACON_TOKE
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {canonical && <link rel="canonical" href={pageUrl}>}
+{alternates && LANGUAGES.map((l) => <link rel="alternate" hreflang={l.hreflang} href={urlFor(l.folder)}>)}
+{alternates && <link rel="alternate" hreflang="x-default" href={urlFor('en')}>}
 <meta property="og:site_name" content="OneFlameGame.com">
 <meta property="og:type" content={type}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 {canonical && <meta property="og:url" content={pageUrl}>}
+<meta property="og:locale" content={here.ogLocale}>
+{LANGUAGES.filter((l) => l.folder !== lang).map((l) => <meta property="og:locale:alternate" content={l.ogLocale}>)}
 <meta property="og:image" content={imageUrl}>
-<meta property="og:image:alt" content={imageAlt}>
+<meta property="og:image:alt" content={imageAlt ?? t(lang, 'home.title_alt')}>
 <meta name="twitter:card" content="summary_large_image">
 <ClientRouter />
 {beaconToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beaconToken, spa: true })}></script>}
 </head>
 <body class:list={[{ home, starry }]}>
 {starry && <NightSky fixed />}
-<Nav home={home} active={active} />
+<Nav home={home} active={active} lang={lang} path={path} />
 <slot />
-<Footer linksOnly={!home} />
+<Footer linksOnly={!home} lang={lang} />
 <audio id="music" src="/audio/one-flame-bone-hollows.m4a" loop preload="none" transition:persist="music-audio"></audio>
 </body>
 </html>

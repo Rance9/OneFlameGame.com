@@ -1,18 +1,24 @@
 ---
+import { localize, t, type Lang } from '../i18n';
+
 interface Props {
   /** True on every page but the main page: the footer is the row of links only. */
   linksOnly?: boolean;
+  lang?: Lang;
 }
-const { linksOnly = false } = Astro.props;
+const { linksOnly = false, lang = 'en' } = Astro.props;
+const rance9 = localize(lang, '/rance9/');
+// "Rance9" in the line about the game stays a link to About Rance9.
+const [beforeName, ...afterName] = t(lang, 'footer.indie').split('Rance9');
 ---
 {linksOnly ? (
-<footer class="links-only"><div class="fl"><a href="/news/">NEWS</a><a href="/rance9/">RANCE9</a><a href="/terms/">TERMS</a><a href="/privacy/">PRIVACY</a><a href="#">BACK TO TOP &#8593;</a></div></footer>
+<footer class="links-only"><div class="fl"><a href={localize(lang, '/news/')}>{t(lang, 'footer.news')}</a><a href={rance9}>RANCE9</a><a href={localize(lang, '/terms/')}>{t(lang, 'footer.terms')}</a><a href={localize(lang, '/privacy/')}>{t(lang, 'footer.privacy')}</a><a href="#">{t(lang, 'footer.top')}</a></div></footer>
 ) : (
-<footer><div class="wrap"><a href="/rance9/"><img src="/img/rance9.png" alt="Rance9"></a>
-<div><p>One Flame is an independent game by <a class="pub" href="/rance9/" title="About Rance9">Rance9</a>. It is not affiliated with, endorsed by, sponsored by or licensed by Nintendo.</p>
-<p>Nintendo, NES and NES Classic Edition are trademarks of Nintendo. All other trademarks are the property of their respective owners.</p>
-<p class="credits">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC. &copy;2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.</p>
-<p class="copy">&copy; 2026 Rance9 LLC. All rights reserved.</p>
+<footer><div class="wrap"><a href={rance9}><img src="/img/rance9.png" alt="Rance9"></a>
+<div><p>{beforeName}<a class="pub" href={rance9} title={t(lang, 'r9.heading')}>Rance9</a>{afterName.join('Rance9')}</p>
+<p>{t(lang, 'footer.marks')}</p>
+<p class="credits" lang={lang === 'en' ? undefined : 'en'}>{t(lang, 'footer.credits')}</p>
+<p class="copy">{t(lang, 'footer.copy')}</p>
 </div></div>
-<div class="fl"><a href="/news/">NEWS</a><a href="/rance9/">RANCE9</a><a href="/terms/">TERMS</a><a href="/privacy/">PRIVACY</a><a href="#">BACK TO TOP &#8593;</a></div></footer>
+<div class="fl"><a href={localize(lang, '/news/')}>{t(lang, 'footer.news')}</a><a href={rance9}>RANCE9</a><a href={localize(lang, '/terms/')}>{t(lang, 'footer.terms')}</a><a href={localize(lang, '/privacy/')}>{t(lang, 'footer.privacy')}</a><a href="#">{t(lang, 'footer.top')}</a></div></footer>
 )}

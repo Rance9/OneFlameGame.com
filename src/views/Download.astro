@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import releaseData from '../data/release.json';
+import { shortNotice } from '../lib/terms';
+import { localize, t, tn, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Release {
+  released: boolean;
+  /** For example 1.0.0 */
+  version?: string;
+  /** For example one-flame-v1.0.0.nes */
+  fileName?: string;
+  /** For example 512 KB */
+  sizeText?: string;
+  sha256?: string;
+}
+
+const { lang } = Astro.props;
+const release = releaseData as Release;
+const ready = release.released && release.version && release.fileName && release.sizeText && release.sha256;
+if (release.released && !ready) {
+  throw new Error('src/data/release.json: "released" is true, so version, fileName, sizeText and sha256 are all needed.');
+}
+const downloadUrl = ready ? `https://download.oneflamegame.com/one-flame-v${release.version}.nes` : '';
+// the Terms are in English in every language, and each translated page says so
+const termsNote = tn(lang, 'legal.terms');
+const how = ['dl.how.emulator', 'dl.how.ccs', 'dl.how.classic'] as const;
+---
+<Base title={`${t(lang, 'dl.heading')} - One Flame`} description={t(lang, 'dl.lead')} lang={lang} path="/download/" starry>
+<section class="post-page terms dl"><div class="wrap">
+<h1>{t(lang, 'dl.heading')}</h1>
+<p class="lead" style="margin:-4px 0 14px;color:var(--dim)">{t(lang, 'dl.lead')}</p>
+{ready ? (
+<Fragment>
+<div class="card"><img src="/img/rom-chip.png" alt=""><div>
+<h3>One Flame v{release.version}</h3>
+<p class="facts">{t(lang, 'dl.file')} <code class="fn">{release.fileName}</code><br>{t(lang, 'dl.size')} {release.sizeText}<br>{t(lang, 'dl.sha')} <code>{release.sha256}</code></p>
+</div></div>
+<a class="getit" href={downloadUrl} referrerpolicy="no-referrer-when-downgrade">{t(lang, 'dl.button', { version: release.version!.toUpperCase() })}</a>
+<p class="free">{t(lang, 'dl.free')}</p>
+<div class="body">
+<h2>{t(lang, 'dl.how')}</h2>
+<ul>{how.map((key) => <li>{t(lang, key)}</li>)}</ul>
+<h2>{t(lang, 'dl.terms')}</h2>
+{termsNote && <p class="note">{termsNote}</p>}
+<div class="notice" lang={lang === 'en' ? undefined : 'en'}>{shortNotice.map((text) => <p>{text}</p>)}</div>
+<a class="more" href={localize(lang, '/terms/')}>{t(lang, 'dl.read_terms')}</a>
+</div>
+</Fragment>
+) : (
+<div class="soonbox"><div class="soonmark"><img class="soonimg" src="/img/rom-chip.png" alt="">
+<span class="tag3">{t(lang, 'dl.soon')}</span></div>
+<p class="soon">{t(lang, 'dl.soon_text')}</p>
+<p class="small">{t(lang, 'dl.copy')}</p></div>
+)}
+</div></section>
+</Base>

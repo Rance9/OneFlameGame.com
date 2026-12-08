@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Download from '../../views/Download.astro';
+import { FOLDERS, type Lang } from '../../i18n';
+
+export const getStaticPaths = (() => FOLDERS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+---
+<Download lang={lang} />

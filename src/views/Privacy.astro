@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import privacy from '../data/privacy.json';
+import { t, tn, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const firstSentence = privacy.intro.split('. ')[0] + '.';
+// The English Privacy page is the binding version: other languages show it in English under their own heading.
+const note = tn(lang, 'legal.page');
+const heading = lang === 'en' ? privacy.title : t(lang, 'privacy.heading');
+// on translated pages the English text is marked as English, without changing its layout
+const English = lang === 'en' ? Fragment : 'div';
+const englishProps = lang === 'en' ? {} : { lang: 'en', class: 'in-english' };
+---
+<Base title={`${heading} - One Flame`} description={note ?? firstSentence} lang={lang} path="/privacy/" englishCanonical={lang !== 'en'}>
+<section class="post-page terms legal"><div class="wrap">
+<h1>{heading}</h1>
+{note && <p class="note">{note}</p>}
+<English {...englishProps}>
+<p class="vers">{privacy.updated.toUpperCase()}</p>
+<p class="lead intro">{privacy.intro}</p>
+<div class="body">{privacy.sections.map((section) => (
+<Fragment><h2>{section.head}</h2>{section.paragraphs.map((text) => <p>{text}</p>)}{section.items.length > 0 && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}</Fragment>
+))}</div>
+</English>
+</div></section>
+</Base>

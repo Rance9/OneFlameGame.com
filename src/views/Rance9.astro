@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<Base title={`${t(lang, 'r9.heading')} - One Flame`} description={t(lang, 'r9.lead')} lang={lang} path="/rance9/" active="rance9" starry>
+<section class="r9"><div class="wrap">
+<a href="https://rance9.com" target="_blank" rel="noopener"><img class="logo" src="/img/rance9.png" alt="Rance9"></a>
+<h1>{t(lang, 'r9.heading')}</h1>
+<p class="lead">{t(lang, 'r9.lead')}</p>
+<p>{t(lang, 'r9.p')}</p>
+<div class="also"><img class="ccs-icon" src="/img/ccs-icon.png" alt=""><div>
+<span class="tag2">{t(lang, 'r9.also')}</span>
+<h3 class="ccs-mark"><img src="/img/ccs-wordmark.png" alt="Classic Cart Studio"></h3>
+<h4 class="slogan">{t(lang, 'r9.slogan')}</h4>
+<p>{t(lang, 'r9.ccs')}</p>
+</div></div>
+<a class="go" href="https://rance9.com" target="_blank" rel="noopener">{t(lang, 'r9.visit')}<small>{t(lang, 'r9.newtab')}</small></a>
+</div></section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import NewsList from '../../../views/NewsList.astro';
+import { getNews } from '../../../lib/news';
+import { FOLDERS, type Lang } from '../../../i18n';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const pages = await Promise.all(
+    // Posts per News page: the featured post and a grid of six.
+    FOLDERS.map(async (lang) => paginate(await getNews(lang), { pageSize: 7, params: { lang } })),
+  );
+  return pages.flat();
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const lang = Astro.params.lang as Lang;
+---
+<NewsList lang={lang} page={page} />

@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { shortDate, isoDate, postUrl, externalLinksInNewTab, type NewsItem } from '../lib/news';
+import { localize, tn, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  item: NewsItem;
+  newer?: NewsItem;
+  older?: NewsItem;
+}
+
+const { lang, item, newer, older } = Astro.props;
+const { Content } = await render(item.entry);
+// links to other websites open in a new tab
+const bodyHtml = item.entry.rendered?.html;
+const { title, summary, coverAlt, coverCaption } = item.entry.data;
+const { date, cover } = item;
+// a post with no file in this language shows the English post, marked as English
+const en = item.inEnglish ? 'en' : undefined;
+const inEnglish = item.inEnglish ? tn(lang, 'news.in_english') : null;
+const enOf = (other: NewsItem) => (other.inEnglish ? 'en' : undefined);
+---
+<Base title={`${title} - One Flame`} description={summary} lang={lang} path={`/news/${item.slug}/`} image={cover} imageAlt={coverAlt} type="article" active="news">
+<section class="post-page"><div class="wrap">
+<a class="back" href={localize(lang, '/news/')}>{t(lang, 'news.back')}</a>
+<p class="meta"><time datetime={isoDate(date)}>{shortDate(lang, date)}</time> <span>&middot; RANCE9</span></p>
+{inEnglish && <p class="note">{inEnglish}</p>}
+<h1 lang={en}>{title}</h1>
+<figure lang={en}><img src={cover} alt={coverAlt}>{coverCaption && <figcaption>{coverCaption}</figcaption>}</figure>
+<div class="body entry" lang={en}>{bodyHtml !== undefined ? <Fragment set:html={externalLinksInNewTab(bodyHtml)} /> : <Content />}</div>
+{(newer || older) && <div class="next">{newer && <a href={postUrl(lang, newer)}><small>{t(lang, 'news.newer')}</small><b lang={enOf(newer)}>{newer.entry.data.title}</b></a>}{older && <a class:list={['r', { solo: !newer }]} href={postUrl(lang, older)}><small>{t(lang, 'news.older')}</small><b lang={enOf(older)}>{older.entry.data.title}</b></a>}</div>}
+</div></section>
+</Base>
