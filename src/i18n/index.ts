@@ -1,9 +1,14 @@
 // The site's words in eight languages, from site-text.json, and the addresses that go with them.
 // English pages keep their addresses; every other language has the same pages under its own folder.
 import text from './site-text.json';
+// Lines added on the site since site-text.json was supplied. They stay in a file of their own, so a newer
+// site-text.json can be swapped in whole without losing them.
+import more from './more-text.json';
 
 export type Lang = 'en' | 'es' | 'fr' | 'de' | 'it' | 'pt-br' | 'ru' | 'ja';
-export type Key = keyof typeof text.strings;
+export type Key = keyof typeof text.strings | keyof typeof more.strings;
+
+const STRINGS: Record<string, Record<string, string | null>> = { ...more.strings, ...text.strings };
 
 export interface Language {
   folder: Lang;
@@ -23,8 +28,8 @@ export const language = (lang: Lang): Language => LANGUAGES.find((l) => l.folder
 
 /** The line for this key in this language, or null where the language doesn't show it. */
 export function tn(lang: Lang, key: Key, vars: Record<string, string | number> = {}): string | null {
-  const entry = text.strings[key] as Record<string, string | null> | undefined;
-  if (!entry || !(lang in entry)) throw new Error(`site-text.json has no "${key}" for ${lang}`);
+  const entry = STRINGS[key];
+  if (!entry || !(lang in entry)) throw new Error(`The site's text has no "${key}" for ${lang}`);
   const value = entry[lang];
   if (value === null) return null;
   return value.replace(/\{(\w+)\}/g, (all, name: string) => (name in vars ? String(vars[name]) : all));
