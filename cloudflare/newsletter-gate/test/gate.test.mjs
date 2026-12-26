@@ -62,6 +62,7 @@ test('a good sign-up goes to Buttondown with the visitor IP, and nothing else', 
   assert.equal(calls.buttondown.length, 1);
   assert.deepEqual(calls.buttondown[0].body, { email_address: 'player@example.com', ip_address: '203.0.113.7' });
   assert.equal(calls.buttondown[0].headers.Authorization, 'Token test-key');
+  assert.equal(calls.buttondown[0].headers['X-API-Version'], '2026-11-10');
 });
 
 test('requests from other sites are refused', async () => {
@@ -141,7 +142,8 @@ test('the overall caps hold, whoever signs up', async () => {
 });
 
 test('Buttondown answers: already on the list looks like success; full or down means try later', async () => {
-  buttondownAnswer = () => new Response(JSON.stringify({ detail: 'That email address is already subscribed.' }), { status: 400 });
+  // Buttondown's real answer for an address already on the list (seen Dec 26, 2026, API version 2026-11-10)
+  buttondownAnswer = () => new Response(JSON.stringify({ code: 'email_already_exists', detail: 'That email address is already subscribed.', metadata: {} }), { status: 400 });
   assert.deepEqual(await body(await post(good('a@example.com'), { ip: '198.51.100.1' })), { ok: true });
   buttondownAnswer = () => new Response(JSON.stringify({ code: 'newsletter_not_accepting_subscribers' }), { status: 400 });
   assert.deepEqual(await body(await post(good('b@example.com'), { ip: '198.51.100.2' })), { ok: false, reason: 'busy' });

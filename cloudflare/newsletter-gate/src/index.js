@@ -8,6 +8,8 @@ const DAY = 86_400_000;
 const MAX_BODY = 4096;
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const BUTTONDOWN = 'https://api.buttondown.com/v1/subscribers';
+// the Buttondown API version this code was written and tested against, sent with every request
+const BUTTONDOWN_VERSION = '2026-11-10';
 
 // Per visitor, per address and overall. Buttondown takes 100 API sign-ups a day by default, so the overall
 // daily cap stays under that. Each can be overridden with a variable of the same name.
@@ -120,7 +122,7 @@ async function addToButtondown(env, email, ip) {
   try {
     res = await fetch(BUTTONDOWN, {
       method: 'POST',
-      headers: { Authorization: `Token ${env.BUTTONDOWN_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Token ${env.BUTTONDOWN_API_KEY}`, 'Content-Type': 'application/json', 'X-API-Version': BUTTONDOWN_VERSION },
       body: JSON.stringify(payload),
     });
   } catch {
