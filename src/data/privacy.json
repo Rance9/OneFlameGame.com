@@ -1,6 +1,6 @@
 {
   "title": "Privacy",
-  "updated": "Last updated December 7, 2026.",
+  "updated": "Last updated December 26, 2026.",
   "intro": "OneFlameGame.com is the website for One Flame, an independent game by Rance9 LLC. We built this site and the game to collect as little as possible. This page explains what is collected, by whom, and why.",
   "sections": [
     {
@@ -20,8 +20,8 @@
     {
       "head": "What we never collect",
       "paragraphs": [
-        "We do not ask for or collect your name, email address, phone number, postal address, payment details or account details. There are no sign-ups, forms, comments, likes or accounts on this site, and downloading One Flame never requires any information from you.",
-        "We do not sell, rent or share personal information, and we do not use advertising, ad networks or tracking across other websites."
+        "We do not ask for or collect your name, phone number, postal address, payment details or account details. The only thing we ever ask for is your email address, and only if you sign up for the newsletter (see below). There are no accounts, comments or likes on this site, and downloading One Flame never requires any information from you.",
+        "We do not sell or rent personal information, and we do not use advertising, ad networks or tracking across other websites."
       ],
       "items": []
     },
@@ -46,9 +46,19 @@
       "items": []
     },
     {
+      "head": "The newsletter",
+      "paragraphs": [
+        "If you sign up for the One Flame newsletter, we ask for your email address and use it to send you the newsletter, and for nothing else. First you get one email asking you to confirm, and no newsletter is sent until you click the link in it. We send the newsletter only because you asked for it, and you can unsubscribe at any time with the link in every email.",
+        "The list is kept by Buttondown, a newsletter service that sends the emails for us. Buttondown handles subscribers' information on our behalf and stores it in the United States, under its Privacy Policy and Data Processing Agreement. When you sign up, it receives your email address and your IP address. When we send a newsletter, it records, for each subscriber, whether the email was opened and which of its links were clicked. We use that only to see what readers find useful.",
+        "Sign-ups first pass through a small service of ours on Cloudflare that keeps out automated sign-ups. It uses Cloudflare Turnstile, which checks your browser using your IP address and details about your browser and device, solely to detect and block bots, under Cloudflare's Turnstile Privacy Addendum. Nothing is loaded from Cloudflare for this until you start using the sign-up form. To stop anyone from flooding the form, the service also counts sign-ups using scrambled codes made from your IP address and your email address. The codes can't be turned back into either address, the service never stores the addresses themselves, and the counts are deleted within two days.",
+        "We keep your email address for as long as you stay subscribed. If you unsubscribe, Buttondown keeps a record that the address unsubscribed, so it is never emailed again. To have your address removed completely, write to us."
+      ],
+      "items": []
+    },
+    {
       "head": "Hosting and security",
       "paragraphs": [
-        "This site is hosted on GitHub Pages. Its visit statistics and download count run on Cloudflare. To deliver pages and downloads, GitHub and Cloudflare receive your IP address, as any web service does, and GitHub logs and stores visitors' IP addresses for security purposes. They handle that information under their own privacy policies (GitHub's Privacy Statement and Cloudflare's Privacy Policy). We do not receive those logs."
+        "This site is hosted on GitHub Pages. Its visit statistics, download count and newsletter sign-up run on Cloudflare. To deliver pages and downloads, GitHub and Cloudflare receive your IP address, as any web service does, and GitHub logs and stores visitors' IP addresses for security purposes. They handle that information under their own privacy policies (GitHub's Privacy Statement and Cloudflare's Privacy Policy). We do not receive those logs."
       ],
       "items": []
     },
@@ -62,7 +72,7 @@
     {
       "head": "Cookies",
       "paragraphs": [
-        "This site does not set cookies. Our own pages and our analytics use no cookies or similar tracking technologies. The one exception is the trailer: once you press play, YouTube may store information in your browser, as described above.",
+        "This site does not set cookies. Our own pages and our analytics use no cookies or similar tracking technologies. There are two exceptions: once you press play on the trailer, YouTube may store information in your browser, as described above, and once you start using the newsletter sign-up form, Cloudflare's bot check may do the same.",
         "If you pick a language with the language button, your browser keeps that choice on your device so the site opens in that language next time. It stays in your browser, is never sent to us or anyone else, and you can remove it by clearing this site's data in your browser."
       ],
       "items": []
@@ -81,14 +91,14 @@
     {
       "head": "Children",
       "paragraphs": [
-        "One Flame is made for players of all ages. Because neither the site nor the game collects personal information from anyone, we do not knowingly collect personal information from children."
+        "One Flame is made for players of all ages, but the newsletter is for people 16 and older. If you're younger, please don't sign up. Apart from the newsletter, neither the site nor the game collects personal information from anyone, and we do not knowingly collect personal information from children. If you believe a child has signed up, write to us and we will delete the address."
       ],
       "items": []
     },
     {
       "head": "Your choices and rights",
       "paragraphs": [
-        "You can block Cloudflare Web Analytics with your browser's privacy settings or a content blocker, and the site will still work. Since we hold no personal information about you, there is nothing for us to look up, correct or delete, but you are welcome to write to us with any question about your privacy, wherever you live."
+        "You can block Cloudflare Web Analytics with your browser's privacy settings or a content blocker, and the site will still work. If you subscribe to the newsletter, you can unsubscribe at any time with the link in any email, and you can write to us to see, correct or delete your address. Otherwise we hold no personal information about you, so there is nothing for us to look up, correct or delete, but you are welcome to write to us with any question about your privacy, wherever you live. If you live in the EU or the UK, you can also complain to your local data protection authority."
       ],
       "items": []
     },
