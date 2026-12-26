@@ -1,0 +1,52 @@
+{
+  "subject": {
+    "en": "You're subscribed to the One Flame newsletter",
+    "es": "Tu suscripción al boletín de One Flame está confirmada",
+    "fr": "Votre inscription à la lettre d'information de One Flame est confirmée",
+    "de": "Deine Anmeldung zum One-Flame-Newsletter ist bestätigt",
+    "it": "La tua iscrizione alla newsletter di One Flame è confermata",
+    "pt-br": "Sua inscrição na newsletter do One Flame está confirmada",
+    "ru": "Вы подписались на рассылку One Flame",
+    "ja": "One Flame ニュースレターへの登録が完了しました"
+  },
+  "title": {
+    "en": "You're all set",
+    "es": "Todo listo",
+    "fr": "C'est fait",
+    "de": "Geschafft",
+    "it": "Ci siamo",
+    "pt-br": "Tudo pronto",
+    "ru": "Готово",
+    "ja": "登録が完了しました"
+  },
+  "body": {
+    "en": "Thanks for confirming. When there's news about One Flame, it will come straight to your inbox. Everything posted so far is on the site.",
+    "es": "Gracias por confirmar. Cuando haya noticias de One Flame, te llegarán directo a tu bandeja de entrada. Todo lo publicado hasta ahora está en el sitio.",
+    "fr": "Merci d'avoir confirmé. Quand il y aura des nouvelles de One Flame, elles arriveront directement dans votre boîte de réception. Tout ce qui a été publié jusqu'ici se trouve sur le site.",
+    "de": "Danke für die Bestätigung. Wenn es Neuigkeiten zu One Flame gibt, landen sie direkt in deinem Postfach. Alles, was bisher erschienen ist, findest du auf der Website.",
+    "it": "Grazie per la conferma. Quando ci saranno novità su One Flame, arriveranno dritte nella tua casella di posta. Tutto quello che è uscito finora è sul sito.",
+    "pt-br": "Obrigado por confirmar. Quando houver novidades sobre One Flame, elas vão chegar direto na sua caixa de entrada. Tudo o que já foi publicado está no site.",
+    "ru": "Спасибо за подтверждение. Когда появятся новости об One Flame, они придут прямо к вам на почту. Всё, что уже опубликовано, есть на сайте.",
+    "ja": "ご確認ありがとうございます。One Flame のニュースがあると、メールで直接お届けします。これまでの記事はサイトで読めます。"
+  },
+  "button": {
+    "en": "READ THE NEWS",
+    "es": "LEER LAS NOTICIAS",
+    "fr": "LIRE LES ACTUALITÉS",
+    "de": "NEWS LESEN",
+    "it": "LEGGI LE NOTIZIE",
+    "pt-br": "LER AS NOVIDADES",
+    "ru": "ЧИТАТЬ НОВОСТИ",
+    "ja": "ニュースを読む"
+  },
+  "unsubscribe": {
+    "en": "Changed your mind? You can [unsubscribe here].",
+    "es": "¿Cambiaste de idea? Puedes [darte de baja aquí].",
+    "fr": "Vous avez changé d'avis ? Vous pouvez [vous désinscrire ici].",
+    "de": "Du hast es dir anders überlegt? Hier kannst du dich [abmelden].",
+    "it": "Hai cambiato idea? Puoi [annullare l'iscrizione qui].",
+    "pt-br": "Mudou de ideia? Você pode [cancelar a inscrição aqui].",
+    "ru": "Передумали? [Отписаться можно здесь].",
+    "ja": "気が変わったときは、[こちらから配信を停止]できます。"
+  }
+}
