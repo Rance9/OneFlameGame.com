@@ -51,7 +51,7 @@ test('accepts ordinary addresses and refuses broken ones', () => {
   for (const bad of ['', 'player', 'player@', '@example.com', 'a@b', 'two@@example.com', 'a@b@example.com', 'space @example.com', 'dot.@example.com', '.dot@example.com', 'a..b@example.com', 'player@example', 'player@-bad.com', `${'x'.repeat(65)}@example.com`]) assert.equal(validEmail(bad), false, bad);
 });
 
-test('a good sign-up goes to Buttondown with the visitor IP, and nothing else', async () => {
+test('a good sign-up goes to Buttondown with the visitor IP and page language, and nothing else', async () => {
   const res = await post(good());
   assert.equal(res.status, 200);
   assert.deepEqual(await body(res), { ok: true });
@@ -60,9 +60,25 @@ test('a good sign-up goes to Buttondown with the visitor IP, and nothing else', 
   assert.equal(calls.turnstile[0].response, 'token-from-the-page');
   assert.equal(calls.turnstile[0].remoteip, '203.0.113.7');
   assert.equal(calls.buttondown.length, 1);
-  assert.deepEqual(calls.buttondown[0].body, { email_address: 'player@example.com', ip_address: '203.0.113.7' });
+  assert.deepEqual(calls.buttondown[0].body, { email_address: 'player@example.com', ip_address: '203.0.113.7', metadata: { lang: 'en' } });
   assert.equal(calls.buttondown[0].headers.Authorization, 'Token test-key');
   assert.equal(calls.buttondown[0].headers['X-API-Version'], '2026-11-10');
+});
+
+test('the page language is passed on only when it is one of the site languages', async () => {
+  let n = 0;
+  const sent = async (lang) => {
+    calls.buttondown = [];
+    n += 1; // a different visitor and address each time, to stay inside the per-visitor limits
+    const fields = good(`player${n}@example.com`);
+    if (lang === undefined) delete fields.lang; else fields.lang = lang;
+    assert.equal((await post(fields, { ip: `203.0.113.${n}` })).status, 200);
+    return calls.buttondown[0].body.metadata;
+  };
+  assert.deepEqual(await sent('ru'), { lang: 'ru' });
+  assert.deepEqual(await sent('pt-br'), { lang: 'pt-br' });
+  assert.deepEqual(await sent('ja'), { lang: 'ja' });
+  for (const odd of ['xx', 'RU', 'en-US', '<b>', '', undefined]) assert.deepEqual(await sent(odd), { lang: 'en' }, String(odd));
 });
 
 test('requests from other sites are refused', async () => {

@@ -10,6 +10,9 @@ const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const BUTTONDOWN = 'https://api.buttondown.com/v1/subscribers';
 // the Buttondown API version this code was written and tested against, sent with every request
 const BUTTONDOWN_VERSION = '2026-11-10';
+// the site's languages. The language of the page someone signed up on goes to Buttondown with the address, so the
+// confirmation email comes in that language; anything else counts as English.
+const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt-br', 'ru', 'ja'];
 
 // Per visitor, per address and overall. Buttondown takes 100 API sign-ups a day by default, so the overall
 // daily cap stays under that. Each can be overridden with a variable of the same name.
@@ -114,9 +117,9 @@ async function verifyTurnstile(env, token, ip) {
 }
 
 /** Adds the address to Buttondown, which sends the confirmation email. Returns ok, invalid or busy. */
-async function addToButtondown(env, email, ip) {
+async function addToButtondown(env, email, ip, lang) {
   if (!env.BUTTONDOWN_API_KEY) return 'busy';
-  const payload = { email_address: email };
+  const payload = { email_address: email, metadata: { lang } };
   if (ip) payload.ip_address = ip;
   let res;
   try {
@@ -188,6 +191,7 @@ export default {
     if (text === null) return reply(false, 'invalid', 413);
     const fields = parseFields(text, request.headers.get('Content-Type'));
     const email = typeof fields.email === 'string' ? fields.email.trim() : '';
+    const lang = LANGS.includes(fields.lang) ? fields.lang : 'en';
     const token = String(fields['cf-turnstile-response'] ?? fields.token ?? '');
     const ip = request.headers.get('CF-Connecting-IP') || '';
     const now = Date.now();
@@ -225,7 +229,7 @@ export default {
       return reply(true, '', 200);
     }
 
-    const result = await addToButtondown(env, email, ip);
+    const result = await addToButtondown(env, email, ip, lang);
     if (result === 'ok') return reply(true, '', 200);
     if (result === 'invalid') return reply(false, 'invalid', 400);
     return reply(false, 'busy', 503);
