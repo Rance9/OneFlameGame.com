@@ -1,0 +1,52 @@
+{
+  "subject": {
+    "en": "Confirm your email for the One Flame newsletter",
+    "es": "Confirma tu correo para el boletín de One Flame",
+    "fr": "Confirmez votre e-mail pour la lettre d'information de One Flame",
+    "de": "Bestätige deine E-Mail-Adresse für den One-Flame-Newsletter",
+    "it": "Conferma la tua email per la newsletter di One Flame",
+    "pt-br": "Confirme seu e-mail para a newsletter do One Flame",
+    "ru": "Подтвердите адрес для рассылки One Flame",
+    "ja": "One Flame ニュースレターのメールアドレスを確認してください"
+  },
+  "title": {
+    "en": "Almost there",
+    "es": "Ya casi está",
+    "fr": "Presque fini",
+    "de": "Fast geschafft",
+    "it": "Ci siamo quasi",
+    "pt-br": "Quase lá",
+    "ru": "Почти готово",
+    "ja": "あと少しです"
+  },
+  "body": {
+    "en": "Click the button below to confirm that you'd like the One Flame newsletter sent to this address.",
+    "es": "Haz clic en el botón de abajo para confirmar que quieres recibir el boletín de One Flame en esta dirección.",
+    "fr": "Cliquez sur le bouton ci-dessous pour confirmer que vous souhaitez recevoir la lettre d'information de One Flame à cette adresse.",
+    "de": "Klicke auf den Button unten, um zu bestätigen, dass du den One-Flame-Newsletter an diese Adresse bekommen möchtest.",
+    "it": "Clicca il pulsante qui sotto per confermare che vuoi ricevere la newsletter di One Flame a questo indirizzo.",
+    "pt-br": "Clique no botão abaixo para confirmar que você quer receber a newsletter do One Flame neste endereço.",
+    "ru": "Нажмите на кнопку ниже, чтобы подтвердить, что хотите получать рассылку One Flame на этот адрес.",
+    "ja": "下のボタンをクリックして、このアドレスで One Flame のニュースレターを受け取ることを確定してください。"
+  },
+  "button": {
+    "en": "CONFIRM YOUR SUBSCRIPTION",
+    "es": "CONFIRMAR SUSCRIPCIÓN",
+    "fr": "CONFIRMER MON INSCRIPTION",
+    "de": "ANMELDUNG BESTÄTIGEN",
+    "it": "CONFERMA L'ISCRIZIONE",
+    "pt-br": "CONFIRMAR INSCRIÇÃO",
+    "ru": "ПОДТВЕРДИТЬ ПОДПИСКУ",
+    "ja": "登録を確定する"
+  },
+  "ignore": {
+    "en": "Didn't sign up? Just ignore this email. You won't be subscribed unless you click the button.",
+    "es": "¿No fuiste tú? Ignora este correo. La suscripción solo se activa si haces clic en el botón.",
+    "fr": "Ce n'est pas vous ? Ignorez simplement cet e-mail. L'inscription n'est validée que si vous cliquez sur le bouton.",
+    "de": "Du hast dich nicht angemeldet? Dann ignoriere diese E-Mail einfach. Ohne Klick auf den Button wirst du nicht angemeldet.",
+    "it": "Non hai chiesto tu l'iscrizione? Ignora questa email. L'iscrizione si attiva solo se clicchi il pulsante.",
+    "pt-br": "Não foi você? É só ignorar este e-mail. A inscrição só é concluída se você clicar no botão.",
+    "ru": "Не подписывались? Просто не обращайте внимания на это письмо. Без нажатия на кнопку подписка не оформится.",
+    "ja": "登録した覚えがない場合は、このメールを無視してください。ボタンをクリックしない限り、登録されることはありません。"
+  }
+}

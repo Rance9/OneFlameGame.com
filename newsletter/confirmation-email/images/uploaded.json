@@ -1,0 +1,70 @@
+{
+  "logo": {
+    "sha256": "0fadc9823db9814c5f0c2c2945e88dd7d8c4ad63aa4cc70fa5b88af2f7772ad2",
+    "url": "https://assets.buttondown.email/images/5379757b-2829-4434-8b0d-d956eba1199a.png"
+  },
+  "title-en": {
+    "sha256": "33d87cb5a825ab215ed1d1f8b4837cfd2132ace7584b7d24e2ab796d8ca1600d",
+    "url": "https://assets.buttondown.email/images/e55d062a-d744-4ebe-8f1d-2bddf86aa5ed.png"
+  },
+  "button-en": {
+    "sha256": "4482625307d85e26b8126e0ee4fb9bb090bb5eee361d4725cfea489542d3fece",
+    "url": "https://assets.buttondown.email/images/760b4e2b-b274-4b6c-8dd5-f93b2cae973b.png"
+  },
+  "title-es": {
+    "sha256": "185f3a2247cac591299190ad80d0657b3ac3c32a487c697d5da343c98f584f78",
+    "url": "https://assets.buttondown.email/images/15a3cb85-3701-4d3e-b288-7d052d5a708a.png"
+  },
+  "button-es": {
+    "sha256": "46e4924907be2e89feec9cd31bc5dd8d74d2b3ebfa6f2f3ba2bffe35a2e5c6ae",
+    "url": "https://assets.buttondown.email/images/3963911d-de63-43c8-b739-e73b087b0250.png"
+  },
+  "title-fr": {
+    "sha256": "8262ac623545fb6a8ca23c5de668a27c6e2f8b3a4b6217ffe661451b43118082",
+    "url": "https://assets.buttondown.email/images/bbc39bae-2876-4be6-a5be-a72b97b4dd48.png"
+  },
+  "button-fr": {
+    "sha256": "07b19e788e5d0d8ec9eeffe5b97ab3ef8d2c010ea82297a3ffc213dd08f69258",
+    "url": "https://assets.buttondown.email/images/dccc89cb-3c56-4cc6-a7ac-1f83aca974f4.png"
+  },
+  "title-de": {
+    "sha256": "a156f732203a179e2bfac62fad91d82577c0c66e0bbe18e818057a1c56c915fd",
+    "url": "https://assets.buttondown.email/images/46b0e444-7a86-475d-9f8f-35a74ecb6b0e.png"
+  },
+  "button-de": {
+    "sha256": "169252970c56acb1572d43d4bf140832b30e430a298d8c6713b1f7744755981e",
+    "url": "https://assets.buttondown.email/images/20629292-075d-4be9-8b69-201740cd7e64.png"
+  },
+  "title-it": {
+    "sha256": "577e405ef1e7bd494f0351a4d91243d4a06da739adf436887a2d0de5f28d1c19",
+    "url": "https://assets.buttondown.email/images/c73fca25-afdd-48de-af27-e738d35a64ed.png"
+  },
+  "button-it": {
+    "sha256": "3cc9cca68237c83678f0c6ac4d61ca2eb1fcf56ce315195aec33863e5d4c8538",
+    "url": "https://assets.buttondown.email/images/b8b098d6-8102-41bc-bcdd-c4d264067006.png"
+  },
+  "title-pt-br": {
+    "sha256": "374a971c46aa4054029cbcb39946e9b723a6a43646b6a735cae6500d04ab7ac2",
+    "url": "https://assets.buttondown.email/images/3f072b88-56ef-492f-b37e-14639b04496c.png"
+  },
+  "button-pt-br": {
+    "sha256": "59d3ade7d650f4b193dffa6d8c6e296dde694fbd8dee623ce0425f2e4c72c263",
+    "url": "https://assets.buttondown.email/images/3639376f-af0c-409b-b755-0f7270febd2f.png"
+  },
+  "title-ru": {
+    "sha256": "72eeadc3e642118d4c4bfd29c44557137df2cfa74679617c91e3184d3bdb6a20",
+    "url": "https://assets.buttondown.email/images/fd946450-3f24-46f2-af3a-6b644ddb8d6d.png"
+  },
+  "button-ru": {
+    "sha256": "17cfa8a6d3130fead5bb51a00c3cf2d67589b62b1c3817a4dd03fa218000e9d9",
+    "url": "https://assets.buttondown.email/images/975c79b5-96d8-4738-bf44-ed5a464b8518.png"
+  },
+  "title-ja": {
+    "sha256": "5af50c0e169345bb005470b16e47c954980877421056c9ffcbdbc38123feb42d",
+    "url": "https://assets.buttondown.email/images/8e14cc78-8e73-432d-aa4e-5cda24117b3a.png"
+  },
+  "button-ja": {
+    "sha256": "cbe86f5dbd2254a089b3e6979feef6fbd58820a8843a9d393fe233f153eb034f",
+    "url": "https://assets.buttondown.email/images/253be454-26d9-4581-8bee-04d7a54542d8.png"
+  }
+}

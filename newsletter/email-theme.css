@@ -1,0 +1,18 @@
+/* One Flame's look for every email Buttondown sends for the newsletter (its "email CSS" setting), laid over
+   Buttondown's standard "modern" layout. Colors are the site's own (src/styles/site.css). The selectors start with
+   body so they outrank Buttondown's, whose rules are plain element names; see docs.buttondown.com/designing-your-email
+   and docs.buttondown.com/subscriber_facing_styles/email-modern.css. Published by confirmation-email/publish.mjs. */
+html body{background-color:#05070d!important;color:#eef3fb;padding:0!important}
+body div,body table,body tbody,body tr,body td,body th,body p,body ul,body ol,body li,
+body h1,body h2,body h3,body h4,body h5,body h6,body figure,body figcaption{color:#eef3fb}
+body a{color:#f08a24}
+body blockquote{color:#a9b8cd!important;background-color:#0f1626!important}
+body blockquote p,body blockquote li{color:#a9b8cd!important}
+body hr{border-color:#252b3a!important}
+body p code,body li code{color:#eef3fb;background:#0f1626}
+/* Buttondown's header on confirmation and other account emails, hidden the way Buttondown's docs show */
+.transactional-email-header{display:none!important}
+/* Buttondown's footer lines, in the site's quieter colors */
+.powered-by,.email-actions--unsubscribe,.email-actions--premium-paid,.email-actions--upsell,
+.email-actions--gifted-premium,.email-actions--trial-premium{color:#a9b8cd!important}
+.powered-by-link{color:#f2e3a6!important}
