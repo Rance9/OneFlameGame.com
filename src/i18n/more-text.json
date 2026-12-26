@@ -109,6 +109,26 @@
    "pt-br": "Para se inscrever, é preciso ativar o JavaScript.",
    "ru": "Для подписки нужно включить JavaScript.",
    "ja": "登録には JavaScript を有効にする必要があります。"
+  },
+  "news.subscribed": {
+   "en": "You're subscribed",
+   "es": "Suscripción confirmada",
+   "fr": "Inscription confirmée",
+   "de": "Anmeldung bestätigt",
+   "it": "Iscrizione confermata",
+   "pt-br": "Inscrição confirmada",
+   "ru": "Вы подписаны",
+   "ja": "登録が完了しました"
+  },
+  "news.subscribed_text": {
+   "en": "Thanks for confirming. When there's news about One Flame, it will come straight to your inbox. Everything posted so far is below.",
+   "es": "Gracias por confirmar. Cuando haya noticias de One Flame, te llegarán directo a tu bandeja de entrada. Abajo está todo lo publicado hasta ahora.",
+   "fr": "Merci d'avoir confirmé. Quand il y aura des nouvelles de One Flame, elles arriveront directement dans votre boîte de réception. Tout ce qui a été publié jusqu'ici se trouve ci-dessous.",
+   "de": "Danke für die Bestätigung. Wenn es Neuigkeiten zu One Flame gibt, landen sie direkt in deinem Postfach. Alles, was bisher erschienen ist, findest du unten.",
+   "it": "Grazie per la conferma. Quando ci saranno novità su One Flame, arriveranno dritte nella tua casella di posta. Qui sotto trovi tutto quello che è uscito finora.",
+   "pt-br": "Obrigado por confirmar. Quando houver novidades sobre One Flame, elas vão chegar direto na sua caixa de entrada. Tudo o que já foi publicado está logo abaixo.",
+   "ru": "Спасибо за подтверждение. Когда появятся новости об One Flame, они придут прямо к вам на почту. Всё, что уже опубликовано, можно найти ниже.",
+   "ja": "ご確認ありがとうございます。One Flame のニュースがあると、メールで直接お届けします。これまでの記事はこの下にあります。"
   }
  }
 }

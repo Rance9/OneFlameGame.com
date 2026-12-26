@@ -15,10 +15,18 @@ const title = page.currentPage === 1 ? `${t(lang, 'news.title')} - One Flame` : 
 const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
 const path = page.currentPage === 1 ? '/news/' : `/news/${page.currentPage}/`;
 const en = (item: NewsItem) => (item.inEnglish ? 'en' : undefined);
+// Buttondown sends people here after they click Confirm in the newsletter's confirmation email, with ?subscribed=1
+// on the address. Only then is the note shown, and the ?subscribed=1 comes off the address so a reload or a shared
+// link doesn't show it again.
 ---
 <Base title={title} description={t(lang, 'news.lead')} lang={lang} path={path} active="news" starry>
 <section class="page-head"><div class="wrap"><h1>{t(lang, 'news.title')}</h1>
-<p class="lead">{t(lang, 'news.lead')}</p></div></section>
+<p class="lead">{t(lang, 'news.lead')}</p>
+{page.currentPage === 1 && <>
+<div class="notice subscribed" hidden><p class="nt">{t(lang, 'news.subscribed')}</p><p>{t(lang, 'news.subscribed_text')}</p></div>
+<script is:inline>(function(){var q=new URLSearchParams(location.search);if(q.get('subscribed')!=='1')return;document.currentScript.previousElementSibling.hidden=false;q.delete('subscribed');var s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)})();</script>
+</>}
+</div></section>
 <section class="news" style="border-top:0;padding-top:8px"><div class="wrap">
 {featured && <a class="feature" href={postUrl(lang, featured)}><img src={featured.cover} alt=""><div><time datetime={isoDate(featured.date)}>{shortDate(lang, featured.date)}</time><h3 lang={en(featured)}>{featured.entry.data.title}</h3><p lang={en(featured)}>{featured.entry.data.summary}</p><span class="read">{t(lang, 'news.read')}</span></div></a>}
 {rest.length > 0 && <div class="grid">{rest.map((item) => <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={en(item)}>{item.entry.data.title}</h3><p lang={en(item)}>{item.entry.data.summary}</p></div></article></a>)}</div>}

@@ -63,13 +63,14 @@ const alternates = canonical && !legal;
 const imageUrl = new URL(image, site).href;
 const beaconToken = import.meta.env.PROD ? import.meta.env.PUBLIC_CF_BEACON_TOKEN : undefined;
 // A first visit follows the browser's language, on English pages only; the visitor's own pick, once saved, always wins.
+// Someone sent to an English page by the newsletter's Confirm button (?subscribed=1) goes to the language they picked.
 const firstVisit = lang === 'en' && canonical;
 ---
 <!DOCTYPE html>
 <html lang={here.htmlLang} transition:animate="none">
 <head>
 <meta charset="utf-8">
-{firstVisit && <script is:inline>(function(){try{if(localStorage.getItem('oneflame-language')!==null)return}catch(e){return}var f={en:'',es:'es',fr:'fr',de:'de',it:'it',pt:'pt-br',ru:'ru',ja:'ja'};var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var b=String(l[i]).toLowerCase().split('-')[0];if(Object.prototype.hasOwnProperty.call(f,b)){if(f[b])location.replace('/'+f[b]+location.pathname+location.search+location.hash);return}}})();</script>}
+{firstVisit && <script is:inline>(function(){var s;try{s=localStorage.getItem('oneflame-language')}catch(e){return}if(s!==null){if(/^(es|fr|de|it|pt-br|ru|ja)$/.test(s)&&/[?&]subscribed=1(&|$)/.test(location.search))location.replace('/'+s+location.pathname+location.search+location.hash);return}var f={en:'',es:'es',fr:'fr',de:'de',it:'it',pt:'pt-br',ru:'ru',ja:'ja'};var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){var b=String(l[i]).toLowerCase().split('-')[0];if(Object.prototype.hasOwnProperty.call(f,b)){if(f[b])location.replace('/'+f[b]+location.pathname+location.search+location.hash);return}}})();</script>}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>

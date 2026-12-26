@@ -97,6 +97,10 @@ h1{font:400 40px Silkscreen;margin:0 0 14px;background:linear-gradient(#f2e3a6 0
 .read{font:400 13px Silkscreen;letter-spacing:.05em;color:var(--cream);margin-top:6px}
 .news .grid a{text-decoration:none;color:inherit}
 .pager{display:flex;justify-content:center;margin-top:30px}
+/* the note for people sent here by the newsletter's Confirm button, in the same style as the notices on Terms and Download */
+.page-head .subscribed{background:#0f1626;border:1px solid var(--line);border-left:3px solid var(--ember);border-radius:12px;padding:20px 24px;margin:22px 0 6px;max-width:760px}
+.page-head .subscribed p{font-size:17px;line-height:1.65;margin:0;max-width:none;color:var(--ink)}
+.page-head .subscribed .nt{font:700 19px 'Pixelify Sans';color:var(--cream);letter-spacing:.02em;margin-bottom:4px}
 /* terms */
 .terms .tag3{display:table;font:400 13px Silkscreen;letter-spacing:.05em;color:#1a0f02;background:var(--ember);padding:7px 12px;border-radius:6px;margin:4px 0 18px}
 .terms .lead{font-size:19px;max-width:none}
