@@ -1,10 +1,6 @@
 /* The newsletter's email CSS in Buttondown, which applies to every email it sends for the newsletter. Emails keep
-   Buttondown's standard light layout. This hides the header Buttondown puts on confirmation and other account emails,
-   the way Buttondown's docs show (docs.buttondown.com/designing-your-email), and moves Buttondown's own footer (the
-   divider, "Powered by Buttondown" and the account links) from the middle to the left, 16 pixels in (12 on phones), to
-   line up with the email's content, which sits at the left. Buttondown centers those with automatic side margins
-   (docs.buttondown.com/subscriber_facing_styles/email-modern.css). Published by publish.mjs. */
+   Buttondown's standard light layout, so this only hides the header Buttondown puts on confirmation and other account
+   emails, the way Buttondown's docs show (docs.buttondown.com/designing-your-email). Buttondown's own footer (the
+   divider, "Powered by Buttondown" and the account links) stays centered, as Buttondown has it. Published by
+   publish.mjs. */
 .transactional-email-header{display:none!important}
-hr,.powered-by-container,.email-actions--premium-paid,.email-actions--unsubscribe,.email-actions--upsell,.email-actions--gifted-premium,.email-actions--trial-premium{margin-left:16px!important;margin-right:auto!important;text-align:left!important}
-.powered-by,.powered-by-icon{margin-left:0!important;margin-right:auto!important;text-align:left!important}
-@media (max-width:620px){hr,.powered-by-container,.email-actions--premium-paid,.email-actions--unsubscribe,.email-actions--upsell,.email-actions--gifted-premium,.email-actions--trial-premium{margin-left:12px!important}}

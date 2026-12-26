@@ -295,10 +295,10 @@ body{margin:0!important;padding:0!important;background:${C.page}}
 </head>
 <body style="margin:0;padding:0;background:${C.page};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.page}" style="background:${C.page};">
-<tr><td class="outer" align="left" style="padding:40px 16px 44px;text-align:left;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0;">
-<tr><td align="left" style="padding:0 0 30px;">
-<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame')}</a>
+<tr><td class="outer" align="center" style="padding:40px 16px 44px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0 auto;">
+<tr><td align="center" style="padding:0 0 30px;">
+<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', 'margin:0 auto;')}</a>
 </td></tr>
 <tr><td class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;padding:32px 34px 28px;text-align:left;">
 ${pick((l) => img(`title-${l}`, s.title[l], `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.title};`))}
@@ -310,7 +310,7 @@ ${p(16, C.ink, '16px 0 24px', pick((l) => esc(s.body[l])))}
 </table>
 ${e.small(s, pick, p).join('\n')}
 </td></tr>
-<tr><td align="left" style="padding:26px 0 0;font-family:${SANS};font-size:13px;line-height:1.5;">
+<tr><td align="center" style="padding:26px 0 0;font-family:${SANS};font-size:13px;line-height:1.5;text-align:center;">
 <a href="${pick(site)}" style="color:${C.link};text-decoration:none;">OneFlameGame.com</a>
 </td></tr>
 </table>
