@@ -1,6 +1,7 @@
 ---
 import type { Page } from 'astro';
 import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
 import { shortDate, isoDate, postUrl, type NewsItem } from '../lib/news';
 import { t, type Lang } from '../i18n';
 
@@ -17,7 +18,7 @@ const path = page.currentPage === 1 ? '/news/' : `/news/${page.currentPage}/`;
 const en = (item: NewsItem) => (item.inEnglish ? 'en' : undefined);
 // Buttondown sends people here after they click Confirm in the newsletter's confirmation email, with ?subscribed=1
 // on the address. Only then is the note shown, and the ?subscribed=1 comes off the address so a reload or a shared
-// link doesn't show it again.
+// link doesn't show it again. The sign-up box under the posts is hidden for them, as they've just signed up.
 ---
 <Base title={title} description={t(lang, 'news.lead')} lang={lang} path={path} active="news" starry>
 <section class="page-head"><div class="wrap"><h1>{t(lang, 'news.title')}</h1>
@@ -31,5 +32,7 @@ const en = (item: NewsItem) => (item.inEnglish ? 'en' : undefined);
 {featured && <a class="feature" href={postUrl(lang, featured)}><img src={featured.cover} alt=""><div><time datetime={isoDate(featured.date)}>{shortDate(lang, featured.date)}</time><h3 lang={en(featured)}>{featured.entry.data.title}</h3><p lang={en(featured)}>{featured.entry.data.summary}</p><span class="read">{t(lang, 'news.read')}</span></div></a>}
 {rest.length > 0 && <div class="grid">{rest.map((item) => <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={en(item)}>{item.entry.data.title}</h3><p lang={en(item)}>{item.entry.data.summary}</p></div></article></a>)}</div>}
 {(page.url.prev || page.url.next) && <div class="pager">{page.url.prev && <a class="more" href={withSlash(page.url.prev)}>{t(lang, 'news.newer_posts')}</a>}{page.url.next && <a class="more" href={withSlash(page.url.next)}>{t(lang, 'news.older_posts')}</a>}</div>}
+<div class="news-signup"><Signup lang={lang} where="news" /></div>
+{page.currentPage === 1 && <script is:inline>(function(){var n=document.querySelector('.subscribed');if(n&&!n.hidden)document.currentScript.previousElementSibling.hidden=true})();</script>}
 </div></section>
 </Base>
