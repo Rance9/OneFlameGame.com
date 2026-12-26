@@ -31,8 +31,10 @@ const strings = JSON.parse(readFileSync(join(here, 'strings.json'), 'utf8'));
 strings.fine = JSON.parse(readFileSync(join(root, 'src', 'i18n', 'more-text.json'), 'utf8')).strings['signup.fine'];
 for (const [key, byLang] of Object.entries(strings)) for (const l of LANGS) if (!byLang?.[l]) throw new Error(`strings: ${key} has no ${l}`);
 
-// the site's colors (src/styles/site.css); the card border is the site's #ffffff17 line over the card
-const C = { night: '#05070d', card: '#0f1626', line: '#252b3a', ink: '#eef3fb', dim: '#a9b8cd', cream: '#f2e3a6', ember: '#f08a24', emberInk: '#1a0f02' };
+// A light email, matching the light layout Buttondown puts around it (its page is #fafafa), with the site's own
+// colors where they fit: the button's ember and ink, and the site's deep navy card color (src/styles/site.css) for
+// the title. The link color is a darker ember that stays readable on light gray.
+const C = { page: '#fafafa', card: '#ffffff', line: '#e4e7ec', title: '#0f1626', ink: '#1f2733', dim: '#5c6677', link: '#a85300', ember: '#f08a24', emberInk: '#1a0f02' };
 const SANS = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif";
 const site = (l) => (l === 'en' ? 'https://oneflamegame.com/' : `https://oneflamegame.com/${l}/`);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -52,7 +54,7 @@ const RENDER_PAGE = `<!doctype html><html><head><meta charset="utf-8">
 /* magenta behind the lettering: any of it in a picture means the box missed part of a pixel (checked below) */
 html,body{margin:0;padding:0;background:#ff00ff}
 #x{position:absolute;left:8px;top:8px;display:inline-block;white-space:nowrap;box-sizing:border-box}
-.t{font:700 28px/1.25 'Pixelify Sans';letter-spacing:.03em;color:${C.cream};background:${C.card};padding:2px 3px 3px 0}
+.t{font:700 28px/1.25 'Pixelify Sans';letter-spacing:.03em;color:${C.title};background:${C.card};padding:2px 3px 3px 0}
 .b{font:400 16px/1 Silkscreen;letter-spacing:.05em;color:${C.emberInk};background:${C.ember};padding:3px 1px}
 .b .lo{font-family:'Pixelify Sans 500 Latin';line-height:0}
 #x.hide .pe{color:transparent}
@@ -218,24 +220,24 @@ function email(fixed) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <title>${pick((l) => esc(strings.subject[l]))}</title>
 <style>
-:root{color-scheme:dark;supported-color-schemes:dark}
-body{margin:0!important;padding:0!important;background:${C.night}}
+:root{color-scheme:light;supported-color-schemes:light}
+body{margin:0!important;padding:0!important;background:${C.page}}
 @media (max-width:620px){.outer{padding:28px 12px 34px!important}.card{padding:26px 20px 24px!important}}
 </style>
 </head>
-<body style="margin:0;padding:0;background:${C.night};">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.night}" style="background:${C.night};">
+<body style="margin:0;padding:0;background:${C.page};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.page}" style="background:${C.page};">
 <tr><td class="outer" align="center" style="padding:40px 16px 44px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
 <tr><td align="center" style="padding:0 0 30px;">
 <a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', 'margin:0 auto;')}</a>
 </td></tr>
 <tr><td class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;padding:32px 34px 28px;text-align:left;">
-${pick((l) => img(`title-${l}`, strings.title[l], `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.cream};`))}
+${pick((l) => img(`title-${l}`, strings.title[l], `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.title};`))}
 ${p(16, C.ink, '16px 0 24px', pick((l) => esc(strings.body[l])))}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
 <tr><td bgcolor="${C.ember}" style="background:${C.ember};border-radius:9px;">
@@ -246,7 +248,7 @@ ${p(14, C.dim, '24px 0 0', pick((l) => esc(strings.fine[l])))}
 ${p(14, C.dim, '10px 0 0', pick((l) => esc(strings.ignore[l])))}
 </td></tr>
 <tr><td align="center" style="padding:26px 0 0;font-family:${SANS};font-size:13px;line-height:1.5;">
-<a href="${pick(site)}" style="color:${C.cream};text-decoration:none;">OneFlameGame.com</a>
+<a href="${pick(site)}" style="color:${C.link};text-decoration:none;">OneFlameGame.com</a>
 </td></tr>
 </table>
 </td></tr>
