@@ -1,6 +1,7 @@
 // Builds the confirmation email Buttondown sends when someone signs up for the One Flame newsletter.
 //  1. Draws the pixel-font lettering (the title and the button) as images in all eight languages, with the site's own
-//     fonts, because Gmail and most other mail apps don't load web fonts.
+//     fonts, because Gmail and most other mail apps don't load web fonts. Makes the logo for the email's white page
+//     from the site's logo (light-logo.mjs explains how).
 //  2. Writes body.html (the email's content, for Buttondown's standard layout on the Standard plan), email.html (the
 //     same as a whole page, for Buttondown's bare "naked" layout, which needs the Professional plan) and subject.txt.
 //     Their Django tags pick the language Buttondown has for the subscriber (subscriber.metadata.lang, sent by the
@@ -12,11 +13,12 @@
 // Needs the installed Microsoft Edge and the site's node_modules. Downloads nothing.
 // usage: node newsletter/confirmation-email/build.mjs [--tmp <folder for Edge's throwaway profile>] [--preview <folder>]
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname, normalize, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { launch, sweep } from './edge.mjs';
+import { logoForLightBackground } from './light-logo.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = normalize(join(here, '..', '..'));
@@ -140,7 +142,9 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 const imagesDir = join(here, 'images');
 mkdirSync(imagesDir, { recursive: true });
-copyFileSync(join(root, 'public', 'img', 'one-flame-logo.png'), join(imagesDir, 'logo.png'));
+const logo = logoForLightBackground(readFileSync(join(root, 'public', 'img', 'one-flame-logo.png')));
+writeFileSync(join(imagesDir, 'logo.png'), logo.png);
+console.log(`logo: ${logo.painted} see-through pixels inside it painted night (${logo.pockets} of them in pockets), ${logo.softened} edge pixels softened; on night it matches the original within ${logo.worst} shades`);
 const sizes = { logo: { w: 436, h: 80 } }; // the 872x160 logo shown at half size, sharp on high-density screens
 
 sweep();
@@ -231,10 +235,10 @@ body{margin:0!important;padding:0!important;background:${C.page}}
 </head>
 <body style="margin:0;padding:0;background:${C.page};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.page}" style="background:${C.page};">
-<tr><td class="outer" align="center" style="padding:40px 16px 44px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
-<tr><td align="center" style="padding:0 0 30px;">
-<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', 'margin:0 auto;')}</a>
+<tr><td class="outer" align="left" style="padding:40px 16px 44px;text-align:left;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0;">
+<tr><td align="left" style="padding:0 0 30px;">
+<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame')}</a>
 </td></tr>
 <tr><td class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;padding:32px 34px 28px;text-align:left;">
 ${pick((l) => img(`title-${l}`, strings.title[l], `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.title};`))}
@@ -247,7 +251,7 @@ ${p(16, C.ink, '16px 0 24px', pick((l) => esc(strings.body[l])))}
 ${p(14, C.dim, '24px 0 0', pick((l) => esc(strings.fine[l])))}
 ${p(14, C.dim, '10px 0 0', pick((l) => esc(strings.ignore[l])))}
 </td></tr>
-<tr><td align="center" style="padding:26px 0 0;font-family:${SANS};font-size:13px;line-height:1.5;">
+<tr><td align="left" style="padding:26px 0 0;font-family:${SANS};font-size:13px;line-height:1.5;">
 <a href="${pick(site)}" style="color:${C.link};text-decoration:none;">OneFlameGame.com</a>
 </td></tr>
 </table>
