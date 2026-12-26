@@ -338,3 +338,29 @@ html[lang="ja"] .rom small{font-size:calc(10px / 1.15)}
 
 /* the main page's "coming" tag under the tagline, in the look of the Download page's COMING SOON tag */
 .hero .soon{display:table;margin:16px auto 0;max-width:none;font:400 13px Silkscreen;letter-spacing:.05em;color:#1a0f02;background:var(--ember);padding:7px 12px;border-radius:6px}
+
+/* the newsletter sign-up form: a card in the site's colors, the email box and the button side by side, stacked on phones */
+.signup{box-sizing:border-box;max-width:640px;margin:0 auto;background:#0f1626;border:1px solid var(--line);border-radius:12px;padding:24px 26px 20px;text-align:left}
+.signup-news{margin-top:40px}
+.signup-post{margin-top:44px}
+.signup .signup-title{font:700 20px 'Pixelify Sans';letter-spacing:.03em;color:var(--cream);margin:0 0 6px}
+.signup .signup-lead{font-size:16px;color:var(--ink);margin:0 0 16px;max-width:none}
+.signup-row{display:flex;gap:10px}
+.signup input{flex:1;min-width:0;font:400 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--night);border:1px solid #f2e3a655;border-radius:9px;padding:13px 14px}
+.signup input::placeholder{color:#7d8aa0}
+.signup input:focus-visible{outline:2px solid var(--cream);outline-offset:1px}
+.signup button{flex:none;font:400 15px Silkscreen;letter-spacing:.05em;color:#1a0f02;background:var(--ember);border:0;border-radius:9px;padding:0 22px;cursor:pointer}
+.signup button:hover{background:#f39a3e}
+.signup button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.signup button:disabled{opacity:.6;cursor:progress}
+/* a field people never see or reach, which only bots fill in */
+.signup .signup-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+/* where Cloudflare's check appears, on the rare occasions it has to ask something */
+.signup-check:not(:empty){margin-top:12px}
+.signup .signup-fine{font-size:14px;line-height:1.55;color:var(--dim);margin:12px 0 0;max-width:none}
+.signup .signup-fine a{color:var(--cream);text-underline-offset:3px}
+.signup .signup-status{font-size:15px;line-height:1.55;margin:12px 0 0;max-width:none}
+.signup .signup-status.error{color:#ff9b8f}
+.signup .signup-status.ok{color:var(--cream)}
+.signup.done .signup-row,.signup.done .signup-fine{display:none}
+@media(max-width:560px){.signup{padding:20px 18px 18px}.signup-row{flex-direction:column}.signup button{padding:14px 22px}}

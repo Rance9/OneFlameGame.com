@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import NightSky from '../components/NightSky.astro';
+import Signup from '../components/Signup.astro';
 import { getNews, shortDate, isoDate, postUrl } from '../lib/news';
 import { BADGES, localize, t, type Lang } from '../i18n';
 
@@ -99,6 +100,7 @@ const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.
 ))}
 </div>
 <a class="more" href={localize(lang, '/news/')}>{t(lang, 'news.all')}</a>
+<Signup lang={lang} where="news" />
 </div></section>
 )}
 

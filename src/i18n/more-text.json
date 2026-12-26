@@ -9,6 +9,106 @@
    "pt-br": "CHEGA EM MAIO DE 2027",
    "ru": "ВЫХОДИТ В МАЕ 2027 ГОДА",
    "ja": "2027 年 5 月登場"
+  },
+  "signup.title": {
+   "en": "Get the news by email",
+   "es": "Recibe las noticias por correo",
+   "fr": "Recevez les actualités par e-mail",
+   "de": "News per E-Mail",
+   "it": "Ricevi le notizie via email",
+   "pt-br": "Receba as novidades por e-mail",
+   "ru": "Новости на почту",
+   "ja": "ニュースをメールで受け取る"
+  },
+  "signup.lead": {
+   "en": "When there's news about One Flame, it comes straight to your inbox.",
+   "es": "Cuando haya noticias de One Flame, te llegarán directo a tu bandeja de entrada.",
+   "fr": "Quand il y a des nouvelles de One Flame, elles arrivent directement dans votre boîte de réception.",
+   "de": "Wenn es Neuigkeiten zu One Flame gibt, landen sie direkt in deinem Postfach.",
+   "it": "Quando ci sono novità su One Flame, arrivano dritte nella tua casella di posta.",
+   "pt-br": "Quando houver novidades sobre One Flame, elas chegam direto na sua caixa de entrada.",
+   "ru": "Когда появятся новости об One Flame, они придут прямо к вам на почту.",
+   "ja": "One Flame のニュースがあると、メールで直接お届けします。"
+  },
+  "signup.placeholder": {
+   "en": "Email address",
+   "es": "Correo electrónico",
+   "fr": "Adresse e-mail",
+   "de": "E-Mail-Adresse",
+   "it": "Indirizzo email",
+   "pt-br": "Endereço de e-mail",
+   "ru": "Адрес электронной почты",
+   "ja": "メールアドレス"
+  },
+  "signup.button": {
+   "en": "SIGN UP",
+   "es": "SUSCRIBIRME",
+   "fr": "M'INSCRIRE",
+   "de": "ANMELDEN",
+   "it": "ISCRIVITI",
+   "pt-br": "INSCREVER-ME",
+   "ru": "ПОДПИСАТЬСЯ",
+   "ja": "登録する"
+  },
+  "signup.fine": {
+   "en": "Your email address is used for this newsletter and nothing else. Every email has a link to unsubscribe.",
+   "es": "Tu dirección de correo se usa para este boletín y nada más. Cada correo incluye un enlace para darte de baja.",
+   "fr": "Votre adresse e-mail sert uniquement à cette lettre d'information. Chaque e-mail contient un lien pour vous désinscrire.",
+   "de": "Deine E-Mail-Adresse wird nur für diesen Newsletter verwendet und für nichts anderes. Jede E-Mail enthält einen Link zum Abmelden.",
+   "it": "Il tuo indirizzo email viene usato solo per questa newsletter e per nient'altro. Ogni email contiene un link per annullare l'iscrizione.",
+   "pt-br": "Seu endereço de e-mail é usado só para esta newsletter e nada mais. Todo e-mail tem um link para cancelar a inscrição.",
+   "ru": "Ваш адрес используется только для этой рассылки и ни для чего больше. В каждом письме есть ссылка, чтобы отписаться.",
+   "ja": "メールアドレスは、このニュースレターにだけ使い、ほかの目的には使いません。すべてのメールに配信停止のリンクがあります。"
+  },
+  "signup.sent": {
+   "en": "Almost there. Check your inbox for an email from news@oneflamegame.com, and click the link in it to confirm. Your address is used for this newsletter and nothing else.",
+   "es": "Ya casi está. Busca en tu bandeja de entrada un correo de news@oneflamegame.com y haz clic en el enlace para confirmar. Tu dirección se usa para este boletín y nada más.",
+   "fr": "Presque fini. Cherchez dans votre boîte de réception un e-mail de news@oneflamegame.com, puis cliquez sur le lien qu'il contient pour confirmer. Votre adresse sert uniquement à cette lettre d'information.",
+   "de": "Fast geschafft. Schau in deinem Postfach nach einer E-Mail von news@oneflamegame.com und klicke auf den Link darin, um zu bestätigen. Deine Adresse wird nur für diesen Newsletter verwendet und für nichts anderes.",
+   "it": "Ci siamo quasi. Cerca nella tua casella un'email da news@oneflamegame.com e clicca sul link che contiene per confermare. Il tuo indirizzo viene usato solo per questa newsletter e per nient'altro.",
+   "pt-br": "Quase lá. Procure na sua caixa de entrada um e-mail de news@oneflamegame.com e clique no link para confirmar. Seu endereço é usado só para esta newsletter e nada mais.",
+   "ru": "Почти готово. Найдите в почте письмо от news@oneflamegame.com и нажмите на ссылку в нём, чтобы подтвердить подписку. Ваш адрес используется только для этой рассылки и ни для чего больше.",
+   "ja": "あと少しです。news@oneflamegame.com から届くメールを開き、中のリンクをクリックして登録を確定してください。メールアドレスは、このニュースレターにだけ使います。"
+  },
+  "signup.invalid": {
+   "en": "That doesn't look like an email address.",
+   "es": "Eso no parece una dirección de correo.",
+   "fr": "Cela ne ressemble pas à une adresse e-mail.",
+   "de": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+   "it": "Non sembra un indirizzo email.",
+   "pt-br": "Isso não parece um endereço de e-mail.",
+   "ru": "Это не похоже на адрес электронной почты.",
+   "ja": "メールアドレスの形式ではないようです。"
+  },
+  "signup.busy": {
+   "en": "That didn't go through. Please try again in a few minutes.",
+   "es": "No se pudo enviar. Inténtalo de nuevo en unos minutos.",
+   "fr": "Cela n'a pas fonctionné. Réessayez dans quelques minutes.",
+   "de": "Das hat nicht geklappt. Bitte versuch es in ein paar Minuten noch einmal.",
+   "it": "Non è andata a buon fine. Riprova tra qualche minuto.",
+   "pt-br": "Não deu certo. Tente de novo em alguns minutos.",
+   "ru": "Не получилось. Попробуйте ещё раз через несколько минут.",
+   "ja": "送信できませんでした。数分後にもう一度お試しください。"
+  },
+  "signup.check": {
+   "en": "The check that keeps out bots didn't pass. Please try again.",
+   "es": "La comprobación contra bots no se superó. Inténtalo de nuevo.",
+   "fr": "La vérification anti-robots n'a pas abouti. Réessayez.",
+   "de": "Die Prüfung gegen Bots hat nicht geklappt. Bitte versuch es noch einmal.",
+   "it": "Il controllo anti-bot non è andato a buon fine. Riprova.",
+   "pt-br": "A verificação contra robôs não passou. Tente de novo.",
+   "ru": "Проверка на роботов не пройдена. Попробуйте ещё раз.",
+   "ja": "ボット対策の確認ができませんでした。もう一度お試しください。"
+  },
+  "signup.nojs": {
+   "en": "Signing up needs JavaScript turned on.",
+   "es": "Para suscribirte necesitas tener JavaScript activado.",
+   "fr": "L'inscription nécessite que JavaScript soit activé.",
+   "de": "Für die Anmeldung muss JavaScript aktiviert sein.",
+   "it": "Per iscriverti serve JavaScript attivo.",
+   "pt-br": "Para se inscrever, é preciso ativar o JavaScript.",
+   "ru": "Для подписки нужно включить JavaScript.",
+   "ja": "登録には JavaScript を有効にする必要があります。"
   }
  }
 }

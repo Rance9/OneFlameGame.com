@@ -1,0 +1,142 @@
+---
+// The newsletter sign-up form. It posts to the gate (cloudflare/newsletter-gate), which runs Cloudflare
+// Turnstile's check and the limits before the address goes to Buttondown. Nothing loads from Cloudflare
+// until someone uses the form. It shows only once src/data/newsletter.json has the gate and the site key.
+import { localize, t, type Lang } from '../i18n';
+import config from '../data/newsletter.json';
+
+interface Props {
+  lang: Lang;
+  /** Where the form sits, for spacing only. */
+  where: 'news' | 'post';
+}
+const { lang, where } = Astro.props;
+// In development the form talks to the gate running on this computer (node cloudflare/newsletter-gate/dev.mjs),
+// with Cloudflare's always-pass, invisible test key for the bot check.
+const dev = import.meta.env.DEV;
+const gate = dev ? 'http://localhost:8787/subscribe' : config.gate;
+const siteKey = dev ? '1x00000000000000000000BB' : config.turnstileSiteKey;
+const ready = Boolean(gate && siteKey);
+const placeholder = t(lang, 'signup.placeholder');
+---
+{ready && (
+<form class:list={['signup', `signup-${where}`]} action={gate} method="post" novalidate
+  data-gate={gate} data-site-key={siteKey} data-lang={lang}
+  data-sent={t(lang, 'signup.sent')} data-invalid={t(lang, 'signup.invalid')}
+  data-busy={t(lang, 'signup.busy')} data-check={t(lang, 'signup.check')}>
+<h3 class="signup-title">{t(lang, 'signup.title')}</h3>
+<p class="signup-lead">{t(lang, 'signup.lead')}</p>
+<div class="signup-row">
+<input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder={placeholder} aria-label={placeholder}>
+<button type="submit">{t(lang, 'signup.button')}</button>
+</div>
+<input class="signup-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="lang" value={lang}>
+<div class="signup-check"></div>
+<p class="signup-fine">{t(lang, 'signup.fine')} <a href={localize(lang, '/privacy/')}>{t(lang, 'privacy.heading')}</a></p>
+<noscript><p class="signup-fine">{t(lang, 'signup.nojs')}</p></noscript>
+<p class="signup-status" role="status" aria-live="polite" hidden></p>
+</form>
+)}
+
+<script>
+  // Cloudflare's script loads once, on first use, and renders the check only when it must ask something.
+  const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  let loading: Promise<any> | undefined;
+  const loadTurnstile = () =>
+    (loading ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = TURNSTILE;
+      script.async = true;
+      script.onload = () => resolve((window as any).turnstile);
+      script.onerror = () => {
+        loading = undefined;
+        reject(new Error('turnstile'));
+      };
+      document.head.append(script);
+    }));
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLFormElement>('form.signup').forEach((form) => {
+      if (form.dataset.ready) return;
+      form.dataset.ready = 'yes';
+      const input = form.querySelector<HTMLInputElement>('input[type=email]')!;
+      const button = form.querySelector<HTMLButtonElement>('button')!;
+      const status = form.querySelector<HTMLElement>('.signup-status')!;
+      const box = form.querySelector<HTMLElement>('.signup-check')!;
+      const honeypot = form.querySelector<HTMLInputElement>('.signup-hp')!;
+      const msg = form.dataset;
+      let widget: string | undefined;
+
+      const say = (kind: 'ok' | 'error', text: string) => {
+        status.hidden = false;
+        status.className = `signup-status ${kind}`;
+        status.textContent = text;
+      };
+      const settle = () => {
+        button.disabled = false;
+        if (widget !== undefined) (window as any).turnstile?.reset(widget);
+      };
+
+      const send = async (token: string) => {
+        try {
+          const res = await fetch(msg.gate!, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new URLSearchParams({ email: input.value.trim(), lang: msg.lang!, website: honeypot.value, 'cf-turnstile-response': token }),
+          });
+          const answer = await res.json().catch(() => ({}));
+          if (answer.ok) {
+            form.classList.add('done');
+            say('ok', msg.sent!);
+            input.value = '';
+          } else {
+            say('error', answer.reason === 'invalid' ? msg.invalid! : answer.reason === 'check' ? msg.check! : msg.busy!);
+            if (answer.reason === 'invalid') input.focus();
+          }
+        } catch {
+          say('error', msg.busy!);
+        }
+        settle();
+      };
+
+      const ensureWidget = async () => {
+        const turnstile = await loadTurnstile();
+        if (widget === undefined) {
+          widget = turnstile.render(box, {
+            sitekey: msg.siteKey,
+            action: 'subscribe',
+            appearance: 'interaction-only',
+            execution: 'execute',
+            theme: 'dark',
+            language: msg.lang,
+            callback: (token: string) => send(token),
+            'error-callback': () => { say('error', msg.check!); settle(); },
+            'timeout-callback': () => { say('error', msg.check!); settle(); },
+          });
+        }
+        return turnstile;
+      };
+
+      input.addEventListener('focus', () => { loadTurnstile().catch(() => {}); }, { once: true });
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (button.disabled) return;
+        if (!input.value.trim() || !input.checkValidity()) {
+          say('error', msg.invalid!);
+          input.focus();
+          return;
+        }
+        status.hidden = true;
+        button.disabled = true;
+        try {
+          const turnstile = await ensureWidget();
+          turnstile.execute(widget);
+        } catch {
+          say('error', msg.busy!);
+          settle();
+        }
+      });
+    });
+  });
+</script>

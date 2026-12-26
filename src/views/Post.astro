@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
 import { shortDate, isoDate, postUrl, externalLinksInNewTab, type NewsItem } from '../lib/news';
 import { localize, tn, t, type Lang } from '../i18n';
 
@@ -30,6 +31,7 @@ const enOf = (other: NewsItem) => (other.inEnglish ? 'en' : undefined);
 <h1 lang={en}>{title}</h1>
 <figure lang={en}><img src={cover} alt={coverAlt}>{coverCaption && <figcaption>{coverCaption}</figcaption>}</figure>
 <div class="body entry" lang={en}>{bodyHtml !== undefined ? <Fragment set:html={externalLinksInNewTab(bodyHtml)} /> : <Content />}</div>
+<Signup lang={lang} where="post" />
 {(newer || older) && <div class="next">{newer && <a href={postUrl(lang, newer)}><small>{t(lang, 'news.newer')}</small><b lang={enOf(newer)}>{newer.entry.data.title}</b></a>}{older && <a class:list={['r', { solo: !newer }]} href={postUrl(lang, older)}><small>{t(lang, 'news.older')}</small><b lang={enOf(older)}>{older.entry.data.title}</b></a>}</div>}
 </div></section>
 </Base>
