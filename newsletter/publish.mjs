@@ -1,30 +1,35 @@
 // Puts the sign-up emails built by build.mjs into Buttondown, and sets where people go after they confirm.
-//  1. Uploads each image Buttondown doesn't have yet (each email's images/uploaded.json remembers what was sent, by
-//     content, and an image the other email already sent, such as the logo, isn't sent again), and puts the image
-//     addresses into the emails.
+//  1. Checks that each picture the emails use (each email's sizes.json lists them) is live on the site, byte for byte
+//     the same as in public/email/, and puts the site's addresses for them into the emails. The pictures come from the
+//     site rather than Buttondown's image host, so the email's addresses are the site's own apart from the links
+//     Buttondown itself puts in. So push the site, and wait for it to go live, before running this.
 //  2. Sets, in one go: the confirmation email and the welcome email (layout, subject and body); the reminder, which
 //     Buttondown sends once to anyone who hasn't clicked Confirm 24 hours after signing up, and which is the
 //     confirmation email again, word for word; the newsletter's email CSS (email-theme.css, which applies to every
-//     email the newsletter sends); and the page Buttondown sends people to after they click Confirm: the site's news
-//     page with ?subscribed=1, where a note tells them they're subscribed (src/views/NewsList.astro). The layout is
-//     Buttondown's standard "modern" one, with each email's body.html inside it; --frame naked uses the bare layout
-//     with email.html instead (Professional plan only). The reminder has no layout setting of its own: it always uses
-//     the newsletter's default layout, so it always gets body.html, and the default layout must be "modern".
+//     email the newsletter sends); the address replies go to, the newsletter's own news@oneflamegame.com (otherwise
+//     Buttondown's shared replies.buttondown.email); and the page Buttondown sends people to after they click
+//     Confirm: the site's news page with ?subscribed=1, where a note tells them they're subscribed
+//     (src/views/NewsList.astro). The layout is Buttondown's standard "modern" one, with each email's body.html inside
+//     it; --frame naked uses the bare layout with email.html instead (Professional plan only). The reminder has no
+//     layout setting of its own: it always uses the newsletter's default layout, so it always gets body.html, and the
+//     default layout must be "modern".
 //  3. Reads the settings back and compares them with what was sent.
 // Buttondown's other automatic emails (churn, gift, ungift, premium welcome, expired trial) go only to paying
 // subscribers, and the newsletter has no paid subscriptions. Left empty, any of these settings means Buttondown's own
 // stock email.
 // The Buttondown API key comes from the BUTTONDOWN_SETUP_KEY environment variable and is never printed or saved.
 // usage: node newsletter/publish.mjs [--frame modern|naked] [--dry-run]
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..');
 const API = 'https://api.buttondown.com/v1';
 const VERSION = '2026-11-10'; // the API version this was written and tested against
-const AFTER_CONFIRM = 'https://oneflamegame.com/news/?subscribed=1';
+const SITE = 'https://oneflamegame.com';
+const AFTER_CONFIRM = `${SITE}/news/?subscribed=1`;
+const REPLY_TO = 'news@oneflamegame.com';
 const dryRun = process.argv.includes('--dry-run');
 const frameAt = process.argv.indexOf('--frame');
 const frame = frameAt > 0 ? process.argv[frameAt + 1] : 'modern';
@@ -43,8 +48,7 @@ const REMINDER = { from: 'confirmation-email', setting: 'custom_subscription_con
 
 async function call(method, path, body) {
   const init = { method, headers: { ...headers } };
-  if (body instanceof FormData) init.body = body;
-  else if (body !== undefined) { init.body = JSON.stringify(body); init.headers['Content-Type'] = 'application/json; charset=utf-8'; }
+  if (body !== undefined) { init.body = JSON.stringify(body); init.headers['Content-Type'] = 'application/json; charset=utf-8'; }
   const res = await fetch(API + path, init);
   const text = await res.text();
   let json = null; try { json = JSON.parse(text); } catch {}
@@ -52,42 +56,31 @@ async function call(method, path, body) {
   return json;
 }
 
-// ---------- 1. images ----------
-for (const e of EMAILS) {
-  e.imagesDir = join(here, e.folder, 'images');
-  e.recordFile = join(e.imagesDir, 'uploaded.json');
-  e.record = existsSync(e.recordFile) ? JSON.parse(readFileSync(e.recordFile, 'utf8')) : {};
-}
-// every image either email has already sent, by content
-const known = new Map(EMAILS.flatMap((e) => Object.values(e.record).map((r) => [r.sha256, r.url])));
+// ---------- 1. pictures ----------
 const change = {};
 for (const e of EMAILS) {
-  const sizes = JSON.parse(readFileSync(join(e.imagesDir, 'sizes.json'), 'utf8'));
+  const sizes = JSON.parse(readFileSync(join(here, e.folder, 'sizes.json'), 'utf8'));
   const urls = {};
-  let uploaded = 0, reused = 0;
-  const save = () => { if (!dryRun) writeFileSync(e.recordFile, JSON.stringify(e.record, null, 2) + '\n'); };
+  let notLive = 0;
   for (const name of Object.keys(sizes)) {
-    const file = readFileSync(join(e.imagesDir, `${name}.png`));
-    const sha256 = createHash('sha256').update(file).digest('hex');
-    if (e.record[name]?.sha256 === sha256) { urls[name] = e.record[name].url; continue; }
-    if (known.has(sha256)) { urls[name] = known.get(sha256); e.record[name] = { sha256, url: urls[name] }; reused += 1; save(); continue; }
-    if (dryRun) { uploaded += 1; urls[name] = `https://assets.buttondown.email/images/(${name}).png`; continue; }
-    const form = new FormData();
-    form.append('image', new Blob([file], { type: 'image/png' }), `${name}.png`);
-    const answer = await call('POST', '/images', form);
-    const url = Object.values(answer ?? {}).find((v) => typeof v === 'string' && /^https:\/\/assets\.buttondown\.email\//.test(v));
-    if (!url) throw new Error(`upload of ${e.folder} ${name}.png gave no image address (fields: ${Object.keys(answer ?? {}).join(', ')})`);
-    e.record[name] = { sha256, url };
-    known.set(sha256, url);
-    urls[name] = url;
-    uploaded += 1;
-    save(); // saved after each upload, so a failure later loses nothing
+    const path = `/email/${e.folder}/${name}.png`;
+    const file = readFileSync(join(root, 'public', 'email', e.folder, `${name}.png`));
+    // the query string makes the site's cache fetch a fresh copy
+    const res = await fetch(`${SITE}${path}?check=${Date.now()}`);
+    const live = res.ok ? Buffer.from(await res.arrayBuffer()) : null;
+    if (!live?.equals(file)) {
+      const why = `${SITE}${path} ${live ? 'is not the same as' : `is not live (${res.status}), unlike`} public${path}`;
+      if (!dryRun) throw new Error(`${why}: push the site and wait for it to go live first`);
+      console.log(`[dry run] ${why}`);
+      notLive += 1;
+    }
+    urls[name] = SITE + path;
   }
-  console.log(`${e.folder} images: ${uploaded} ${dryRun ? 'to upload' : 'uploaded'}, ${reused} already sent by the other email, ${Object.keys(sizes).length - uploaded - reused} already there`);
+  console.log(`${e.folder} pictures: ${Object.keys(urls).length - notLive} of ${Object.keys(urls).length} live on the site, the same as in public/email/${e.folder}/`);
 
   const fill = (source) => {
     const html = readFileSync(join(here, e.folder, source), 'utf8').replace(/__IMG_([a-z-]+)__/g, (m, n) => {
-      if (!urls[n]) throw new Error(`${e.folder}/${source} uses an image with no upload: ${n}`);
+      if (!urls[n]) throw new Error(`${e.folder}/${source} uses a picture that isn't in its sizes.json: ${n}`);
       return urls[n];
     });
     for (const v of e.variables) if (!html.includes(v)) throw new Error(`${e.folder}/${source} has no ${v}`);
@@ -104,6 +97,7 @@ for (const e of EMAILS) {
 }
 if (!(`${REMINDER.setting}_text` in change)) throw new Error(`no ${REMINDER.from} folder for the reminder`);
 change.css = readFileSync(join(here, 'email-theme.css'), 'utf8').trim();
+change.reply_to_address = REPLY_TO;
 change.subscription_confirmation_redirect_url = AFTER_CONFIRM;
 
 // ---------- 2. the settings ----------

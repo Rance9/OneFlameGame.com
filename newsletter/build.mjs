@@ -14,7 +14,10 @@
 //     same as a whole page, for Buttondown's bare "naked" layout, which needs the Professional plan) and subject.txt.
 //     Their Django tags pick the language Buttondown has for the subscriber (subscriber.metadata.lang, sent by the
 //     newsletter gate), with English for anyone else.
-// Images appear as __IMG_name__ until publish.mjs uploads them to Buttondown and puts in their addresses.
+// The pictures go in the site's public/email/<email folder>/, so the site serves them from oneflamegame.com/email/:
+// an email whose pictures and links are all on Buttondown's shared addresses looks like every other Buttondown sender's
+// to a mail filter. Each email's sizes.json lists them. They appear as __IMG_name__ until publish.mjs puts in their
+// addresses.
 // The lettering (--pictures only): drawn as images in all eight languages with the site's own fonts. Russian: Pixelify
 // Sans, the site's pixel font for Cyrillic, has no capital О or П, and its К carries the accent that belongs on Ќ (whose
 // own slot holds the plain К). The Russian lettering works around all three: Latin O (the same letter shape), the plain
@@ -76,7 +79,7 @@ const EMAILS = [
 ];
 for (const e of EMAILS) {
   e.dir = join(here, e.folder);
-  e.imagesDir = join(e.dir, 'images');
+  e.imagesDir = join(root, 'public', 'email', e.folder);
   e.strings = JSON.parse(readFileSync(join(e.dir, 'strings.json'), 'utf8'));
   e.strings.fine = fine;
   for (const [key, byLang] of Object.entries(e.strings)) for (const l of LANGS) if (!byLang?.[l]) throw new Error(`${e.folder} strings: ${key} has no ${l}`);
@@ -352,7 +355,7 @@ for (const e of EMAILS) {
   const inner = full.slice(full.indexOf('>', full.indexOf('<body')) + 1, full.lastIndexOf('</body>')).trim();
   writeFileSync(join(e.dir, 'body.html'), `${full.match(/<style>[\s\S]*?<\/style>/)[0]}\n${inner}\n`);
   writeFileSync(join(e.dir, 'subject.txt'), chooser(null)((l) => e.strings.subject[l]));
-  writeFileSync(join(e.imagesDir, 'sizes.json'), JSON.stringify(e.sizes, null, 2) + '\n');
+  writeFileSync(join(e.dir, 'sizes.json'), JSON.stringify(e.sizes, null, 2) + '\n');
   console.log(`${e.folder}: email.html, body.html, subject.txt and ${Object.keys(e.sizes).length} images written`);
 
   if (previewDir) {
