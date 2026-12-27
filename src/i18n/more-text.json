@@ -61,14 +61,14 @@
    "ja": "メールアドレスは、このニュースレターにだけ使い、ほかの目的には使いません。すべてのメールに配信停止のリンクがあります。"
   },
   "signup.sent": {
-   "en": "Almost there. Check your inbox for an email from news@oneflamegame.com, and click the link in it to confirm. Your address is used for this newsletter and nothing else.",
-   "es": "Ya casi está. Busca en tu bandeja de entrada un correo de news@oneflamegame.com y haz clic en el enlace para confirmar. Tu dirección se usa para este boletín y nada más.",
-   "fr": "Presque fini. Cherchez dans votre boîte de réception un e-mail de news@oneflamegame.com, puis cliquez sur le lien qu'il contient pour confirmer. Votre adresse sert uniquement à cette lettre d'information.",
-   "de": "Fast geschafft. Schau in deinem Postfach nach einer E-Mail von news@oneflamegame.com und klicke auf den Link darin, um zu bestätigen. Deine Adresse wird nur für diesen Newsletter verwendet und für nichts anderes.",
-   "it": "Ci siamo quasi. Cerca nella tua casella un'email da news@oneflamegame.com e clicca sul link che contiene per confermare. Il tuo indirizzo viene usato solo per questa newsletter e per nient'altro.",
-   "pt-br": "Quase lá. Procure na sua caixa de entrada um e-mail de news@oneflamegame.com e clique no link para confirmar. Seu endereço é usado só para esta newsletter e nada mais.",
-   "ru": "Почти готово. Найдите в почте письмо от news@oneflamegame.com и нажмите на ссылку в нём, чтобы подтвердить подписку. Ваш адрес используется только для этой рассылки и ни для чего больше.",
-   "ja": "あと少しです。news@oneflamegame.com から届くメールを開き、中のリンクをクリックして登録を確定してください。メールアドレスは、このニュースレターにだけ使います。"
+   "en": "Almost there. Check your inbox for an email from news@oneflamegame.com, and click the link in it to confirm. If it isn't in your inbox within 5 minutes, check your spam folder. Your address is used for this newsletter and nothing else.",
+   "es": "Ya casi está. Busca en tu bandeja de entrada un correo de news@oneflamegame.com y haz clic en el enlace para confirmar. Si en 5 minutos no está en tu bandeja de entrada, revisa tu carpeta de spam. Tu dirección se usa para este boletín y nada más.",
+   "fr": "Presque fini. Cherchez dans votre boîte de réception un e-mail de news@oneflamegame.com, puis cliquez sur le lien qu'il contient pour confirmer. S'il n'est pas dans votre boîte de réception d'ici 5 minutes, vérifiez votre dossier spam. Votre adresse sert uniquement à cette lettre d'information.",
+   "de": "Fast geschafft. Schau in deinem Postfach nach einer E-Mail von news@oneflamegame.com und klicke auf den Link darin, um zu bestätigen. Wenn sie nach 5 Minuten nicht in deinem Posteingang ist, schau in deinem Spam-Ordner nach. Deine Adresse wird nur für diesen Newsletter verwendet und für nichts anderes.",
+   "it": "Ci siamo quasi. Cerca nella tua casella un'email da news@oneflamegame.com e clicca sul link che contiene per confermare. Se entro 5 minuti non è nella posta in arrivo, controlla la cartella spam. Il tuo indirizzo viene usato solo per questa newsletter e per nient'altro.",
+   "pt-br": "Quase lá. Procure na sua caixa de entrada um e-mail de news@oneflamegame.com e clique no link para confirmar. Se em 5 minutos ele não estiver na sua caixa de entrada, confira a pasta de spam. Seu endereço é usado só para esta newsletter e nada mais.",
+   "ru": "Почти готово. Найдите в почте письмо от news@oneflamegame.com и нажмите на ссылку в нём, чтобы подтвердить подписку. Если через 5 минут письма нет во входящих, проверьте папку «Спам». Ваш адрес используется только для этой рассылки и ни для чего больше.",
+   "ja": "あと少しです。news@oneflamegame.com から届くメールを開き、中のリンクをクリックして登録を確定してください。5分たっても受信トレイに届かない場合は、迷惑メールフォルダをご確認ください。メールアドレスは、このニュースレターにだけ使います。"
   },
   "signup.invalid": {
    "en": "That doesn't look like an email address.",
