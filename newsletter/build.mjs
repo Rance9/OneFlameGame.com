@@ -1,25 +1,30 @@
 // Builds the two emails Buttondown sends to someone who signs up for the One Flame newsletter, each in its own folder:
-//  confirmation-email/  asks them to confirm their address (double opt-in);
+//  confirmation-email/  asks them to confirm their address (double opt-in); publish.mjs also makes it Buttondown's
+//                       reminder for anyone who hasn't confirmed after 24 hours;
 //  welcome-email/       comes once they have confirmed, with a button to the site's news page in their language and a
 //                       link to unsubscribe.
 // For each email:
-//  1. Draws the pixel-font lettering (the title and the button) as images in all eight languages, with the site's own
-//     fonts, because Gmail and most other mail apps don't load web fonts. Makes the logo for the email's white page
-//     from the site's logo (light-logo.mjs explains how).
+//  1. Makes the logo for the email's white page from the site's logo (light-logo.mjs explains how). The logo is the
+//     email's only picture: the title and the button are real text, in the site's colors. They were pictures of the
+//     site's pixel fonts (Gmail and most other mail apps load no web fonts), and Gmail put that version in spam as
+//     "similar to messages that were identified as spam": a mail filter can't read pictures, Gmail hides them in spam,
+//     and the plain-text copy Buttondown makes of each email was mostly picture addresses. --pictures builds the
+//     picture version again (see "the lettering" below).
 //  2. Writes body.html (the email's content, for Buttondown's standard layout on the Standard plan), email.html (the
 //     same as a whole page, for Buttondown's bare "naked" layout, which needs the Professional plan) and subject.txt.
 //     Their Django tags pick the language Buttondown has for the subscriber (subscriber.metadata.lang, sent by the
 //     newsletter gate), with English for anyone else.
 // Images appear as __IMG_name__ until publish.mjs uploads them to Buttondown and puts in their addresses.
-// Russian: Pixelify Sans, the site's pixel font for Cyrillic, has no capital О or П, and its К carries the accent that
-// belongs on Ќ (whose own slot holds the plain К). The Russian lettering works around all three: Latin O (the same
-// letter shape), the plain К from Ќ's slot, and a П painted in from the font's own Н (crossbar out) and Г (top bar).
-// Every other letter of the lettering is checked against the font that draws it: a letter the font doesn't have
-// stops the build, instead of slipping into the picture from some other font.
-// Needs the installed Microsoft Edge and the site's node_modules. Downloads nothing.
-// usage: node newsletter/build.mjs [--tmp <folder for Edge's throwaway profile>] [--preview <folder>]
+// The lettering (--pictures only): drawn as images in all eight languages with the site's own fonts. Russian: Pixelify
+// Sans, the site's pixel font for Cyrillic, has no capital О or П, and its К carries the accent that belongs on Ќ (whose
+// own slot holds the plain К). The Russian lettering works around all three: Latin O (the same letter shape), the plain
+// К from Ќ's slot, and a П painted in from the font's own Н (crossbar out) and Г (top bar). Every other letter of the
+// lettering is checked against the font that draws it: a letter the font doesn't have stops the build, instead of
+// slipping into the picture from some other font. This needs the installed Microsoft Edge and the site's node_modules.
+// Downloads nothing.
+// usage: node newsletter/build.mjs [--pictures] [--tmp <folder for Edge's throwaway profile>] [--preview <folder>]
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join, dirname, normalize, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -31,6 +36,7 @@ const root = normalize(join(here, '..'));
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const tmp = arg('--tmp', tmpdir());
 const previewDir = arg('--preview', null);
+const pictures = process.argv.includes('--pictures');
 
 const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt-br', 'ru', 'ja'];
 const HTML_LANG = { 'pt-br': 'pt-BR' };
@@ -79,7 +85,7 @@ for (const e of EMAILS) {
 // the lettering's markup, with the Russian repairs described at the top
 const letteringHtml = (text) => [...text].map((ch) => (ch === 'О' ? '<span class="lo">O</span>' : ch === 'К' ? 'Ќ' : ch === 'П' ? '<span class="pe">Н</span>' : esc(ch))).join('');
 
-// ---------- 1. the lettering, drawn by Edge with the site's fonts ----------
+// ---------- 1. the logo, and (--pictures only) the lettering, drawn by Edge with the site's fonts ----------
 const RENDER_PAGE = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="/node_modules/@fontsource/silkscreen/400.css">
 <link rel="stylesheet" href="/node_modules/@fontsource/pixelify-sans/700.css">
@@ -176,17 +182,6 @@ window.diff = async (a, b) => {
 };
 </script></body></html>`;
 
-const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff' };
-const server = createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (path === '/render.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(RENDER_PAGE); }
-  const file = normalize(join(root, path));
-  if (!path.startsWith('/node_modules/@fontsource/') || !file.startsWith(root + sep) || !TYPES[extname(file)]) { res.writeHead(404); return res.end(); }
-  try { const body = readFileSync(file); res.writeHead(200, { 'Content-Type': TYPES[extname(file)] }); res.end(body); } catch { res.writeHead(404); res.end(); }
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}`;
-
 const logo = logoForLightBackground(readFileSync(join(root, 'public', 'img', 'one-flame-logo.png')));
 console.log(`logo: ${logo.painted} see-through pixels inside it painted night (${logo.pockets} of them in pockets), ${logo.softened} edge pixels softened; on night it matches the original within ${logo.worst} shades`);
 for (const e of EMAILS) {
@@ -195,70 +190,87 @@ for (const e of EMAILS) {
   e.sizes = { logo: { w: 436, h: 80 } }; // the 872x160 logo shown at half size, sharp on high-density screens
 }
 
-sweep();
-mkdirSync(tmp, { recursive: true });
-// grey edge smoothing, not ClearType's colored fringes: these are pictures, seen on every kind of screen
-// port 9341: inside the 933x/934x range that sweep() cleans up after a crashed run
-const b = await launch({ port: 9341, profileRoot: tmp, args: ['--disable-lcd-text'] });
-const dataUrl = (png) => `data:image/png;base64,${png.toString('base64')}`;
-try {
-  await b.size(900, 300, false, 2); // drawn at twice the size they are shown, for high-density screens
-  await b.go(`${base}/render.html`, 200);
-  // the check for missing letters must notice the П that Pixelify Sans lacks, or it proves nothing
-  const selfTest = await b.ev(`(async () => { await document.fonts.load("700 28px 'Pixelify Sans'", 'НП'); return window.lacking("700 28px 'Pixelify Sans'", 'НП'); })()`);
-  if (selfTest.join('') !== 'П') throw new Error(`the check for missing letters found ${JSON.stringify(selfTest)} in Pixelify Sans' НП, not just П`);
-  for (const e of EMAILS) {
-    for (const l of LANGS) {
-      for (const [kind, cls, text] of [['title', 't', e.strings.title[l]], ['button', 'b', e.strings.button[l]]]) {
-        const html = letteringHtml(text);
-        const render = async (hide) => {
-          const box = await b.ev(`(async () => {
-            const x = document.getElementById('x');
-            x.className = ${JSON.stringify(cls + (l === 'ja' ? ' ja' : ''))} + (${hide} ? ' hide' : '');
-            x.innerHTML = ${JSON.stringify(html)};
-            x.style.width = x.style.height = '';
-            const faces = [x, ...x.querySelectorAll('.lo')].map((e) => { const cs = getComputedStyle(e); return cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; });
-            for (const f of faces) await document.fonts.load(f, x.textContent);
-            await document.fonts.ready;
-            // the stand-in letters (a Latin O, Ќ's plain К, an Н under a painted П) are checked against their own faces
-            const plainText = [...x.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
-            const lacks = window.lacking(faces[0], plainText);
-            for (const s of x.querySelectorAll('.lo')) lacks.push(...window.lacking(faces[1], s.textContent));
-            for (const s of x.querySelectorAll('.pe')) lacks.push(...window.lacking(faces[0], s.textContent));
-            // round the box up to whole pixels, so its own background fills every pixel of the picture
-            const r0 = x.getBoundingClientRect();
-            x.style.width = Math.ceil(r0.width) + 'px'; x.style.height = Math.ceil(r0.height) + 'px';
-            const r = x.getBoundingClientRect();
-            return { x: r.left, y: r.top, w: Math.ceil(r.width), h: Math.ceil(r.height), lacks, missing: faces.filter((f) => !document.fonts.check(f, x.textContent)) };
-          })()`);
-          if (box.missing.length) throw new Error(`${e.folder} ${kind} ${l}: font ${box.missing.join(', ')} did not load`);
-          if (box.lacks.length) throw new Error(`${e.folder} ${kind} ${l}: the font has no ${box.lacks.join(' ')}, so ${box.lacks.length > 1 ? 'they' : 'it'} would come from another font`);
-          return { box, png: await b.shot({ x: box.x, y: box.y, width: box.w, height: box.h }) };
-        };
-        const { box, png: shown } = await render(false);
-        let png = shown;
-        if (html.includes('class="pe"')) {
-          // the same lettering with each stand-in Н hidden; a П is painted into each gap. Check first that a plain Н
-          // painted the same way lands where the browser drew its own: smoothing differs slightly between the two,
-          // but even half a pixel out shows up well past the limit
-          const { png: hidden } = await render(true);
-          const spots = await b.ev('window.spots(2)');
-          const plain = await b.ev(`window.paint(${JSON.stringify(dataUrl(hidden))}, ${JSON.stringify(spots)}, true)`);
-          const off = await b.ev(`window.diff(${JSON.stringify(dataUrl(shown))}, ${JSON.stringify(plain)})`);
-          if (off > 90) throw new Error(`${e.folder} ${kind} ${l}: a test Н painted where the browser drew one differs by ${off} (limit 90), so a painted П would sit in the wrong place`);
-          const painted = await b.ev(`window.paint(${JSON.stringify(dataUrl(hidden))}, ${JSON.stringify(spots)}, false)`);
-          png = Buffer.from(painted.split(',')[1], 'base64');
-          console.log(`${e.folder} ${kind}-${l}: ${spots.xs.length} П painted in (test Н differed by ${off})`);
+// ---------- the lettering as pictures (--pictures only) ----------
+if (pictures) {
+  const TYPES = { '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff' };
+  const server = createServer((req, res) => {
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path === '/render.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(RENDER_PAGE); }
+    const file = normalize(join(root, path));
+    if (!path.startsWith('/node_modules/@fontsource/') || !file.startsWith(root + sep) || !TYPES[extname(file)]) { res.writeHead(404); return res.end(); }
+    try { const body = readFileSync(file); res.writeHead(200, { 'Content-Type': TYPES[extname(file)] }); res.end(body); } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  sweep();
+  mkdirSync(tmp, { recursive: true });
+  // grey edge smoothing, not ClearType's colored fringes: these are pictures, seen on every kind of screen
+  // port 9341: inside the 933x/934x range that sweep() cleans up after a crashed run
+  const b = await launch({ port: 9341, profileRoot: tmp, args: ['--disable-lcd-text'] });
+  const dataUrl = (png) => `data:image/png;base64,${png.toString('base64')}`;
+  try {
+    await b.size(900, 300, false, 2); // drawn at twice the size they are shown, for high-density screens
+    await b.go(`${base}/render.html`, 200);
+    // the check for missing letters must notice the П that Pixelify Sans lacks, or it proves nothing
+    const selfTest = await b.ev(`(async () => { await document.fonts.load("700 28px 'Pixelify Sans'", 'НП'); return window.lacking("700 28px 'Pixelify Sans'", 'НП'); })()`);
+    if (selfTest.join('') !== 'П') throw new Error(`the check for missing letters found ${JSON.stringify(selfTest)} in Pixelify Sans' НП, not just П`);
+    for (const e of EMAILS) {
+      for (const l of LANGS) {
+        for (const [kind, cls, text] of [['title', 't', e.strings.title[l]], ['button', 'b', e.strings.button[l]]]) {
+          const html = letteringHtml(text);
+          const render = async (hide) => {
+            const box = await b.ev(`(async () => {
+              const x = document.getElementById('x');
+              x.className = ${JSON.stringify(cls + (l === 'ja' ? ' ja' : ''))} + (${hide} ? ' hide' : '');
+              x.innerHTML = ${JSON.stringify(html)};
+              x.style.width = x.style.height = '';
+              const faces = [x, ...x.querySelectorAll('.lo')].map((e) => { const cs = getComputedStyle(e); return cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; });
+              for (const f of faces) await document.fonts.load(f, x.textContent);
+              await document.fonts.ready;
+              // the stand-in letters (a Latin O, Ќ's plain К, an Н under a painted П) are checked against their own faces
+              const plainText = [...x.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
+              const lacks = window.lacking(faces[0], plainText);
+              for (const s of x.querySelectorAll('.lo')) lacks.push(...window.lacking(faces[1], s.textContent));
+              for (const s of x.querySelectorAll('.pe')) lacks.push(...window.lacking(faces[0], s.textContent));
+              // round the box up to whole pixels, so its own background fills every pixel of the picture
+              const r0 = x.getBoundingClientRect();
+              x.style.width = Math.ceil(r0.width) + 'px'; x.style.height = Math.ceil(r0.height) + 'px';
+              const r = x.getBoundingClientRect();
+              return { x: r.left, y: r.top, w: Math.ceil(r.width), h: Math.ceil(r.height), lacks, missing: faces.filter((f) => !document.fonts.check(f, x.textContent)) };
+            })()`);
+            if (box.missing.length) throw new Error(`${e.folder} ${kind} ${l}: font ${box.missing.join(', ')} did not load`);
+            if (box.lacks.length) throw new Error(`${e.folder} ${kind} ${l}: the font has no ${box.lacks.join(' ')}, so ${box.lacks.length > 1 ? 'they' : 'it'} would come from another font`);
+            return { box, png: await b.shot({ x: box.x, y: box.y, width: box.w, height: box.h }) };
+          };
+          const { box, png: shown } = await render(false);
+          let png = shown;
+          if (html.includes('class="pe"')) {
+            // the same lettering with each stand-in Н hidden; a П is painted into each gap. Check first that a plain Н
+            // painted the same way lands where the browser drew its own: smoothing differs slightly between the two,
+            // but even half a pixel out shows up well past the limit
+            const { png: hidden } = await render(true);
+            const spots = await b.ev('window.spots(2)');
+            const plain = await b.ev(`window.paint(${JSON.stringify(dataUrl(hidden))}, ${JSON.stringify(spots)}, true)`);
+            const off = await b.ev(`window.diff(${JSON.stringify(dataUrl(shown))}, ${JSON.stringify(plain)})`);
+            if (off > 90) throw new Error(`${e.folder} ${kind} ${l}: a test Н painted where the browser drew one differs by ${off} (limit 90), so a painted П would sit in the wrong place`);
+            const painted = await b.ev(`window.paint(${JSON.stringify(dataUrl(hidden))}, ${JSON.stringify(spots)}, false)`);
+            png = Buffer.from(painted.split(',')[1], 'base64');
+            console.log(`${e.folder} ${kind}-${l}: ${spots.xs.length} П painted in (test Н differed by ${off})`);
+          }
+          const leaked = await b.ev(`window.leaks(${JSON.stringify(dataUrl(png))})`);
+          if (leaked) throw new Error(`${e.folder} ${kind} ${l}: ${leaked} pixels of the page behind the lettering got into the picture`);
+          writeFileSync(join(e.imagesDir, `${kind}-${l}.png`), png);
+          e.sizes[`${kind}-${l}`] = { w: box.w, h: box.h };
         }
-        const leaked = await b.ev(`window.leaks(${JSON.stringify(dataUrl(png))})`);
-        if (leaked) throw new Error(`${e.folder} ${kind} ${l}: ${leaked} pixels of the page behind the lettering got into the picture`);
-        writeFileSync(join(e.imagesDir, `${kind}-${l}.png`), png);
-        e.sizes[`${kind}-${l}`] = { w: box.w, h: box.h };
       }
     }
+  } finally {
+    await b.close(); sweep(); server.close();
   }
-} finally {
-  await b.close(); sweep(); server.close();
+} else {
+  // the lettering is text: pictures of it left from a --pictures build go
+  for (const e of EMAILS) for (const f of readdirSync(e.imagesDir)) if (/^(title|button)-[a-z-]+\.png$/.test(f)) rmSync(join(e.imagesDir, f));
 }
 
 // ---------- 2. the emails ----------
@@ -278,6 +290,17 @@ function email(e, fixed) {
   };
   // !important because Buttondown's standard layout sets every paragraph to its own size, spacing and color that way
   const p = (size, color, margin, text) => `<p style="margin:${margin} !important;font-family:${SANS};font-size:${size}px !important;line-height:${size >= 16 ? 1.6 : 1.55} !important;color:${color} !important;">${text}</p>`;
+  // the title and the button: real text (see the top), or with --pictures the lettering's pictures, whose alt text
+  // carries the same look for mail apps that hide pictures
+  const titleLook = `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.title};`;
+  const buttonLook = `font-family:Arial,Helvetica,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.05em;color:${C.emberInk};`;
+  const title = pictures
+    ? pick((l) => img(`title-${l}`, s.title[l], titleLook))
+    : `<h1 style="margin:0 !important;padding:0 !important;font-family:${SANS};font-size:26px !important;line-height:1.3 !important;font-weight:bold !important;color:${C.title} !important;">${pick((l) => esc(s.title[l]))}</h1>`;
+  // the button's link color has !important because Buttondown's layout gives every link the newsletter's tint that way
+  const button = (href) => pictures
+    ? `<a href="${href}" style="display:block;padding:15px 22px;border-radius:9px;text-decoration:none;color:${C.emberInk};">${pick((l) => img(`button-${l}`, s.button[l], buttonLook))}</a>`
+    : `<a href="${href}" style="display:block;padding:15px 22px;border-radius:9px;text-decoration:none !important;${buttonLook.replace(`color:${C.emberInk};`, `color:${C.emberInk} !important;`)}line-height:1.35;">${pick((l) => esc(s.button[l]))}</a>`;
   return `<!DOCTYPE html>
 <html lang="${pick((l) => HTML_LANG[l] || l)}">
 <head>
@@ -298,14 +321,14 @@ body{margin:0!important;padding:0!important;background:${C.page}}
 <tr><td class="outer" align="center" style="padding:40px 16px 44px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0 auto;">
 <tr><td align="center" style="padding:0 0 30px;">
-<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', 'margin:0 auto;')}</a>
+<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', `margin:0 auto;${titleLook}`)}</a>
 </td></tr>
 <tr><td class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;padding:32px 34px 28px;text-align:left;">
-${pick((l) => img(`title-${l}`, s.title[l], `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.title};`))}
+${title}
 ${p(16, C.ink, '16px 0 24px', pick((l) => esc(s.body[l])))}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
 <tr><td bgcolor="${C.ember}" style="background:${C.ember};border-radius:9px;">
-<a href="${e.href(pick)}" style="display:block;padding:15px 22px;border-radius:9px;text-decoration:none;color:${C.emberInk};">${pick((l) => img(`button-${l}`, s.button[l], `font-family:Arial,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.05em;color:${C.emberInk};`))}</a>
+${button(e.href(pick))}
 </td></tr>
 </table>
 ${e.small(s, pick, p).join('\n')}
