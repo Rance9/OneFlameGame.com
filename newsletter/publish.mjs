@@ -1,4 +1,5 @@
-// Puts the sign-up emails built by build.mjs into Buttondown, and sets where people go after they confirm.
+// Puts the sign-up emails built by build.mjs into Buttondown, styles Buttondown's extra Confirm page, and sets where
+// people go after they confirm.
 //  1. Checks that each picture the emails use (each email's sizes.json lists them) is live on the site, byte for byte
 //     the same as in public/email/, and puts the site's addresses for them into the emails. The pictures come from the
 //     site rather than Buttondown's image host, so the email's addresses are the site's own apart from the links
@@ -6,7 +7,9 @@
 //  2. Sets, in one go: the confirmation email and the welcome email (layout, subject and body); the reminder, which
 //     Buttondown sends once to anyone who hasn't clicked Confirm 24 hours after signing up, and which is the
 //     confirmation email again, word for word; the newsletter's email CSS (email-theme.css, which applies to every
-//     email the newsletter sends); the address replies go to, the newsletter's own news@oneflamegame.com (otherwise
+//     email the newsletter sends); the newsletter's web CSS (web-theme.css, which styles Buttondown's own pages on
+//     newsletter.oneflamegame.com, so far only its extra Confirm page; any picture it uses from the site must be live
+//     there); the address replies go to, the newsletter's own news@oneflamegame.com (otherwise
 //     Buttondown's shared replies.buttondown.email); and the page Buttondown sends people to after they click
 //     Confirm: the site's news page with ?subscribed=1, where a note tells them they're subscribed
 //     (src/views/NewsList.astro). The layout is Buttondown's standard "modern" one, with each email's body.html inside
@@ -97,6 +100,13 @@ for (const e of EMAILS) {
 }
 if (!(`${REMINDER.setting}_text` in change)) throw new Error(`no ${REMINDER.from} folder for the reminder`);
 change.css = readFileSync(join(here, 'email-theme.css'), 'utf8').trim();
+change.web_css = readFileSync(join(here, 'web-theme.css'), 'utf8').trim();
+for (const [, url] of change.web_css.matchAll(/url\("?(https:\/\/oneflamegame\.com\/[^")]+)"?\)/g)) {
+  const res = await fetch(`${url}?check=${Date.now()}`);
+  const why = `web-theme.css uses ${url}, which is ${res.ok ? 'live' : `not live (${res.status})`}`;
+  if (!res.ok && !dryRun) throw new Error(`${why}: push the site and wait for it to go live first`);
+  console.log(res.ok ? why : `[dry run] ${why}`);
+}
 change.reply_to_address = REPLY_TO;
 change.subscription_confirmation_redirect_url = AFTER_CONFIRM;
 

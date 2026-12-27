@@ -1,0 +1,46 @@
+/* The newsletter's web CSS in Buttondown, which styles Buttondown's own pages on newsletter.oneflamegame.com. So far it
+   styles one of them: the extra "Confirm your subscription" page. Buttondown shows that page instead of confirming
+   straight away when something, usually a mail system's link checker, has already opened the links in the
+   confirmation email, so a person has to press its button. This makes the page look like the confirmation email (the
+   logo from the site, a white box, the orange button), hides Buttondown's header there, and adds a line saying why the
+   extra click is needed. Buttondown shows the page in one language for everyone (the newsletter's locale, English), so
+   the line is in English too. Every rule starts with that page's body class, so no other page changes. Published by
+   publish.mjs. */
+body.route--confirm-subscription {
+  --of-font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  background: #fafafa;
+}
+body.route--confirm-subscription .header-navigation-container { display: none; }
+body.route--confirm-subscription .app-container { background: #fafafa; }
+body.route--confirm-subscription .app { display: block !important; min-height: 0 !important; padding: 40px 16px 0; }
+body.route--confirm-subscription .email-body { max-width: 560px; margin: 0 auto; padding: 0; border: 0; background: none; }
+body.route--confirm-subscription .email-body::before {
+  content: ""; display: block; max-width: 436px; aspect-ratio: 436 / 80; margin: 0 auto 30px;
+  background: url("https://oneflamegame.com/email/confirmation-email/logo.png") center / contain no-repeat;
+}
+body.route--confirm-subscription .card-container {
+  background: #fff; border: 1px solid #e4e7ec; border-radius: 12px; padding: 32px 34px 28px;
+  text-align: left; color: #1f2733; font-family: var(--of-font);
+}
+body.route--confirm-subscription .card-container .card-container-header { margin: 0; padding: 0; text-align: left; font-family: var(--of-font); }
+body.route--confirm-subscription .card-container .newsletter-icon { display: none; }
+body.route--confirm-subscription .card-container-header h2 { margin: 0; padding: 0; font: bold 26px/1.3 var(--of-font); color: #0f1626; letter-spacing: normal; text-transform: none; }
+body.route--confirm-subscription .card-container-header::after {
+  content: "Just one more click. Some email services open links on their own to check them, so please press the button below to finish signing up.";
+  display: block; margin: 16px 0 0; font: 16px/1.6 var(--of-font); color: #1f2733; text-wrap: pretty;
+}
+body.route--confirm-subscription .card-container .card { margin: 24px 0 0; padding: 0; border: 0; border-radius: 0; background: none; }
+body.route--confirm-subscription .card-container .buttondown-button {
+  display: inline-block; width: auto; max-width: 100%; margin: 0; border: 0; border-radius: 9px; padding: 15px 22px; cursor: pointer;
+  background: #f08a24; color: #1a0f02; text-align: center; text-decoration: none; text-transform: uppercase; letter-spacing: .05em;
+  font: bold 15px/1.35 Arial, Helvetica, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+}
+body.route--confirm-subscription .card-container .buttondown-button:hover { background: #e27c17; }
+body.route--confirm-subscription .card-container .buttondown-button:focus-visible { outline: 3px solid #0f1626; outline-offset: 3px; }
+body.route--confirm-subscription .footer { margin-top: 26px; background: none; font-family: var(--of-font); font-size: 13px; color: #5c6677; }
+body.route--confirm-subscription .footer a { color: #a85300; }
+@media (max-width: 620px) {
+  body.route--confirm-subscription .app { padding: 28px 12px 0; }
+  body.route--confirm-subscription .card-container { padding: 26px 20px 24px; }
+  body.route--confirm-subscription .card-container-header h2 { font-size: 22px; text-wrap: pretty; }
+}
