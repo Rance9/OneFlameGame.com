@@ -9,9 +9,12 @@
 //     confirmation email again, word for word; the newsletter's email CSS (email-theme.css, which applies to every
 //     email the newsletter sends); the newsletter's web CSS (web-theme.css, which styles Buttondown's own pages on
 //     newsletter.oneflamegame.com: the extra Confirm page and the subscription page; any picture it uses from the
-//     site must be live there); the address replies go to, the newsletter's own news@oneflamegame.com (otherwise
-//     Buttondown's shared replies.buttondown.email); and the page Buttondown sends people to after they click
-//     Confirm: the site's news page with ?subscribed=1, where a note tells them they're subscribed
+//     site must be live there); the newsletter's footer (the company's postal address, which anti-spam law asks every
+//     newsletter to carry; it stays out of this public repo, in temp/newsletter/footer.html, which git ignores, and
+//     when that file isn't there the footer in Buttondown is left as it is); the address replies go to, the
+//     newsletter's own news@oneflamegame.com
+//     (otherwise Buttondown's shared replies.buttondown.email); and the page Buttondown sends people to after they
+//     click Confirm: the site's news page with ?subscribed=1, where a note tells them they're subscribed
 //     (src/views/NewsList.astro). The layout is Buttondown's standard "modern" one, with each email's body.html inside
 //     it; --frame naked uses the bare layout with email.html instead (Professional plan only). The reminder has no
 //     layout setting of its own: it always uses the newsletter's default layout, so it always gets body.html, and the
@@ -22,7 +25,7 @@
 // stock email.
 // The Buttondown API key comes from the BUTTONDOWN_SETUP_KEY environment variable and is never printed or saved.
 // usage: node newsletter/publish.mjs [--frame modern|naked] [--dry-run]
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +33,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const API = 'https://api.buttondown.com/v1';
 const VERSION = '2026-11-10'; // the API version this was written and tested against
+// The newsletter's username in Buttondown. The account can hold other newsletters, and a key other than the account's
+// primary key sees only its own newsletter: the key must see this one and no other, or nothing is changed.
+const NEWSLETTER = 'oneflamegame';
 const SITE = 'https://oneflamegame.com';
 const AFTER_CONFIRM = `${SITE}/news/?subscribed=1`;
 const REPLY_TO = 'news@oneflamegame.com';
@@ -107,13 +113,17 @@ for (const [, url] of change.web_css.matchAll(/url\("?(https:\/\/oneflamegame\.c
   if (!res.ok && !dryRun) throw new Error(`${why}: push the site and wait for it to go live first`);
   console.log(res.ok ? why : `[dry run] ${why}`);
 }
+const footerFile = join(root, 'temp', 'newsletter', 'footer.html');
+if (existsSync(footerFile)) change.footer = readFileSync(footerFile, 'utf8').trim();
+else console.log('footer: left as it is in Buttondown (temp/newsletter/footer.html is not on this computer)');
 change.reply_to_address = REPLY_TO;
 change.subscription_confirmation_redirect_url = AFTER_CONFIRM;
 
 // ---------- 2. the settings ----------
 const list = await call('GET', '/newsletters');
 const newsletters = list?.results ?? list;
-if (!Array.isArray(newsletters) || newsletters.length !== 1) throw new Error(`expected one newsletter, found ${newsletters?.length}`);
+const seen = Array.isArray(newsletters) ? newsletters.map((n) => n.username) : [];
+if (seen.length !== 1 || seen[0] !== NEWSLETTER) throw new Error(`the key must see the ${NEWSLETTER} newsletter and no other; it sees ${seen.length ? seen.join(', ') : 'none'}`);
 const id = newsletters[0].id;
 if (newsletters[0].template !== 'modern') throw new Error(`the newsletter's default layout is '${newsletters[0].template}', but the reminder email uses that layout and its body is made for 'modern'`);
 for (const [k, v] of Object.entries(change)) console.log(`${k}: ${String(newsletters[0][k] ?? '').length} -> ${v.length} characters${v.length < 60 ? ` ('${v}')` : ''}`);
