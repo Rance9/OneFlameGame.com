@@ -1,5 +1,5 @@
-// Puts the sign-up emails built by build.mjs into Buttondown, styles Buttondown's extra Confirm page, and sets where
-// people go after they confirm.
+// Puts the sign-up emails built by build.mjs into Buttondown, styles Buttondown's own pages (its extra Confirm page and
+// the subscription page the unsubscribe link opens), and sets where people go after they confirm.
 //  1. Checks that each picture the emails use (each email's sizes.json lists them) is live on the site, byte for byte
 //     the same as in public/email/, and puts the site's addresses for them into the emails. The pictures come from the
 //     site rather than Buttondown's image host, so the email's addresses are the site's own apart from the links
@@ -8,8 +8,8 @@
 //     Buttondown sends once to anyone who hasn't clicked Confirm 24 hours after signing up, and which is the
 //     confirmation email again, word for word; the newsletter's email CSS (email-theme.css, which applies to every
 //     email the newsletter sends); the newsletter's web CSS (web-theme.css, which styles Buttondown's own pages on
-//     newsletter.oneflamegame.com, so far only its extra Confirm page; any picture it uses from the site must be live
-//     there); the address replies go to, the newsletter's own news@oneflamegame.com (otherwise
+//     newsletter.oneflamegame.com: the extra Confirm page and the subscription page; any picture it uses from the
+//     site must be live there); the address replies go to, the newsletter's own news@oneflamegame.com (otherwise
 //     Buttondown's shared replies.buttondown.email); and the page Buttondown sends people to after they click
 //     Confirm: the site's news page with ?subscribed=1, where a note tells them they're subscribed
 //     (src/views/NewsList.astro). The layout is Buttondown's standard "modern" one, with each email's body.html inside
