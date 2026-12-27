@@ -1,13 +1,19 @@
-// Puts the two sign-up emails built by build.mjs into Buttondown, and sets where people go after they confirm.
+// Puts the sign-up emails built by build.mjs into Buttondown, and sets where people go after they confirm.
 //  1. Uploads each image Buttondown doesn't have yet (each email's images/uploaded.json remembers what was sent, by
 //     content, and an image the other email already sent, such as the logo, isn't sent again), and puts the image
 //     addresses into the emails.
-//  2. Sets, in one go: the confirmation email and the welcome email (layout, subject and body); the newsletter's email
-//     CSS (email-theme.css, which applies to every email the newsletter sends); and the page Buttondown sends people to
-//     after they click Confirm: the site's news page with ?subscribed=1, where a note tells them they're subscribed
-//     (src/views/NewsList.astro). The layout is Buttondown's standard "modern" one, with each email's body.html inside
-//     it; --frame naked uses the bare layout with email.html instead (Professional plan only).
+//  2. Sets, in one go: the confirmation email and the welcome email (layout, subject and body); the reminder, which
+//     Buttondown sends once to anyone who hasn't clicked Confirm 24 hours after signing up, and which is the
+//     confirmation email again, word for word; the newsletter's email CSS (email-theme.css, which applies to every
+//     email the newsletter sends); and the page Buttondown sends people to after they click Confirm: the site's news
+//     page with ?subscribed=1, where a note tells them they're subscribed (src/views/NewsList.astro). The layout is
+//     Buttondown's standard "modern" one, with each email's body.html inside it; --frame naked uses the bare layout
+//     with email.html instead (Professional plan only). The reminder has no layout setting of its own: it always uses
+//     the newsletter's default layout, so it always gets body.html, and the default layout must be "modern".
 //  3. Reads the settings back and compares them with what was sent.
+// Buttondown's other automatic emails (churn, gift, ungift, premium welcome, expired trial) go only to paying
+// subscribers, and the newsletter has no paid subscriptions. Left empty, any of these settings means Buttondown's own
+// stock email.
 // The Buttondown API key comes from the BUTTONDOWN_SETUP_KEY environment variable and is never printed or saved.
 // usage: node newsletter/publish.mjs [--frame modern|naked] [--dry-run]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -32,6 +38,8 @@ const EMAILS = [
   { folder: 'confirmation-email', setting: 'custom_subscription_confirmation_email', variables: ['{{ confirmation_url }}'] },
   { folder: 'welcome-email', setting: 'custom_subscription_confirmed_email', variables: ['{{ unsubscribe_url }}'] },
 ];
+// the reminder: the confirmation email's subject and body, in settings with no layout of their own
+const REMINDER = { from: 'confirmation-email', setting: 'custom_subscription_confirmation_reminder_email' };
 
 async function call(method, path, body) {
   const init = { method, headers: { ...headers } };
@@ -77,16 +85,24 @@ for (const e of EMAILS) {
   }
   console.log(`${e.folder} images: ${uploaded} ${dryRun ? 'to upload' : 'uploaded'}, ${reused} already sent by the other email, ${Object.keys(sizes).length - uploaded - reused} already there`);
 
-  const source = frame === 'naked' ? 'email.html' : 'body.html';
-  const html = readFileSync(join(here, e.folder, source), 'utf8').replace(/__IMG_([a-z-]+)__/g, (m, n) => {
-    if (!urls[n]) throw new Error(`${e.folder}/${source} uses an image with no upload: ${n}`);
-    return urls[n];
-  });
-  for (const v of e.variables) if (!html.includes(v)) throw new Error(`${e.folder}/${source} has no ${v}`);
+  const fill = (source) => {
+    const html = readFileSync(join(here, e.folder, source), 'utf8').replace(/__IMG_([a-z-]+)__/g, (m, n) => {
+      if (!urls[n]) throw new Error(`${e.folder}/${source} uses an image with no upload: ${n}`);
+      return urls[n];
+    });
+    for (const v of e.variables) if (!html.includes(v)) throw new Error(`${e.folder}/${source} has no ${v}`);
+    return html;
+  };
+  const subject = readFileSync(join(here, e.folder, 'subject.txt'), 'utf8').trim();
   change[`${e.setting}_template`] = frame;
-  change[`${e.setting}_subject`] = readFileSync(join(here, e.folder, 'subject.txt'), 'utf8').trim();
-  change[`${e.setting}_text`] = html;
+  change[`${e.setting}_subject`] = subject;
+  change[`${e.setting}_text`] = fill(frame === 'naked' ? 'email.html' : 'body.html');
+  if (e.folder === REMINDER.from) {
+    change[`${REMINDER.setting}_subject`] = subject;
+    change[`${REMINDER.setting}_text`] = fill('body.html');
+  }
 }
+if (!(`${REMINDER.setting}_text` in change)) throw new Error(`no ${REMINDER.from} folder for the reminder`);
 change.css = readFileSync(join(here, 'email-theme.css'), 'utf8').trim();
 change.subscription_confirmation_redirect_url = AFTER_CONFIRM;
 
@@ -95,6 +111,7 @@ const list = await call('GET', '/newsletters');
 const newsletters = list?.results ?? list;
 if (!Array.isArray(newsletters) || newsletters.length !== 1) throw new Error(`expected one newsletter, found ${newsletters?.length}`);
 const id = newsletters[0].id;
+if (newsletters[0].template !== 'modern') throw new Error(`the newsletter's default layout is '${newsletters[0].template}', but the reminder email uses that layout and its body is made for 'modern'`);
 for (const [k, v] of Object.entries(change)) console.log(`${k}: ${String(newsletters[0][k] ?? '').length} -> ${v.length} characters${v.length < 60 ? ` ('${v}')` : ''}`);
 if (dryRun) { console.log('[dry run] nothing changed'); process.exit(0); }
 const after = await call('PATCH', `/newsletters/${id}`, change);
