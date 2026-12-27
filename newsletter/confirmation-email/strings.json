@@ -1,13 +1,13 @@
 {
   "subject": {
-    "en": "Confirm your email for the One Flame newsletter",
-    "es": "Confirma tu correo para el boletín de One Flame",
-    "fr": "Confirmez votre e-mail pour la lettre d'information de One Flame",
-    "de": "Bestätige deine E-Mail-Adresse für den One-Flame-Newsletter",
-    "it": "Conferma la tua email per la newsletter di One Flame",
-    "pt-br": "Confirme seu e-mail para a newsletter do One Flame",
-    "ru": "Подтвердите адрес для рассылки One Flame",
-    "ja": "One Flame ニュースレターのメールアドレスを確認してください"
+    "en": "Finish signing up for One Flame news",
+    "es": "Termina de suscribirte a las noticias de One Flame",
+    "fr": "Terminez votre inscription aux actualités de One Flame",
+    "de": "Schließ deine Anmeldung zu den One-Flame-News ab",
+    "it": "Completa l'iscrizione alle notizie di One Flame",
+    "pt-br": "Conclua sua inscrição para receber as novidades do One Flame",
+    "ru": "Завершите подписку на новости One Flame",
+    "ja": "One Flame のニュース登録を完了してください"
   },
   "title": {
     "en": "Almost there",
@@ -20,14 +20,14 @@
     "ja": "あと少しです"
   },
   "body": {
-    "en": "Click the button below to confirm that you'd like the One Flame newsletter sent to this address.",
-    "es": "Haz clic en el botón de abajo para confirmar que quieres recibir el boletín de One Flame en esta dirección.",
-    "fr": "Cliquez sur le bouton ci-dessous pour confirmer que vous souhaitez recevoir la lettre d'information de One Flame à cette adresse.",
-    "de": "Klicke auf den Button unten, um zu bestätigen, dass du den One-Flame-Newsletter an diese Adresse bekommen möchtest.",
-    "it": "Clicca il pulsante qui sotto per confermare che vuoi ricevere la newsletter di One Flame a questo indirizzo.",
-    "pt-br": "Clique no botão abaixo para confirmar que você quer receber a newsletter do One Flame neste endereço.",
-    "ru": "Нажмите на кнопку ниже, чтобы подтвердить, что хотите получать рассылку One Flame на этот адрес.",
-    "ja": "下のボタンをクリックして、このアドレスで One Flame のニュースレターを受け取ることを確定してください。"
+    "en": "Thanks for signing up at OneFlameGame.com. Press the button below to finish, and you'll get One Flame news by email.",
+    "es": "Gracias por suscribirte en OneFlameGame.com. Haz clic en el botón de abajo para terminar y recibirás las noticias de One Flame por correo.",
+    "fr": "Merci pour votre inscription sur OneFlameGame.com. Cliquez sur le bouton ci-dessous pour la terminer, et les actualités de One Flame arriveront directement dans votre boîte de réception.",
+    "de": "Danke für deine Anmeldung auf OneFlameGame.com. Klicke auf den Button unten, um sie abzuschließen, dann landen die One-Flame-News direkt in deinem Postfach.",
+    "it": "Grazie per l'iscrizione su OneFlameGame.com. Clicca il pulsante qui sotto per completarla e riceverai le notizie di One Flame via email.",
+    "pt-br": "Obrigado por se inscrever no OneFlameGame.com. Clique no botão abaixo para concluir, e as novidades do One Flame vão chegar direto na sua caixa de entrada.",
+    "ru": "Спасибо за подписку на сайте OneFlameGame.com. Нажмите на кнопку ниже, чтобы её завершить, и новости One Flame будут приходить вам на почту.",
+    "ja": "OneFlameGame.com でのご登録ありがとうございます。下のボタンを押して登録を完了すると、One Flame のニュースをメールでお届けします。"
   },
   "button": {
     "en": "CONFIRM YOUR SUBSCRIPTION",
