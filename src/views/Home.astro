@@ -94,7 +94,7 @@ const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.
 {latest.length > 0 && (
 <section class="news" id="news"><div class="wrap">
 <h2>{t(lang, 'news.latest')}</h2>
-<div class="grid" data-count={latest.length}>
+<div class="grid">
 {latest.map((item) => (
 <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={item.inEnglish ? 'en' : undefined}>{item.entry.data.title}</h3><p lang={item.inEnglish ? 'en' : undefined}>{item.entry.data.summary}</p></div></article></a>
 ))}
