@@ -1,0 +1,22 @@
+{
+  "button": {
+    "en": "READ THE FULL POST",
+    "es": "LEER LA NOTICIA COMPLETA",
+    "fr": "LIRE L'ARTICLE COMPLET",
+    "de": "GANZEN BEITRAG LESEN",
+    "it": "LEGGI L'ARTICOLO COMPLETO",
+    "pt-br": "LER A PUBLICAÇÃO COMPLETA",
+    "ru": "ЧИТАТЬ ПОЛНОСТЬЮ",
+    "ja": "続きを読む"
+  },
+  "why": {
+    "en": "You're getting this because you signed up for One Flame news at OneFlameGame.com. You can [unsubscribe here] at any time.",
+    "es": "Recibes este correo porque te suscribiste a las noticias de One Flame en OneFlameGame.com. Puedes [darte de baja aquí] cuando quieras.",
+    "fr": "Vous recevez cet e-mail parce que vous vous êtes inscrit aux actualités de One Flame sur OneFlameGame.com. Vous pouvez [vous désinscrire ici] à tout moment.",
+    "de": "Du bekommst diese E-Mail, weil du dich auf OneFlameGame.com für die News zu One Flame angemeldet hast. Du kannst dich jederzeit [hier abmelden].",
+    "it": "Ricevi questa email perché ti sei iscritto alle notizie di One Flame su OneFlameGame.com. Puoi [annullare l'iscrizione qui] in qualsiasi momento.",
+    "pt-br": "Você está recebendo este e-mail porque se inscreveu para receber as novidades do One Flame em OneFlameGame.com. Você pode [cancelar a inscrição aqui] quando quiser.",
+    "ru": "Вы получили это письмо, потому что подписались на новости One Flame на сайте OneFlameGame.com. [Отписаться можно здесь] в любое время.",
+    "ja": "このメールは、OneFlameGame.com で One Flame のニュースに登録された方にお送りしています。[配信停止はこちら]からいつでも行えます。"
+  }
+}

@@ -33,6 +33,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { launch, sweep } from './edge.mjs';
 import { logoForLightBackground } from './light-logo.mjs';
+import { LANGS, HTML_LANG, C, SANS, TITLE_LOOK, BUTTON_LOOK, site, news, esc, linked, chooser, p, h1, button as textButton } from './look.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = normalize(join(here, '..'));
@@ -41,25 +42,8 @@ const tmp = arg('--tmp', tmpdir());
 const previewDir = arg('--preview', null);
 const pictures = process.argv.includes('--pictures');
 
-const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt-br', 'ru', 'ja'];
-const HTML_LANG = { 'pt-br': 'pt-BR' };
 // the sign-up form's own promise, word for word, in every language
 const fine = JSON.parse(readFileSync(join(root, 'src', 'i18n', 'more-text.json'), 'utf8')).strings['signup.fine'];
-
-// A light email, matching the light layout Buttondown puts around it (its page is #fafafa), with the site's own
-// colors where they fit: the button's ember and ink, and the site's deep navy card color (src/styles/site.css) for
-// the title. The link color is a darker ember that stays readable on light gray.
-const C = { page: '#fafafa', card: '#ffffff', line: '#e4e7ec', title: '#0f1626', ink: '#1f2733', dim: '#5c6677', link: '#a85300', ember: '#f08a24', emberInk: '#1a0f02' };
-const SANS = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif";
-const site = (l) => (l === 'en' ? 'https://oneflamegame.com/' : `https://oneflamegame.com/${l}/`);
-const news = (l) => `${site(l)}news/`;
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// a line whose [bracketed words] become a link
-const linked = (text, href) => {
-  const html = esc(text).replace(/\[([^\]]+)\]/, `<a href="${href}" style="color:${C.link};text-decoration:underline;">$1</a>`);
-  if (!html.includes('<a ')) throw new Error(`no [link words] in: ${text}`);
-  return html;
-};
 
 // What each email says, and where its button goes. `small` is the small print under the button; `variables` are the
 // Buttondown template variables the email must use (publish.mjs checks them too).
@@ -277,13 +261,6 @@ if (pictures) {
 }
 
 // ---------- 2. the emails ----------
-// one piece per language: Django tags for Buttondown, or a single language for a preview. The tags quote with ' because
-// some sit inside HTML attributes, where a " would end the attribute early.
-const chooser = (fixed) => (make) => {
-  if (fixed) return make(fixed);
-  return LANGS.slice(1).map((l, i) => `{% ${i ? 'elif' : 'if'} subscriber.metadata.lang == '${l}' %}${make(l)}`).join('') + `{% else %}${make('en')}{% endif %}`;
-};
-
 function email(e, fixed) {
   const s = e.strings;
   const pick = chooser(fixed);
@@ -291,19 +268,14 @@ function email(e, fixed) {
     const { w, h } = e.sizes[name];
     return `<img src="__IMG_${name}__" width="${w}" height="${h}" alt="${esc(alt)}" style="display:block;border:0;outline:none;text-decoration:none;width:${w}px;max-width:100%;height:auto;${extra}">`;
   };
-  // !important because Buttondown's standard layout sets every paragraph to its own size, spacing and color that way
-  const p = (size, color, margin, text) => `<p style="margin:${margin} !important;font-family:${SANS};font-size:${size}px !important;line-height:${size >= 16 ? 1.6 : 1.55} !important;color:${color} !important;">${text}</p>`;
   // the title and the button: real text (see the top), or with --pictures the lettering's pictures, whose alt text
   // carries the same look for mail apps that hide pictures
-  const titleLook = `font-family:${SANS};font-size:26px;font-weight:bold;color:${C.title};`;
-  const buttonLook = `font-family:Arial,Helvetica,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.05em;color:${C.emberInk};`;
   const title = pictures
-    ? pick((l) => img(`title-${l}`, s.title[l], titleLook))
-    : `<h1 style="margin:0 !important;padding:0 !important;font-family:${SANS};font-size:26px !important;line-height:1.3 !important;font-weight:bold !important;color:${C.title} !important;">${pick((l) => esc(s.title[l]))}</h1>`;
-  // the button's link color has !important because Buttondown's layout gives every link the newsletter's tint that way
+    ? pick((l) => img(`title-${l}`, s.title[l], TITLE_LOOK))
+    : h1(pick((l) => esc(s.title[l])));
   const button = (href) => pictures
-    ? `<a href="${href}" style="display:block;padding:15px 22px;border-radius:9px;text-decoration:none;color:${C.emberInk};">${pick((l) => img(`button-${l}`, s.button[l], buttonLook))}</a>`
-    : `<a href="${href}" style="display:block;padding:15px 22px;border-radius:9px;text-decoration:none !important;${buttonLook.replace(`color:${C.emberInk};`, `color:${C.emberInk} !important;`)}line-height:1.35;">${pick((l) => esc(s.button[l]))}</a>`;
+    ? `<a href="${href}" style="display:block;padding:15px 22px;border-radius:9px;text-decoration:none;color:${C.emberInk};">${pick((l) => img(`button-${l}`, s.button[l], BUTTON_LOOK))}</a>`
+    : textButton(href, pick((l) => esc(s.button[l])));
   return `<!DOCTYPE html>
 <html lang="${pick((l) => HTML_LANG[l] || l)}">
 <head>
@@ -324,7 +296,7 @@ body{margin:0!important;padding:0!important;background:${C.page}}
 <tr><td class="outer" align="center" style="padding:40px 16px 44px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0 auto;">
 <tr><td align="center" style="padding:0 0 30px;">
-<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', `margin:0 auto;${titleLook}`)}</a>
+<a href="${pick(site)}" style="text-decoration:none;">${img('logo', 'One Flame', `margin:0 auto;${TITLE_LOOK}`)}</a>
 </td></tr>
 <tr><td class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;padding:32px 34px 28px;text-align:left;">
 ${title}

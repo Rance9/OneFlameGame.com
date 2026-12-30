@@ -36,6 +36,7 @@ collections:
     summary: "{{title}} · {{date | date('MMM D, YYYY')}} · {{draft | ternary('Draft', 'Published')}}"
     table_columns:
       - { field: "{{draft | ternary('Draft', 'Published')}}", label: Status }
+      - { field: "{{mailed | default('Not mailed')}}{{mail | ternary(' (waiting)', '')}}", label: Mailing list }
       - { field: "{{date | date('MMM D, YYYY')}}", label: Date }
       - { field: title, label: Title }
       - { field: "{{summary | truncate(90)}}", label: Summary }
@@ -49,6 +50,9 @@ collections:
       filters:
         - { name: drafts, label: Drafts, field: draft, eq: true }
         - { name: published, label: Published, field: draft, eq: false }
+        - { name: mailed, label: Mailed to the list, field: mailed, pattern: '^Mailed' }
+        - { name: notmailed, label: Not mailed, field: mailed, empty: true }
+        - { name: mailproblem, label: Mailing problem, field: mailed, pattern: '^Not sent' }
     view_groups:
       groups:
         - { name: year, label: Year, field: date, pattern: '\d{4}' }
@@ -91,6 +95,19 @@ collections:
         i18n: duplicate
         default: true
         hint: Drafts show on localhost only. Turn this off to publish the post.
+      # The two mailing fields are in the English file only. newsletter/mail-news.mjs reads the first and writes both.
+      - name: mail
+        label: Mail to the list
+        widget: boolean
+        required: false
+        default: false
+        hint: Emails this post to everyone on the newsletter list, once, a few minutes after you save it with Draft off. An email can't be taken back.
+      - name: mailed
+        label: Mailing list status
+        widget: string
+        required: false
+        readonly: true
+        hint: Filled in for you after the post is mailed. Empty means it hasn't been mailed.
       - name: body
         label: Body
         widget: richtext
