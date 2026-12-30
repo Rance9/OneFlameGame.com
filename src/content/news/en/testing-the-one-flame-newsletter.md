@@ -7,7 +7,7 @@ coverAlt: 'The One Flame title screen: Kesa holding the torch, beside Brimi, on 
 coverCaption: The One Flame title screen.
 draft: false
 unlisted: true
-mail: false
+mail: true
 mailed: 'Not sent: the Buttondown key belongs to another newsletter'
 ---
 
