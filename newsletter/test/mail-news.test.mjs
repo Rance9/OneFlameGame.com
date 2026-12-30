@@ -10,13 +10,15 @@ const quiet = { wait: async () => {}, log: () => {}, now: () => new Date('2026-1
 
 function fake({ emails = [], onSend = (e) => { e.status = 'sent'; e.publish_date = '2026-12-29T18:00:00Z'; }, alter = (e) => e } = {}) {
   const box = { emails, sends: 0 };
+  // Buttondown gives an email's canonical_url, when it has one, as its address
+  const shown = (e) => ({ ...e, absolute_url: e.canonical_url || e.absolute_url });
   box.call = async (method, path, body) => {
     if (method === 'GET' && path.startsWith('/emails?')) return { results: emails.map((e) => ({ ...e })), next: null };
     const id = path.split('/')[2];
     if (method === 'POST') { const e = alter({ id: `em_${emails.length + 1}`, absolute_url: 'https://newsletter.oneflamegame.com/archive/x/', ...body }); emails.push(e); return { ...e }; }
     const e = emails.find((x) => x.id === id);
     if (method === 'PATCH') { if (body.status === 'about_to_send') { box.sends++; onSend(e); } else Object.assign(e, body); return { ...e }; }
-    return { ...e };
+    return shown(e);
   };
   return box;
 }

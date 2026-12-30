@@ -94,7 +94,8 @@ export async function mailPost(call, post, { wait = (ms) => new Promise((r) => s
   const { subject, body } = issue(post);
   const content = {
     subject, body, status: 'draft', archival_mode: 'disabled', commenting_mode: 'disabled',
-    canonical_url: `${SITE}/news/${post.slug}/`, description: post.langs.en.summary, metadata: { site_post: post.slug },
+    // no canonical_url: Buttondown would give that as the email's address, which the check below reads
+    canonical_url: '', description: post.langs.en.summary, metadata: { site_post: post.slug },
   };
   const old = before.find((e) => e.status === 'draft');
   const draft = old ? await call('PATCH', `/emails/${old.id}`, content) : await call('POST', '/emails', content);
