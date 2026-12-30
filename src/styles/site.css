@@ -88,13 +88,6 @@ footer .wrap{grid-template-columns:1fr;gap:18px}footer img{width:220px;justify-s
 h1{font:400 40px Silkscreen;margin:0 0 14px;background:linear-gradient(#f2e3a6 0 38%,#f08a24 38% 70%,#b3261e 70%);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
 .links a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 /* news page */
-.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;background:#0f1626;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:26px 0 22px;text-decoration:none;color:inherit}
-.feature img{width:100%;height:100%;min-height:300px;object-fit:cover;image-rendering:pixelated;display:block}
-.feature div{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
-.feature time{font:400 13px Silkscreen;color:var(--ember);letter-spacing:.05em}
-.feature h3{font:700 30px/1.2 'Pixelify Sans';letter-spacing:.02em;color:var(--cream);margin:10px 0 12px}
-.feature p{color:var(--dim);font-size:17px}
-.read{font:400 13px Silkscreen;letter-spacing:.05em;color:var(--cream);margin-top:6px}
 .news .grid a{text-decoration:none;color:inherit}
 .pager{display:flex;justify-content:center;margin-top:30px}
 /* the note for people sent here by the newsletter's Confirm button, in the same style as the notices on Terms and Download */
@@ -167,7 +160,7 @@ h1{font:400 40px Silkscreen;margin:0 0 14px;background:linear-gradient(#f2e3a6 0
 .go{display:inline-block;font:400 15px Silkscreen;letter-spacing:.05em;color:#1a0f02;background:var(--ember);text-decoration:none;padding:15px 22px;border-radius:9px}
 .go small{font:400 12px Inter;letter-spacing:0;color:#3a2206;margin-left:8px}
 .more-link{margin-top:18px;color:var(--dim);font-size:16px}
-@media(max-width:820px){h1{font-size:30px}.page-head{padding:40px 18px 4px}.feature{grid-template-columns:1fr}.feature img{min-height:0;aspect-ratio:16/10}.feature div{padding:20px 20px 22px}.feature h3{font-size:24px}
+@media(max-width:820px){h1{font-size:30px}.page-head{padding:40px 18px 4px}
 .post-page{padding:30px 18px 56px}.post-page h1{font-size:32px}.body p{font-size:17.5px}.body .inline,.next{grid-template-columns:1fr}.next .r{text-align:left}
 .r9{padding:36px 18px 56px}.r9 .lead{font-size:19px}.r9 p{font-size:17.5px}.also{grid-template-columns:1fr;justify-items:center;text-align:center}.also .ccs-mark img{margin:0 auto}}
 
@@ -229,8 +222,8 @@ body.starry{background:transparent}
 @media(max-width:1219px){.links{display:none}.burger{display:block}}
 @media(min-width:1220px){.menu{display:none}}
 
-/* the main page's news cards are links and keep equal heights */
-#news .grid>a{display:grid}
+/* the news cards are links and keep equal heights */
+.news .grid>a{display:grid}
 /* with fewer than three posts, the cards keep their width and sit centered */
 @media(min-width:821px){#news .grid[data-count="1"]{grid-template-columns:calc((100% - 36px) / 3);justify-content:center}#news .grid[data-count="2"]{grid-template-columns:repeat(2,calc((100% - 36px) / 3));justify-content:center}}
 

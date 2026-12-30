@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getNews, isoDate } from '../lib/news';
+import { getNews, NEWS_PAGE_SIZE, isoDate } from '../lib/news';
 import { LANGUAGES, localize, type Lang } from '../i18n';
 
 // Every page in every language, each with links to the same page in the other languages.
@@ -7,7 +7,7 @@ import { LANGUAGES, localize, type Lang } from '../i18n';
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://oneflamegame.com');
   const items = await getNews('en');
-  const newsPages = Math.max(1, Math.ceil(items.length / 7));
+  const newsPages = Math.max(1, Math.ceil(items.length / NEWS_PAGE_SIZE));
   const pages: { path: string; lastmod?: string; legal?: boolean }[] = [
     { path: '/' },
     ...Array.from({ length: newsPages }, (_, i) => ({ path: i === 0 ? '/news/' : `/news/${i + 1}/` })),

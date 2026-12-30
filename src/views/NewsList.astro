@@ -11,7 +11,6 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
-const [featured, ...rest] = page.data;
 const title = page.currentPage === 1 ? `${t(lang, 'news.title')} - One Flame` : t(lang, 'news.page_n', { n: page.currentPage });
 const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
 const path = page.currentPage === 1 ? '/news/' : `/news/${page.currentPage}/`;
@@ -29,8 +28,7 @@ const en = (item: NewsItem) => (item.inEnglish ? 'en' : undefined);
 </>}
 </div></section>
 <section class="news" style="border-top:0;padding-top:8px"><div class="wrap">
-{featured && <a class="feature" href={postUrl(lang, featured)}><img src={featured.cover} alt=""><div><time datetime={isoDate(featured.date)}>{shortDate(lang, featured.date)}</time><h3 lang={en(featured)}>{featured.entry.data.title}</h3><p lang={en(featured)}>{featured.entry.data.summary}</p><span class="read">{t(lang, 'news.read')}</span></div></a>}
-{rest.length > 0 && <div class="grid">{rest.map((item) => <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={en(item)}>{item.entry.data.title}</h3><p lang={en(item)}>{item.entry.data.summary}</p></div></article></a>)}</div>}
+{page.data.length > 0 && <div class="grid">{page.data.map((item) => <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={en(item)}>{item.entry.data.title}</h3><p lang={en(item)}>{item.entry.data.summary}</p></div></article></a>)}</div>}
 {(page.url.prev || page.url.next) && <div class="pager">{page.url.prev && <a class="more" href={withSlash(page.url.prev)}>{t(lang, 'news.newer_posts')}</a>}{page.url.next && <a class="more" href={withSlash(page.url.next)}>{t(lang, 'news.older_posts')}</a>}</div>}
 <div class="news-signup"><Signup lang={lang} where="news" /></div>
 {page.currentPage === 1 && <script is:inline>(function(){var n=document.querySelector('.subscribed');if(n&&!n.hidden)document.currentScript.previousElementSibling.hidden=true})();</script>}

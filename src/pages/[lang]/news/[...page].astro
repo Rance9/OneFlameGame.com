@@ -1,13 +1,13 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import NewsList from '../../../views/NewsList.astro';
-import { getNews } from '../../../lib/news';
+import { getNews, NEWS_PAGE_SIZE } from '../../../lib/news';
 import { FOLDERS, type Lang } from '../../../i18n';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const pages = await Promise.all(
     // Posts per News page: the featured post and a grid of six.
-    FOLDERS.map(async (lang) => paginate(await getNews(lang), { pageSize: 7, params: { lang } })),
+    FOLDERS.map(async (lang) => paginate(await getNews(lang), { pageSize: NEWS_PAGE_SIZE, params: { lang } })),
   );
   return pages.flat();
 }) satisfies GetStaticPaths;

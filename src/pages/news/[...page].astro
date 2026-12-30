@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import NewsList from '../../views/NewsList.astro';
-import { getNews } from '../../lib/news';
+import { getNews, NEWS_PAGE_SIZE } from '../../lib/news';
 
 export const getStaticPaths = (async ({ paginate }) => {
   // Posts per News page: the featured post and a grid of six.
-  return paginate(await getNews('en'), { pageSize: 7 });
+  return paginate(await getNews('en'), { pageSize: NEWS_PAGE_SIZE });
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;

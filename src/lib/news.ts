@@ -28,6 +28,9 @@ const split = (post: Post) => {
 /** Every listed post in this language, newest first. Drafts show only on the development server. */
 export const getNews = async (lang: Lang) => (await getAllNews(lang)).filter((item) => !item.unlisted);
 
+/** Posts on each page of the News list: three rows of three on a wide screen. */
+export const NEWS_PAGE_SIZE = 9;
+
 /** The same with the unlisted posts, which have a page but are left out of every list and the sitemap. */
 export async function getAllNews(lang: Lang): Promise<NewsItem[]> {
   const all = await getCollection('news');
