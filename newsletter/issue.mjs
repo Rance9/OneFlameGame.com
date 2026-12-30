@@ -24,10 +24,12 @@ const plain = (s) => {
 // Buttondown's standard layout puts its own icon, heading, date, "Did someone forward you this?" line, box, English
 // unsubscribe line and website icon around an email. This email brings its own, so they are hidden or cleared here,
 // and only here: an email written in Buttondown itself still gets them. "Powered by Buttondown" stays.
+// Buttondown copies these rules into the elements, and Gmail keeps only the copies. Buttondown sets the box's border as
+// three separate properties, so it's cleared the same way: a plain "border:0" is copied in ahead of them and loses.
 const STYLE = `<style>
 .newsletter-icon,.newsletter-masthead,.email-preamble,.social-links,.email-actions--unsubscribe{display:none!important}
 .email-body{padding:0!important}
-.email-container{background-color:${C.page}!important;border:0!important;padding:0 16px!important}
+.email-container{background-color:${C.page}!important;border-width:0!important;border-style:none!important;padding:0 16px!important}
 @media (max-width:620px){.nl-card{padding:26px 20px 24px!important}.nl-top{padding:28px 0 26px!important}.email-container{padding:0 12px!important}}
 </style>`;
 

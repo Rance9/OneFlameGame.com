@@ -30,6 +30,7 @@ test('mails a post once', async () => {
   assert.equal(b.sends, 1);
   assert.equal(b.emails.length, 1);
   assert.equal(b.emails[0].archival_mode, 'disabled');
+  assert.equal(b.emails[0].slug, 'a-post');
 });
 test('never sends again while the first send is on its way', async () => {
   for (const status of ['about_to_send', 'in_flight', 'throttled', 'paused', 'partially_sent', 'scheduled', 'resending']) {
