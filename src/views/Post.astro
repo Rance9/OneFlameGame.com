@@ -23,7 +23,7 @@ const en = item.inEnglish ? 'en' : undefined;
 const inEnglish = item.inEnglish ? tn(lang, 'news.in_english') : null;
 const enOf = (other: NewsItem) => (other.inEnglish ? 'en' : undefined);
 ---
-<Base title={`${title} - One Flame`} description={summary} lang={lang} path={`/news/${item.slug}/`} image={cover} imageAlt={coverAlt} type="article" active="news">
+<Base title={`${title} - One Flame`} description={summary} lang={lang} path={`/news/${item.slug}/`} image={cover} imageAlt={coverAlt} type="article" active="news" noindex={item.unlisted}>
 <section class="post-page"><div class="wrap">
 <a class="back" href={localize(lang, '/news/')}>{t(lang, 'news.back')}</a>
 <p class="meta"><time datetime={isoDate(date)}>{shortDate(lang, date)}</time> <span>&middot; RANCE9</span></p>

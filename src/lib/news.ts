@@ -16,6 +16,7 @@ export interface NewsItem {
   inEnglish: boolean;
   date: Date;
   cover: string;
+  unlisted: boolean;
 }
 
 // a post saved straight in src/content/news/, outside any language's folder, is English
@@ -24,8 +25,11 @@ const split = (post: Post) => {
   return rest.length ? { lang: first, slug: rest.join('/') } : { lang: 'en', slug: first };
 };
 
-/** Every post in this language, newest first. Drafts show only on the development server. */
-export async function getNews(lang: Lang): Promise<NewsItem[]> {
+/** Every listed post in this language, newest first. Drafts show only on the development server. */
+export const getNews = async (lang: Lang) => (await getAllNews(lang)).filter((item) => !item.unlisted);
+
+/** The same with the unlisted posts, which have a page but are left out of every list and the sitemap. */
+export async function getAllNews(lang: Lang): Promise<NewsItem[]> {
   const all = await getCollection('news');
   const english = all.filter((post) => split(post).lang === 'en' && (import.meta.env.DEV || !post.data.draft));
   const own = new Map(all.filter((post) => split(post).lang === lang).map((post) => [split(post).slug, post]));
@@ -33,7 +37,7 @@ export async function getNews(lang: Lang): Promise<NewsItem[]> {
     .map((en) => {
       const slug = split(en).slug;
       const mine = lang === 'en' ? en : own.get(slug);
-      return { slug, entry: mine ?? en, inEnglish: !mine, date: en.data.date, cover: en.data.cover };
+      return { slug, entry: mine ?? en, inEnglish: !mine, date: en.data.date, cover: en.data.cover, unlisted: en.data.unlisted };
     })
     .sort((a, b) => b.date.valueOf() - a.date.valueOf() || a.slug.localeCompare(b.slug));
 }
@@ -69,5 +73,15 @@ export function externalLinksInNewTab(html: string): string {
       out += ' rel="noopener"';
     }
     return `<a${out} target="_blank">`;
+  });
+}
+
+/** Every post that has a page, with its neighbors among the listed posts; an unlisted post has none. */
+export async function getNewsPages(lang: Lang) {
+  const all = await getAllNews(lang);
+  const listed = all.filter((item) => !item.unlisted);
+  return all.map((item) => {
+    const i = listed.indexOf(item);
+    return { item, newer: i < 0 ? undefined : listed[i - 1], older: i < 0 ? undefined : listed[i + 1] };
   });
 }

@@ -14,6 +14,8 @@ const news = defineCollection({
     coverAlt: z.string(),
     coverCaption: z.string().optional(),
     draft: z.boolean().default(false),
+    /** Has its page, for the newsletter to link to, but is listed nowhere on the site. English file only. */
+    unlisted: z.boolean().default(false),
     /** Waiting to be mailed to the newsletter list. English file only; newsletter/mail-news.mjs switches it off again. */
     mail: z.boolean().default(false),
     /** What came of mailing it, for the news manager: "Mailed Dec 29, 2026" or "Not sent: ...". Written by mail-news.mjs. */

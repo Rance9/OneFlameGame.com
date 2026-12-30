@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Post from '../../views/Post.astro';
-import { getNews } from '../../lib/news';
+import { getNewsPages } from '../../lib/news';
 
 export const getStaticPaths = (async () => {
-  const items = await getNews('en');
-  return items.map((item, i) => ({ params: { slug: item.slug }, props: { item, newer: items[i - 1], older: items[i + 1] } }));
+  const pages = await getNewsPages('en');
+  return pages.map((page) => ({ params: { slug: page.item.slug }, props: page }));
 }) satisfies GetStaticPaths;
 
 const { item, newer, older } = Astro.props;

@@ -35,7 +35,7 @@ collections:
     slug: '{{slug}}'
     summary: "{{title}} · {{date | date('MMM D, YYYY')}} · {{draft | ternary('Draft', 'Published')}}"
     table_columns:
-      - { field: "{{draft | ternary('Draft', 'Published')}}", label: Status }
+      - { field: "{{draft | ternary('Draft', 'Published')}}{{unlisted | ternary(' (hidden)', '')}}", label: Status }
       - { field: "{{mailed | default('Not mailed')}}{{mail | ternary(' (waiting)', '')}}", label: Mailing list }
       - { field: "{{date | date('MMM D, YYYY')}}", label: Date }
       - { field: title, label: Title }
@@ -95,6 +95,12 @@ collections:
         i18n: duplicate
         default: true
         hint: Drafts show on localhost only. Turn this off to publish the post.
+      - name: unlisted
+        label: Hide from the News page
+        widget: boolean
+        required: false
+        default: false
+        hint: The post gets its page, for the newsletter to link to, but isn't listed on the site and search engines are asked to skip it. Anyone with the address can still open it.
       # The two mailing fields are in the English file only. newsletter/mail-news.mjs reads the first and writes both.
       - name: mail
         label: Mail to the list
