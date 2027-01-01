@@ -10,6 +10,106 @@
    "ru": "ВЫХОДИТ В МАЕ 2027 ГОДА",
    "ja": "2027 年 5 月登場"
   },
+  "trail.heading": {
+   "en": "The trail",
+   "es": "El camino",
+   "fr": "La piste",
+   "de": "Der Weg",
+   "it": "Il cammino",
+   "pt-br": "A trilha",
+   "ru": "Путь",
+   "ja": "道のり"
+  },
+  "trail.lead": {
+   "en": "Eleven levels lie between the cave of the Eld and the Great Ember. Each one is a day on the trail.",
+   "es": "Once niveles separan la cueva de los Eld de la Gran Brasa. Cada uno es un día de camino.",
+   "fr": "Onze niveaux séparent la grotte des Eld de la Grande Braise. Chacun est une journée sur la piste.",
+   "de": "Elf Level liegen zwischen der Höhle der Eld und der Großen Glut. Jedes ist ein Tag auf dem Weg.",
+   "it": "Undici livelli separano la caverna degli Eld dalla Grande Brace. Ognuno è un giorno di cammino.",
+   "pt-br": "Onze fases separam a caverna dos Eld da Grande Brasa. Cada uma é um dia de trilha.",
+   "ru": "Между пещерой племени Элд и Великим Жаром лежит одиннадцать уровней. Каждый из них — это день пути.",
+   "ja": "エルドの洞窟から「おおいなるひだね」まで、ステージは 11。ひとつひとつが、旅の 1 日だ。"
+  },
+  "trail.levels.label": {
+   "en": "11 LEVELS, 11 BOSSES",
+   "es": "11 NIVELES, 11 JEFES",
+   "fr": "11 NIVEAUX, 11 BOSS",
+   "de": "11 LEVEL, 11 BOSSE",
+   "it": "11 LIVELLI, 11 BOSS",
+   "pt-br": "11 FASES, 11 CHEFES",
+   "ru": "11 УРОВНЕЙ, 11 БОССОВ",
+   "ja": "11 のステージ、11 のボス"
+  },
+  "trail.levels.text": {
+   "en": "Every day has its own dangers and its own music. Most bosses leave you a tool that opens the way ahead.",
+   "es": "Cada día tiene sus propios peligros y su propia música. La mayoría de los jefes te dejan una herramienta que abre el camino.",
+   "fr": "Chaque journée a ses propres dangers et sa propre musique. La plupart des boss vous laissent un outil qui ouvre la suite du chemin.",
+   "de": "Jeder Tag hat seine eigenen Gefahren und seine eigene Musik. Die meisten Bosse hinterlassen dir ein Werkzeug, das den weiteren Weg öffnet.",
+   "it": "Ogni giorno ha i suoi pericoli e la sua musica. Quasi tutti i boss ti lasciano uno strumento che apre la strada.",
+   "pt-br": "Cada dia tem seus próprios perigos e sua própria música. A maioria dos chefes deixa uma ferramenta que abre o caminho adiante.",
+   "ru": "У каждого дня свои опасности и своя музыка. Почти каждый босс оставляет вам инструмент, который открывает дорогу дальше.",
+   "ja": "1 日ごとに、待ちうける危険も音楽も変わる。ほとんどのボスは、先への道を開く道具を残していく。"
+  },
+  "trail.rooms.label": {
+   "en": "MORE THAN 400 ROOMS",
+   "es": "MÁS DE 400 SALAS",
+   "fr": "PLUS DE 400 SALLES",
+   "de": "ÜBER 400 RÄUME",
+   "it": "OLTRE 400 STANZE",
+   "pt-br": "MAIS DE 400 SALAS",
+   "ru": "БОЛЬШЕ 400 КОМНАТ",
+   "ja": "400 を超える部屋"
+  },
+  "trail.rooms.text": {
+   "en": "Caves, snowfields, ice and frozen woods, with hidden places for those who leave the trail to look.",
+   "es": "Cuevas, campos de nieve, hielo y bosques helados, con lugares escondidos para quien se aparta del camino a mirar.",
+   "fr": "Des grottes, des champs de neige, de la glace et des bois gelés, avec des endroits cachés pour qui quitte la piste et va voir.",
+   "de": "Höhlen, Schneefelder, Eis und gefrorene Wälder, mit versteckten Orten für alle, die vom Weg abgehen und nachsehen.",
+   "it": "Caverne, distese di neve, ghiaccio e boschi gelati, con luoghi nascosti per chi lascia il cammino e va a vedere.",
+   "pt-br": "Cavernas, campos de neve, gelo e matas congeladas, com lugares escondidos para quem sai da trilha para olhar.",
+   "ru": "Пещеры, снежные поля, лёд и замёрзшие леса, а ещё тайные места для тех, кто сойдёт с тропы и посмотрит.",
+   "ja": "洞窟、雪原、氷、凍った森。道をそれて探す者には、隠された場所も見つかる。"
+  },
+  "trail.ways.label": {
+   "en": "TWO WAYS TO GO",
+   "es": "DOS RUTAS",
+   "fr": "DEUX CHEMINS",
+   "de": "ZWEI WEGE",
+   "it": "DUE VIE",
+   "pt-br": "DOIS CAMINHOS",
+   "ru": "ДВЕ ДОРОГИ",
+   "ja": "ふたつの道"
+  },
+  "trail.ways.text": {
+   "en": "After the second day the trail splits. One way goes over the mountains, the other goes under them.",
+   "es": "Después del segundo día el camino se divide. Una ruta va por encima de las montañas; la otra, por debajo.",
+   "fr": "Après le deuxième jour, la piste se sépare. Un chemin passe par-dessus les montagnes, l'autre par-dessous.",
+   "de": "Nach dem zweiten Tag teilt sich der Weg. Einer führt über die Berge, der andere unter ihnen hindurch.",
+   "it": "Dopo il secondo giorno il cammino si divide. Una via passa sopra le montagne, l'altra ci passa sotto.",
+   "pt-br": "Depois do segundo dia, a trilha se divide. Um caminho passa por cima das montanhas, o outro passa por baixo.",
+   "ru": "После второго дня путь расходится. Одна дорога идёт через горы, другая — под ними.",
+   "ja": "2 日目のあと、道はふたつに分かれる。ひとつは山を越え、もうひとつは山の下をくぐる。"
+  },
+  "trail.tellings.label": {
+   "en": "TWO TELLINGS",
+   "es": "DOS VERSIONES",
+   "fr": "DEUX RÉCITS",
+   "de": "ZWEI ERZÄHLUNGEN",
+   "it": "DUE RACCONTI",
+   "pt-br": "DUAS VERSÕES",
+   "ru": "ДВА СКАЗАНИЯ",
+   "ja": "ふたつの語り"
+  },
+  "trail.tellings.text": {
+   "en": "The easier one takes eight days, and you choose the way. The harder one takes you down both, eleven days in all, with fewer hearths to start again from.",
+   "es": "La más fácil dura ocho días, y tú eliges la ruta. La más difícil te lleva por las dos, once días en total, con menos hogueras desde las que volver a empezar.",
+   "fr": "Le plus facile dure huit jours, et vous choisissez votre chemin. Le plus difficile vous fait suivre les deux, onze jours en tout, avec moins de foyers d'où recommencer.",
+   "de": "Die leichtere dauert acht Tage, und du wählst den Weg. Die schwerere führt dich über beide, elf Tage insgesamt, mit weniger Feuerstellen, an denen du neu beginnen kannst.",
+   "it": "Il più facile dura otto giorni, e scegli tu la via. Il più difficile ti porta per entrambe, undici giorni in tutto, con meno focolari da cui ripartire.",
+   "pt-br": "A mais fácil leva oito dias, e você escolhe o caminho. A mais difícil leva você pelos dois, onze dias ao todo, com menos fogueiras de onde recomeçar.",
+   "ru": "Лёгкое длится восемь дней, и дорогу выбираете вы. Трудное ведёт по обеим, всего одиннадцать дней, и очагов, от которых можно начать снова, в нём меньше.",
+   "ja": "やさしい語りは八日の旅で、どちらの道を行くかはきみが選ぶ。むずかしい語りは両方の道を行く十一日の旅で、やり直せるたきびも少ない。"
+  },
   "signup.title": {
    "en": "Get the news by email",
    "es": "Recibe las noticias por correo",

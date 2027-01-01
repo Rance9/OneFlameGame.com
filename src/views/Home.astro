@@ -27,6 +27,7 @@ const trailerVideo = {
 };
 const cards = [1, 2, 3, 4, 5, 6] as const;
 const shots = [1, 2, 3, 4] as const;
+const trail = ['levels', 'rooms', 'ways', 'tellings'] as const;
 const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.classic', 'where.emulator'] as const;
 ---
 <Base title="One Flame" description={tagline} lang={lang} path="/" home>
@@ -51,6 +52,13 @@ const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.
 <p>{t(lang, 'tale.p4')}</p>
 <p class="last">{t(lang, 'tale.p5')}</p>
 </div><div class="kids"><img src="/img/pair.png" alt={t(lang, 'img.pair')}></div></div></section>
+
+<section class="trail" id="trail"><div class="wrap">
+<h2>{t(lang, 'trail.heading')}</h2>
+<p class="lead">{t(lang, 'trail.lead')}</p>
+<div class="modes">
+{trail.map((k) => <div class="mode"><b>{t(lang, `trail.${k}.label`)}</b><span>{t(lang, `trail.${k}.text`)}</span></div>)}
+</div></div></section>
 
 <section class="play" id="play"><div class="wrap">
 <h2>{t(lang, 'play.heading')}</h2>
