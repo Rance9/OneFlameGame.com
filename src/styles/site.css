@@ -113,7 +113,7 @@ h1{font:400 40px Silkscreen;margin:0 0 14px;background:linear-gradient(#f2e3a6 0
 .dl .card h3{font:700 26px 'Pixelify Sans';color:var(--cream);margin:0 0 6px;letter-spacing:.02em;justify-content:center}
 .dl .facts{font-size:15.5px;color:var(--dim);line-height:1.7;margin:0}.dl .facts code{font:13px ui-monospace,Consolas,monospace;color:var(--ink);word-break:break-all}
 .dl .getit{display:table;margin-left:auto!important;margin-right:auto!important;font:400 15px Silkscreen;letter-spacing:.05em;color:#1a0f02;background:var(--ember);text-decoration:none;padding:16px 24px;border-radius:9px;margin:2px 0 8px}
-.dl .free{color:var(--dim);font-size:16px;margin:10px 0 30px;text-align:center}
+.dl .free{color:var(--dim);font-size:16px;margin:10px 0 30px;max-width:none;text-align:center}
 .dl .body h2{font-size:22px;margin:30px 0 10px}
 .dl .notice{background:#0f1626;border:1px solid var(--line);border-left:3px solid var(--ember);border-radius:12px;padding:20px 24px;margin:6px 0 16px}
 .dl .notice p{font-size:17px;line-height:1.65;margin:0 0 12px;color:var(--ink)}.dl .notice p:last-child{margin:0}
@@ -390,7 +390,7 @@ footer.links-only .ours{margin:24px auto 0;max-width:76ch;text-align:center;text
 .agree .readit{margin:0 0 6px;font-size:18px}
 .agree .readit a{display:inline-block;padding:9px 4px;color:var(--cream);text-decoration:underline;text-underline-offset:4px}
 .agree .readit small{display:inline-block;font-size:14.5px;color:var(--dim)}
-.agree .guardian{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.agree .guardian{margin:0 0 28px;font-size:17px;color:var(--ink);text-wrap:balance}
 .agree .tick{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:8px 10px;margin:0 0 14px;font-size:18px;line-height:1.45;text-align:left;cursor:pointer}
 .agree .tick input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--ember);cursor:pointer}
 .agree button.getit{border:0;cursor:pointer;line-height:1.5;margin-bottom:8px;max-width:100%}
