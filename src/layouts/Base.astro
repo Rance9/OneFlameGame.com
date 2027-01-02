@@ -37,6 +37,8 @@ interface Props {
   noindex?: boolean;
   /** True when the page shows Classic Cart Studio's name or logo, or a CCS product: each page says so itself, for its language. */
   ccs: boolean;
+  /** True on a page whose form the download service answers: it then learns which page was used, as the Privacy page says. */
+  sendsPage?: boolean;
   /** True for a twinkling night sky behind the whole page. */
   starry?: boolean;
 }
@@ -55,6 +57,7 @@ const {
   englishCanonical = false,
   noindex = false,
   ccs,
+  sendsPage = false,
   starry = false,
 } = Astro.props;
 
@@ -64,7 +67,7 @@ const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const urlFor = (l: Lang) => new URL(withSlash(localize(l, path)), site).href.toLowerCase();
 const pageUrl = englishCanonical ? urlFor('en') : urlFor(lang);
 // the English Terms and Privacy pages are the binding versions, and the translated ones point to them
-const legal = path === '/terms/' || path === '/privacy/';
+const legal = path.startsWith('/terms/') || path === '/privacy/';
 const alternates = canonical && !legal;
 const imageUrl = new URL(image, site).href;
 const beaconToken = import.meta.env.PROD ? import.meta.env.PUBLIC_CF_BEACON_TOKEN : undefined;
@@ -81,6 +84,7 @@ const firstVisit = lang === 'en' && canonical;
 <title>{title}</title>
 <meta name="description" content={description}>
 {noindex && <meta name="robots" content="noindex">}
+{sendsPage && <meta name="referrer" content="no-referrer-when-downgrade">}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

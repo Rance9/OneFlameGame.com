@@ -1,0 +1,9 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Terms from '../../views/Terms.astro';
+import { TERMS_VERSIONS } from '../../lib/terms';
+
+// each version of the agreement keeps its own address, /terms/v2/ and so on
+export const getStaticPaths = (() => TERMS_VERSIONS.map((n) => ({ params: { version: `v${n}` }, props: { n } }))) satisfies GetStaticPaths;
+---
+<Terms lang="en" version={Astro.props.n} />

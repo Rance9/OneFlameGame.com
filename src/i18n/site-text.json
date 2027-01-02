@@ -1087,14 +1087,14 @@
    "ja": "ONE FLAME V{version} をダウンロード"
   },
   "dl.free": {
-   "en": "Free. No sign-up, no email, nothing to fill in.",
-   "es": "Gratis. Sin registro, sin correo, nada que completar.",
-   "fr": "Gratuit. Sans inscription, sans e-mail, rien à remplir.",
-   "de": "Kostenlos. Keine Anmeldung, keine E-Mail, nichts auszufüllen.",
-   "it": "Gratis. Nessuna registrazione, nessuna email, niente da compilare.",
-   "pt-br": "De graça. Sem cadastro, sem e-mail, nada para preencher.",
-   "ru": "Бесплатно. Без регистрации, без почты, ничего не нужно заполнять.",
-   "ja": "無料です。登録もメールアドレスも不要、入力するものはありません。"
+   "en": "Free. No sign-up or email required.",
+   "es": "Gratis. No hace falta registrarse ni dar tu correo electrónico.",
+   "fr": "Gratuit. Aucune inscription ni adresse e-mail requise.",
+   "de": "Kostenlos. Keine Anmeldung oder E-Mail-Adresse erforderlich.",
+   "it": "Gratis. Non servono registrazione né indirizzo email.",
+   "pt-br": "Grátis. Não é preciso se cadastrar nem informar seu e-mail.",
+   "ru": "Бесплатно. Регистрация и электронная почта не нужны.",
+   "ja": "無料です。登録もメールアドレスも不要です。"
   },
   "dl.how": {
    "en": "How to play it",

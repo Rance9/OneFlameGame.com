@@ -1,147 +1,94 @@
 {
-  "short": [
-    "One Flame",
-    "© 2027 Rance9 LLC. All rights reserved.",
-    "One Flame is free, and you're welcome to share it. You may give away copies of the unchanged One Flame ROM file, free of charge, together with its TERMS file and a link to OneFlameGame.com. You may also put it on a cartridge, for yourself or to give away, as long as you don't charge for it.",
-    "You may not sell it or charge for it in any way, change it, include it in a collection with other games, or offer it on a website, app or service that shows ads.",
-    "Everything else in One Flame, including its code, art, music, characters and story, is reserved. Full terms: TERMS.txt, and at OneFlameGame.com/terms",
-    "One Flame is an independent game. It is not affiliated with, endorsed by, sponsored by or licensed by Nintendo."
-  ],
-  "title": "ONE FLAME: TERMS FOR PLAYING AND SHARING",
+  "title": "One Flame license agreement",
   "header": [
-    "Terms version 1, for One Flame v1.0.0. In effect from the release of One Flame v1.0.0.",
-    "One Flame is © 2027 Rance9 LLC. All rights reserved, except for the permissions below."
+    "Version 2 • Releases and test builds supplied with these terms",
+    "© 2027 Rance9 LLC. All other rights reserved."
   ],
   "sections": [
     {
       "number": "1",
-      "head": "PLAYING",
+      "head": "Before you play",
       "paragraphs": [
-        "You may play One Flame, and keep copies on your own devices to play it, whether you got it from Rance9 LLC or from someone sharing it under these terms."
+        "This agreement between you and Rance9 LLC covers the whole game, whether or not each part has separate copyright protection.",
+        "You agree when you check the box and request a download or accept these terms in a store. In a browser, you agree by starting play after seeing the agreement notice. If someone gives you a copy, playing, copying or sharing it after reading these terms means you agree.",
+        "If you disagree, don’t download, play, copy or share One Flame. If you’re too young to agree where you live, a parent or guardian must agree before letting you play."
       ],
       "items": []
     },
     {
       "number": "2",
-      "head": "SHARING",
+      "head": "Playing and testing",
       "paragraphs": [
-        "You may give copies of the One Flame ROM file to other people, or offer it for download, only if all of these are true:"
+        "One Flame is free. You may play, keep personal copies and study how the game works.",
+        "Test builds are for personal play and feedback only. Share the official test page link, never the test files."
+      ],
+      "items": []
+    },
+    {
+      "number": "3",
+      "head": "Sharing a release",
+      "paragraphs": [
+        "You may give away the unchanged ROM that Rance9 LLC releases for sharing, even if someone gave it to you."
       ],
       "items": [
         {
           "mark": "a",
-          "text": "It's free. No price, fee, required donation, subscription, paid membership or other charge for the file or for access to it."
+          "text": "Offer it alone. No bundles, collections or distribution through sites, apps or services with ads."
         },
         {
           "mark": "b",
-          "text": "It's unchanged. The ROM file is exactly as Rance9 LLC released it."
+          "text": "Keep TERMS.txt and NOTICE.txt unchanged with every digital copy. Link to https://oneflamegame.com/ and place https://oneflamegame.com/terms/v2/ beside any download link."
         },
         {
           "mark": "c",
-          "text": "These terms go with it. A file copy includes this TERMS file, unchanged. A download link has these terms linked next to it: OneFlameGame.com/terms. A physical copy comes with these terms or that link, on paper or on its label."
-        },
-        {
-          "mark": "d",
-          "text": "It points home. A link to OneFlameGame.com appears where you offer it."
-        },
-        {
-          "mark": "e",
-          "text": "It stands alone. One Flame is offered by itself: not in a collection, pack, compilation, bundle or multi-game set."
-        },
-        {
-          "mark": "f",
-          "text": "Physical copies are free too. You may put the unchanged ROM on a cartridge or other physical media, for yourself or to give away. You may not sell it or charge for it, including for the cartridge or media it's on."
-        },
-        {
-          "mark": "g",
-          "text": "No ads. The website, app or service offering it shows no advertising."
-        }
-      ]
-    },
-    {
-      "number": "3",
-      "head": "NOT ALLOWED",
-      "paragraphs": [
-        "Without written permission from Rance9 LLC, you may not:"
-      ],
-      "items": [
-        {
-          "mark": "-",
-          "text": "sell One Flame or charge for it in any way;"
-        },
-        {
-          "mark": "-",
-          "text": "change it, including patches, hacks, translations or edited versions, or share a changed version;"
-        },
-        {
-          "mark": "-",
-          "text": "take its code, art, music or any other part to use elsewhere;"
-        },
-        {
-          "mark": "-",
-          "text": "include it in a collection, pack or multi-game set with other games;"
-        },
-        {
-          "mark": "-",
-          "text": "use the names One Flame or Rance9, or One Flame's characters, in any way that suggests Rance9 LLC made, approved or sponsors something it didn't."
+          "text": "You may make a cartridge or other physical copy for yourself or as a gift. Include these terms or their address with gifts. Don’t charge for materials or postage."
         }
       ]
     },
     {
       "number": "4",
-      "head": "EVERYTHING ELSE IS RESERVED",
+      "head": "Other uses",
       "paragraphs": [
-        "These terms give only the permissions written here. One Flame's code, art, music, characters and story are all rights reserved. Videos, streams and fan art are not covered by these terms."
+        "Don’t sell One Flame or charge for access through fees, subscriptions, required donations or any other means. Don’t modify it, share modified copies or reuse its code, art, music, levels, characters, story or other parts elsewhere. Don’t imply Rance9 LLC’s endorsement.",
+        "This agreement doesn’t grant rights to make videos, streams or fan art. For permission, contact contact@oneflamegame.com."
       ],
       "items": []
     },
     {
       "number": "5",
-      "head": "THE PLAYER IN THE STEAM AND MOBILE VERSIONS",
+      "head": "Separate software",
       "paragraphs": [
-        "In the Steam, iOS and Android versions, One Flame runs in the Classic Cart Studio player. That player is separate software under its own license, the GNU General Public License version 3, and its terms and source are listed in those versions' Licenses & Source page. These terms cover the One Flame ROM only."
+        "Only the game is covered. Classic Cart Studio and its tools keep their own licenses. Its player uses the GNU GPL version 3 or later. See Licenses & Source where it’s included."
       ],
       "items": []
     },
     {
       "number": "6",
-      "head": "IF THESE TERMS ARE BROKEN",
+      "head": "Your rights",
       "paragraphs": [
-        "Your permission under these terms ends automatically if you break them."
+        "Later terms don’t change this agreement. If you break it, the permissions it grants end. You keep any rights guaranteed by your store.",
+        "The game comes “as is.” To the extent the law allows, Rance9 LLC gives no warranties and accepts no liability for damage from its use.",
+        "Nebraska law governs. You keep all rights you can’t waive where you live. If a provision is unenforceable, the rest stands."
       ],
       "items": []
     },
     {
       "number": "7",
-      "head": "LATER VERSIONS",
+      "head": "Independent game",
       "paragraphs": [
-        "These terms cover the version of One Flame they come with. A later version may come with different terms."
-      ],
-      "items": []
-    },
-    {
-      "number": "8",
-      "head": "NO WARRANTY",
-      "paragraphs": [
-        "One Flame is provided \"as is,\" without warranty of any kind. To the extent the law allows, Rance9 LLC is not liable for any damage that comes from using it."
-      ],
-      "items": []
-    },
-    {
-      "number": "9",
-      "head": "NINTENDO",
-      "paragraphs": [
-        "One Flame is an independent game. It is not affiliated with, endorsed by, sponsored by or licensed by Nintendo. Nintendo and NES are trademarks of Nintendo."
-      ],
-      "items": []
-    },
-    {
-      "number": "10",
-      "head": "ASKING PERMISSION",
-      "paragraphs": [
-        "For anything these terms don't allow, write to rance9@classiccartstudio.com."
+        "One Flame is independent of Nintendo. Nintendo doesn’t sponsor, endorse or license it. Nintendo and NES are trademarks of Nintendo."
       ],
       "items": []
     }
+  ],
+  "short": [
+    "One Flame",
+    "© 2027 Rance9 LLC. License version 2.",
+    "Free to play and study. Test builds are for personal play and feedback only. Never share test files.",
+    "You may give away the unchanged release ROM with TERMS.txt, NOTICE.txt and a link to https://oneflamegame.com/. You may make a cartridge for yourself or as a gift. Include the terms or their address with gifts.",
+    "No selling, charges, changes, reuse of game content, bundles, collections or distribution through sites, apps or services with ads.",
+    "Read TERMS.txt first. Playing, copying or sharing after reading it means you agree. If you’re too young to agree, a parent or guardian must agree first.",
+    "https://oneflamegame.com/terms/v2/",
+    "One Flame is independent of Nintendo."
   ]
 }

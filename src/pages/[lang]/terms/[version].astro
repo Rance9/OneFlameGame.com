@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Terms from '../../../views/Terms.astro';
+import { TERMS_VERSIONS } from '../../../lib/terms';
+import { FOLDERS, type Lang } from '../../../i18n';
+
+export const getStaticPaths = (() =>
+  FOLDERS.flatMap((lang) => TERMS_VERSIONS.map((n) => ({ params: { lang, version: `v${n}` }, props: { n } })))) satisfies GetStaticPaths;
+---
+<Terms lang={Astro.params.lang as Lang} version={Astro.props.n} />

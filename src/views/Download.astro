@@ -1,56 +1,106 @@
 ---
 import Base from '../layouts/Base.astro';
 import releaseData from '../data/release.json';
-import { shortNotice } from '../lib/terms';
+import { termsPath, termsVersion, withLinks } from '../lib/terms';
 import { localize, t, tn, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
 }
 
+// What the download page shows. cloudflare/download-counter/make-release.mjs prints these values for a release.
 interface Release {
   released: boolean;
   /** For example 1.0.0 */
   version?: string;
-  /** For example one-flame-v1.0.0.nes */
-  fileName?: string;
-  /** For example 512 KB */
-  sizeText?: string;
-  sha256?: string;
+  /** The version of the terms inside the ZIP, for example 2 */
+  terms?: number;
+  /** For example one-flame-v1.0.0.zip */
+  zipName?: string;
+  /** For example 513 KB */
+  zipSizeText?: string;
+  zipSha256?: string;
+  /** The game's own file in the ZIP, for example one-flame-v1.0.0.nes */
+  gameName?: string;
+  /** Of the whole game file, its header included. */
+  gameSha256?: string;
 }
+
+// The download service. It hands over the ZIP only to this form, with the box ticked.
+const SERVICE = 'https://download.oneflamegame.com/get';
 
 const { lang } = Astro.props;
 const release = releaseData as Release;
-const ready = release.released && release.version && release.fileName && release.sizeText && release.sha256;
-if (release.released && !ready) {
-  throw new Error('src/data/release.json: "released" is true, so version, fileName, sizeText and sha256 are all needed.');
+if (release.released) {
+  const name = `one-flame-v${release.version}`;
+  const whole = /^\d+\.\d+\.\d+$/.test(release.version ?? '') && release.zipName === `${name}.zip` && release.gameName === `${name}.nes` && release.zipSizeText && [release.zipSha256, release.gameSha256].every((sum) => /^[0-9a-f]{64}$/.test(sum ?? ''));
+  if (!whole || !release.terms) throw new Error('src/data/release.json: "released" is true, so every value of the release is needed.');
 }
-const downloadUrl = ready ? `https://download.oneflamegame.com/one-flame-v${release.version}.nes` : '';
+const terms = release.released ? termsVersion(release.terms!) : undefined;
+const [name, rights, ...notice] = terms?.short ?? [];
+const readTerms = terms && localize(lang, termsPath(release.terms!));
 // the Terms are in English in every language, and each translated page says so
 const termsNote = tn(lang, 'legal.terms');
 // Classic Cart Studio is named in the list of ways to play, which shows once the game is out
 const how = ['dl.how.emulator', 'dl.how.ccs', 'dl.how.classic'] as const;
 ---
-<Base title={`${t(lang, 'dl.heading')} - One Flame`} description={t(lang, 'dl.lead')} lang={lang} path="/download/" starry ccs={Boolean(ready)}>
+<Base title={`${t(lang, 'dl.heading')} - One Flame`} description={t(lang, 'dl.lead')} lang={lang} path="/download/" starry ccs={release.released} sendsPage={release.released}>
 <section class="post-page terms dl"><div class="wrap">
 <h1>{t(lang, 'dl.heading')}</h1>
 <p class="lead" style="margin:-4px 0 14px;color:var(--dim)">{t(lang, 'dl.lead')}</p>
-{ready ? (
+{terms ? (
 <Fragment>
 <div class="card"><img src="/img/rom-chip.png" alt=""><div>
 <h3>One Flame v{release.version}</h3>
-<p class="facts">{t(lang, 'dl.file')} <code class="fn">{release.fileName}</code><br>{t(lang, 'dl.size')} {release.sizeText}<br>{t(lang, 'dl.sha')} <code>{release.sha256}</code></p>
+<dl class="facts"><div><dt>{t(lang, 'dl.zipName')}</dt><dd><code class="fn">{release.zipName}</code></dd></div><div><dt>{t(lang, 'dl.zipSize')}</dt><dd>{release.zipSizeText}</dd></div><div><dt>{t(lang, 'dl.romInside')}</dt><dd><code class="fn">{release.gameName}</code></dd></div><div><dt>{t(lang, 'dl.zipSha')}</dt><dd><code>{release.zipSha256}</code></dd></div><div><dt>{t(lang, 'dl.romSha')}</dt><dd><code>{release.gameSha256}</code></dd></div></dl>
 </div></div>
-<a class="getit" href={downloadUrl} referrerpolicy="no-referrer-when-downgrade">{t(lang, 'dl.button', { version: release.version!.toUpperCase() })}</a>
+<form class="agree" method="post" action={SERVICE} autocomplete="off" aria-label={t(lang, 'dl.zip')}>
+<input type="hidden" name="release" value={release.version}><input type="hidden" name="terms" value={release.terms}>
+<p class="readit"><a href={readTerms} target="_blank" rel="noopener">{t(lang, 'dl.openTerms')}</a> <small>({t(lang, 'r9.newtab')})</small></p>
+<p class="guardian" id="guardian">{t(lang, 'dl.guardian')}</p>
+<label class="tick"><input type="checkbox" name="agree" value="yes" required autocomplete="off" aria-describedby="guardian"><span>{t(lang, 'dl.agree')}</span></label>
+<button class="getit" type="submit">{t(lang, 'dl.button', { version: release.version!.toUpperCase() })}</button>
+</form>
 <p class="free">{t(lang, 'dl.free')}</p>
 <div class="body">
 <h2>{t(lang, 'dl.how')}</h2>
+<p>{t(lang, 'dl.zipHelp')}</p>
 <ul>{how.map((key) => <li>{t(lang, key)}</li>)}</ul>
 <h2>{t(lang, 'dl.terms')}</h2>
 {termsNote && <p class="note">{termsNote}</p>}
-<div class="notice" lang={lang === 'en' ? undefined : 'en'}>{shortNotice.map((text) => <p>{text}</p>)}</div>
-<a class="more" href={localize(lang, '/terms/')}>{t(lang, 'dl.read_terms')}</a>
+<div class="notice" lang={lang === 'en' ? undefined : 'en'}><p><b>{name}</b><br>{rights}</p>{notice.map((text) => <p>{withLinks(text).map(({ part, link }) => link ? <a href={part}>{part}</a> : part)}</p>)}</div>
+<a class="more" href={readTerms}>{t(lang, 'dl.read_terms')}</a>
 </div>
+<script>
+  // The form works without this. With it, the button waits for the box, and a second press right after the first
+  // does nothing. The browser sends the form itself, and the download service checks it again.
+  let stop: AbortController | undefined;
+  document.addEventListener('astro:before-swap', () => stop?.abort());
+  document.addEventListener('astro:page-load', () => {
+    stop?.abort();
+    const form = document.querySelector<HTMLFormElement>('form.agree');
+    const box = form?.querySelector<HTMLInputElement>('[name=agree]');
+    const button = form?.querySelector<HTMLButtonElement>('button');
+    if (!form || !box || !button) return;
+    stop = new AbortController();
+    const { signal } = stop;
+    let sent = 0;
+    const show = () => { button.disabled = sent > 0 || !box.checked; };
+    const fresh = () => { clearTimeout(sent); sent = 0; box.checked = false; show(); };
+    box.addEventListener('change', show, { signal });
+    form.addEventListener('submit', (event) => {
+      if (sent) return event.preventDefault();
+      sent = window.setTimeout(() => { sent = 0; show(); }, 4000);
+      // after this event, so the browser has taken the form as it stands
+      setTimeout(show);
+    }, { signal });
+    // Coming back to the page starts over: nobody agrees by an old tick. Reading the terms in the other tab doesn't.
+    window.addEventListener('pageshow', (event) => { if (event.persisted) fresh(); }, { signal });
+    const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (visit && visit.type !== 'navigate') fresh();
+    else show();
+  });
+</script>
 </Fragment>
 ) : (
 <div class="soonbox"><div class="soonmark"><img class="soonimg" src="/img/rom-chip.png" alt="">

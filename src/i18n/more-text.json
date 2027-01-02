@@ -249,6 +249,106 @@
    "pt-br": "One Flame™, Classic Cart Studio™, CCS™ e Rance9™ são marcas comerciais da Rance9 LLC nos Estados Unidos.",
    "ru": "One Flame, Classic Cart Studio, CCS и Rance9 — незарегистрированные товарные знаки Rance9 LLC, используемые в США.",
    "ja": "One Flame™、Classic Cart Studio™、CCS™、Rance9™ は、米国における Rance9 LLC の商標です。"
+  },
+  "dl.agree": {
+   "en": "I agree to the One Flame terms.",
+   "es": "Acepto los términos de One Flame (en inglés).",
+   "fr": "J’accepte les conditions de One Flame (en anglais).",
+   "de": "Ich stimme den Bedingungen für One Flame (auf Englisch) zu.",
+   "it": "Accetto le condizioni di One Flame (in inglese).",
+   "pt-br": "Concordo com os termos de One Flame (em inglês).",
+   "ru": "Я принимаю условия One Flame (на английском языке).",
+   "ja": "One Flame の利用規約（英語）に同意します。"
+  },
+  "dl.openTerms": {
+   "en": "Read the One Flame terms",
+   "es": "Leer los términos de One Flame (en inglés)",
+   "fr": "Lire les conditions de One Flame (en anglais)",
+   "de": "Bedingungen für One Flame lesen (auf Englisch)",
+   "it": "Leggi le condizioni di One Flame (in inglese)",
+   "pt-br": "Ler os termos de One Flame (em inglês)",
+   "ru": "Прочитать условия One Flame (на английском языке)",
+   "ja": "One Flame の利用規約（英語）を読む"
+  },
+  "dl.guardian": {
+   "en": "If you’re too young to agree where you live, ask a parent or guardian to agree first.",
+   "es": "Si donde vives aún no tienes edad para aceptar estos términos, pide a tu madre, padre o tutor que los acepte primero.",
+   "fr": "Si vous n’avez pas l’âge requis pour accepter ces conditions là où vous habitez, demandez d’abord à un parent ou à votre représentant légal de les accepter.",
+   "de": "Wenn du an deinem Wohnort noch zu jung bist, um selbst zuzustimmen, bitte zuerst einen Elternteil oder eine erziehungsberechtigte Person um Zustimmung.",
+   "it": "Se dove vivi non hai ancora l’età per accettare le condizioni, chiedi prima a un genitore o a un tutore di accettarle.",
+   "pt-br": "Se você ainda não tem idade para aceitar os termos onde mora, peça a um dos pais ou ao responsável legal que os aceite primeiro.",
+   "ru": "Если по местным законам вы ещё не можете самостоятельно принять условия, попросите родителя или опекуна сначала принять их.",
+   "ja": "お住まいの地域で自分で同意できる年齢に達していない場合は、先に保護者に同意してもらってください。"
+  },
+  "dl.zip": {
+   "en": "Download ZIP",
+   "es": "Descargar ZIP",
+   "fr": "Télécharger le ZIP",
+   "de": "ZIP herunterladen",
+   "it": "Scarica lo ZIP",
+   "pt-br": "Baixar ZIP",
+   "ru": "Скачать ZIP",
+   "ja": "ZIP をダウンロード"
+  },
+  "dl.romInside": {
+   "en": "Game file inside the ZIP",
+   "es": "Archivo del juego dentro del ZIP",
+   "fr": "Fichier du jeu dans le ZIP",
+   "de": "Spieldatei im ZIP-Archiv",
+   "it": "File del gioco nello ZIP",
+   "pt-br": "Arquivo do jogo dentro do ZIP",
+   "ru": "Файл игры в ZIP-архиве",
+   "ja": "ZIP 内のゲームファイル"
+  },
+  "dl.zipSize": {
+   "en": "ZIP size",
+   "es": "Tamaño del ZIP",
+   "fr": "Taille du ZIP",
+   "de": "Größe des ZIP-Archivs",
+   "it": "Dimensioni dello ZIP",
+   "pt-br": "Tamanho do ZIP",
+   "ru": "Размер ZIP-архива",
+   "ja": "ZIP のサイズ"
+  },
+  "dl.zipSha": {
+   "en": "ZIP SHA-256",
+   "es": "SHA-256 del ZIP",
+   "fr": "SHA-256 du ZIP",
+   "de": "SHA-256 des ZIP-Archivs",
+   "it": "SHA-256 dello ZIP",
+   "pt-br": "SHA-256 do ZIP",
+   "ru": "SHA-256 ZIP-архива",
+   "ja": "ZIP の SHA-256"
+  },
+  "dl.romSha": {
+   "en": "Game file SHA-256",
+   "es": "SHA-256 del archivo del juego",
+   "fr": "SHA-256 du fichier du jeu",
+   "de": "SHA-256 der Spieldatei",
+   "it": "SHA-256 del file del gioco",
+   "pt-br": "SHA-256 do arquivo do jogo",
+   "ru": "SHA-256 файла игры",
+   "ja": "ゲームファイルの SHA-256"
+  },
+  "dl.zipHelp": {
+   "en": "Classic Cart Studio can open the ZIP directly. For other players, unzip it first if needed.",
+   "es": "Classic Cart Studio puede abrir el ZIP directamente. Si usas otro reproductor, descomprímelo primero si es necesario.",
+   "fr": "Classic Cart Studio ouvre directement le ZIP. Avec un autre lecteur, décompressez-le d’abord si nécessaire.",
+   "de": "Classic Cart Studio öffnet die ZIP-Datei direkt. Für andere Programme musst du sie eventuell zuerst entpacken.",
+   "it": "Classic Cart Studio apre direttamente lo ZIP. Con altri programmi, se necessario, estrai prima il file.",
+   "pt-br": "O Classic Cart Studio abre o ZIP diretamente. Se usar outro programa, descompacte o arquivo antes, se necessário.",
+   "ru": "Classic Cart Studio открывает ZIP-архив напрямую. Для других программ при необходимости сначала распакуйте его.",
+   "ja": "Classic Cart Studio では ZIP をそのまま開けます。他のソフトでは必要に応じて先に解凍してください。"
+  },
+  "dl.zipName": {
+   "en": "ZIP file",
+   "es": "Archivo ZIP",
+   "fr": "Fichier ZIP",
+   "de": "ZIP-Datei",
+   "it": "File ZIP",
+   "pt-br": "Arquivo ZIP",
+   "ru": "ZIP-архив",
+   "ja": "ZIP ファイル"
   }
  }
 }
