@@ -1,4 +1,5 @@
 ---
+import Mark from './Mark.astro';
 import { LANGUAGES, language, localize, t, type Lang } from '../i18n';
 
 interface Props {
@@ -25,7 +26,7 @@ const pages = [
 const here = language(lang);
 const playLabel = t(lang, 'nav.music.play');
 ---
-<nav data-music-play={playLabel} data-music-pause={t(lang, 'nav.music.pause')}><a class="brand" href={localize(lang, '/')}><img src="/img/one-flame-logo.png" alt="One Flame" width="872" height="160"><span class="flame" aria-hidden="true"></span></a><div class="nav-right"><div class="links">{sections.map(([id, label]) => <a href={`${at}#${id}`} data-key={id}>{label}</a>)}<span class="sep"></span>{pages.map(([key, href, label]) => <a class:list={['page', { on: active === key }]} href={href} data-key={key} aria-current={active === key ? 'page' : undefined}>{label}</a>)}</div><div class="lang">
+<nav data-music-play={playLabel} data-music-pause={t(lang, 'nav.music.pause')}><a class="brand" href={localize(lang, '/')}><img src="/img/one-flame-logo.png" alt="One Flame" width="872" height="160"><span class="flame" aria-hidden="true"></span><Mark lang={lang} /></a><div class="nav-right"><div class="links">{sections.map(([id, label]) => <a href={`${at}#${id}`} data-key={id}>{label}</a>)}<span class="sep"></span>{pages.map(([key, href, label]) => <a class:list={['page', { on: active === key }]} href={href} data-key={key} aria-current={active === key ? 'page' : undefined}>{label}</a>)}</div><div class="lang">
 <button class="langbtn" type="button" aria-expanded="false" aria-controls="languages" aria-label={`${t(lang, 'nav.language')}: ${here.name}`}><span class="code">{here.code}</span><svg class="tri" viewBox="0 0 7 4" aria-hidden="true"><path d="M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z"/></svg></button>
 <ul class="langlist" id="languages" hidden>
 {LANGUAGES.map((l) => <li><a class:list={[{ on: l.folder === lang }]} href={localize(l.folder, path)} hreflang={l.hreflang} lang={l.htmlLang} data-language={l.folder} aria-current={l.folder === lang ? 'true' : undefined}>{l.name}</a></li>)}

@@ -28,9 +28,10 @@ if (release.released && !ready) {
 const downloadUrl = ready ? `https://download.oneflamegame.com/one-flame-v${release.version}.nes` : '';
 // the Terms are in English in every language, and each translated page says so
 const termsNote = tn(lang, 'legal.terms');
+// Classic Cart Studio is named in the list of ways to play, which shows once the game is out
 const how = ['dl.how.emulator', 'dl.how.ccs', 'dl.how.classic'] as const;
 ---
-<Base title={`${t(lang, 'dl.heading')} - One Flame`} description={t(lang, 'dl.lead')} lang={lang} path="/download/" starry>
+<Base title={`${t(lang, 'dl.heading')} - One Flame`} description={t(lang, 'dl.lead')} lang={lang} path="/download/" starry ccs={Boolean(ready)}>
 <section class="post-page terms dl"><div class="wrap">
 <h1>{t(lang, 'dl.heading')}</h1>
 <p class="lead" style="margin:-4px 0 14px;color:var(--dim)">{t(lang, 'dl.lead')}</p>

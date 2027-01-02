@@ -1,0 +1,13 @@
+---
+import { t, type Lang } from '../i18n';
+
+// The one line saying which names are Rance9's. Screen readers hear the names without the ™ signs.
+interface Props {
+  lang: Lang;
+  /** True on a page that shows Classic Cart Studio or a CCS product. */
+  ccs: boolean;
+}
+const { lang, ccs } = Astro.props;
+const parts = t(lang, ccs ? 'footer.oursCCS' : 'footer.ours').split('™');
+---
+<p class="ours">{parts.map((part, i) => <Fragment>{i > 0 && <span aria-hidden="true">™</span>}{part}</Fragment>)}</p>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { terms, shortNotice, headings } from '../lib/terms';
+import { namesCCS } from '../lib/marks';
 import { t, tn, type Lang } from '../i18n';
 
 interface Props {
@@ -10,11 +11,12 @@ const { lang } = Astro.props;
 // The English Terms are the binding version: other languages show them in English under their own heading.
 const note = tn(lang, 'legal.page');
 const heading = t(lang, 'terms.heading');
+const ccs = namesCCS(terms.header[1], ...shortNotice, ...terms.sections.flatMap((s) => [headings[s.head], ...s.paragraphs, ...s.items.map((i) => i.text)]));
 // on translated pages the English text is marked as English, without changing its layout
 const English = lang === 'en' ? Fragment : 'div';
 const englishProps = lang === 'en' ? {} : { lang: 'en', class: 'in-english' };
 ---
-<Base title={`${heading} - One Flame`} description={note ?? 'Playing and sharing One Flame.'} lang={lang} path="/terms/" englishCanonical={lang !== 'en'}>
+<Base title={`${heading} - One Flame`} description={note ?? 'Playing and sharing One Flame.'} lang={lang} path="/terms/" englishCanonical={lang !== 'en'} ccs={ccs}>
 <section class="post-page terms legal"><div class="wrap">
 <h1>{heading}</h1>
 {note && <p class="note">{note}</p>}

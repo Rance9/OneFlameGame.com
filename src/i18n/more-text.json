@@ -229,6 +229,26 @@
    "pt-br": "Obrigado por confirmar. Quando houver novidades sobre One Flame, elas vão chegar direto na sua caixa de entrada. Tudo o que já foi publicado está logo abaixo.",
    "ru": "Спасибо за подтверждение. Когда появятся новости об One Flame, они придут прямо к вам на почту. Всё, что уже опубликовано, можно найти ниже.",
    "ja": "ご確認ありがとうございます。One Flame のニュースがあると、メールで直接お届けします。これまでの記事はこの下にあります。"
+  },
+  "footer.ours": {
+   "en": "One Flame™, Classic Cart Studio™ and Rance9™ are trademarks of Rance9 LLC in the United States.",
+   "es": "One Flame™, Classic Cart Studio™ y Rance9™ son marcas comerciales de Rance9 LLC en Estados Unidos.",
+   "fr": "One Flame™, Classic Cart Studio™ et Rance9™ sont des marques de Rance9 LLC aux États-Unis.",
+   "de": "One Flame, Classic Cart Studio und Rance9 sind in den USA beanspruchte, nicht eingetragene Marken der Rance9 LLC.",
+   "it": "One Flame™, Classic Cart Studio™ e Rance9™ sono marchi di Rance9 LLC negli Stati Uniti.",
+   "pt-br": "One Flame™, Classic Cart Studio™ e Rance9™ são marcas comerciais da Rance9 LLC nos Estados Unidos.",
+   "ru": "One Flame, Classic Cart Studio и Rance9 — незарегистрированные товарные знаки Rance9 LLC, используемые в США.",
+   "ja": "One Flame™、Classic Cart Studio™、Rance9™ は、米国における Rance9 LLC の商標です。"
+  },
+  "footer.oursCCS": {
+   "en": "One Flame™, Classic Cart Studio™, CCS™ and Rance9™ are trademarks of Rance9 LLC in the United States.",
+   "es": "One Flame™, Classic Cart Studio™, CCS™ y Rance9™ son marcas comerciales de Rance9 LLC en Estados Unidos.",
+   "fr": "One Flame™, Classic Cart Studio™, CCS™ et Rance9™ sont des marques de Rance9 LLC aux États-Unis.",
+   "de": "One Flame, Classic Cart Studio, CCS und Rance9 sind in den USA beanspruchte, nicht eingetragene Marken der Rance9 LLC.",
+   "it": "One Flame™, Classic Cart Studio™, CCS™ e Rance9™ sono marchi di Rance9 LLC negli Stati Uniti.",
+   "pt-br": "One Flame™, Classic Cart Studio™, CCS™ e Rance9™ são marcas comerciais da Rance9 LLC nos Estados Unidos.",
+   "ru": "One Flame, Classic Cart Studio, CCS и Rance9 — незарегистрированные товарные знаки Rance9 LLC, используемые в США.",
+   "ja": "One Flame™、Classic Cart Studio™、CCS™、Rance9™ は、米国における Rance9 LLC の商標です。"
   }
  }
 }

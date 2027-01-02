@@ -1,21 +1,25 @@
 ---
+import TrademarkLine from './TrademarkLine.astro';
 import { localize, t, type Lang } from '../i18n';
 
 interface Props {
-  /** True on every page but the main page: the footer is the row of links only. */
+  /** True on every page but the main page: the footer is the row of links and the trademark line only. */
   linksOnly?: boolean;
   lang?: Lang;
+  /** True on a page that shows Classic Cart Studio or a CCS product: its trademark line names CCS too. */
+  ccs: boolean;
 }
-const { linksOnly = false, lang = 'en' } = Astro.props;
+const { linksOnly = false, lang = 'en', ccs } = Astro.props;
 const rance9 = localize(lang, '/rance9/');
 // "Rance9" in the line about the game stays a link to About Rance9.
 const [beforeName, ...afterName] = t(lang, 'footer.indie').split('Rance9');
 ---
 {linksOnly ? (
-<footer class="links-only"><div class="fl"><a href={localize(lang, '/news/')}>{t(lang, 'footer.news')}</a><a href={rance9}>RANCE9</a><a href={localize(lang, '/terms/')}>{t(lang, 'footer.terms')}</a><a href={localize(lang, '/privacy/')}>{t(lang, 'footer.privacy')}</a><a href="#">{t(lang, 'footer.top')}</a></div></footer>
+<footer class="links-only"><div class="fl"><a href={localize(lang, '/news/')}>{t(lang, 'footer.news')}</a><a href={rance9}>RANCE9</a><a href={localize(lang, '/terms/')}>{t(lang, 'footer.terms')}</a><a href={localize(lang, '/privacy/')}>{t(lang, 'footer.privacy')}</a><a href="#">{t(lang, 'footer.top')}</a></div><TrademarkLine lang={lang} ccs={ccs} /></footer>
 ) : (
 <footer><div class="wrap"><a href={rance9}><img src="/img/rance9.png" alt="Rance9"></a>
 <div><p>{beforeName}<a class="pub" href={rance9} title={t(lang, 'r9.heading')}>Rance9</a>{afterName.join('Rance9')}</p>
+<TrademarkLine lang={lang} ccs={ccs} />
 <p>{t(lang, 'footer.marks')}</p>
 <p class="credits" lang={lang === 'en' ? undefined : 'en'}>{t(lang, 'footer.credits')}</p>
 <p class="copy">{t(lang, 'footer.copy')}</p>

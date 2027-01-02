@@ -1,0 +1,15 @@
+---
+import { cutAtMarks, showsMark, type Seen } from '../lib/marks';
+import type { Lang } from '../i18n';
+
+// The ™ sign. Alone, it stands beside a logo picture, at the corner the styles give it. With `text`, it follows the CCS
+// of each product name in that text. Screen readers skip it, and German and Russian pages never have it.
+interface Props {
+  lang: Lang;
+  text?: string;
+  /** For ordinary text: the names the page has already marked, so each is marked once. */
+  seen?: Seen;
+}
+const { lang, text, seen } = Astro.props;
+---
+{text === undefined ? showsMark(lang) && <span class="tm" aria-hidden="true">™</span> : cutAtMarks(text, lang, seen).map((part, i) => <Fragment>{i > 0 && <span aria-hidden="true">™</span>}{part}</Fragment>)}

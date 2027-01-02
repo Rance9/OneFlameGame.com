@@ -2,7 +2,9 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
+import Mark from '../components/Mark.astro';
 import { shortDate, isoDate, postUrl, externalLinksInNewTab, type NewsItem } from '../lib/news';
+import { markHtml, namesCCS, visibleText } from '../lib/marks';
 import { localize, tn, t, type Lang } from '../i18n';
 
 interface Props {
@@ -21,17 +23,20 @@ const { date, cover } = item;
 // a post with no file in this language shows the English post, marked as English
 const en = item.inEnglish ? 'en' : undefined;
 const inEnglish = item.inEnglish ? tn(lang, 'news.in_english') : null;
+// the post's own words and its neighbors' titles decide the trademark line; the picture's description isn't shown
+const ccs = namesCCS(title, coverCaption, visibleText(bodyHtml ?? item.entry.body ?? ''), newer?.entry.data.title, older?.entry.data.title);
+const seen = new Set<string>();
 const enOf = (other: NewsItem) => (other.inEnglish ? 'en' : undefined);
 ---
-<Base title={`${title} - One Flame`} description={summary} lang={lang} path={`/news/${item.slug}/`} image={cover} imageAlt={coverAlt} type="article" active="news" noindex={item.unlisted}>
+<Base title={`${title} - One Flame`} description={summary} lang={lang} path={`/news/${item.slug}/`} image={cover} imageAlt={coverAlt} type="article" active="news" noindex={item.unlisted} ccs={ccs}>
 <section class="post-page"><div class="wrap">
 <a class="back" href={localize(lang, '/news/')}>{t(lang, 'news.back')}</a>
 <p class="meta"><time datetime={isoDate(date)}>{shortDate(lang, date)}</time> <span>&middot; RANCE9</span></p>
 {inEnglish && <p class="note">{inEnglish}</p>}
-<h1 lang={en}>{title}</h1>
-<figure lang={en}><img src={cover} alt={coverAlt}>{coverCaption && <figcaption>{coverCaption}</figcaption>}</figure>
-<div class="body entry" lang={en}>{bodyHtml !== undefined ? <Fragment set:html={externalLinksInNewTab(bodyHtml)} /> : <Content />}</div>
+<h1 lang={en}><Mark lang={lang} text={title} /></h1>
+<figure lang={en}><img src={cover} alt={coverAlt}>{coverCaption && <figcaption><Mark lang={lang} text={coverCaption} seen={seen} /></figcaption>}</figure>
+<div class="body entry" lang={en}>{bodyHtml !== undefined ? <Fragment set:html={markHtml(externalLinksInNewTab(bodyHtml), lang, seen)} /> : <Content />}</div>
 <Signup lang={lang} where="post" />
-{(newer || older) && <div class="next">{newer && <a href={postUrl(lang, newer)}><small>{t(lang, 'news.newer')}</small><b lang={enOf(newer)}>{newer.entry.data.title}</b></a>}{older && <a class:list={['r', { solo: !newer }]} href={postUrl(lang, older)}><small>{t(lang, 'news.older')}</small><b lang={enOf(older)}>{older.entry.data.title}</b></a>}</div>}
+{(newer || older) && <div class="next">{newer && <a href={postUrl(lang, newer)}><small>{t(lang, 'news.newer')}</small><b lang={enOf(newer)}><Mark lang={lang} text={newer.entry.data.title} /></b></a>}{older && <a class:list={['r', { solo: !newer }]} href={postUrl(lang, older)}><small>{t(lang, 'news.older')}</small><b lang={enOf(older)}><Mark lang={lang} text={older.entry.data.title} /></b></a>}</div>}
 </div></section>
 </Base>

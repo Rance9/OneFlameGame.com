@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import NightSky from '../components/NightSky.astro';
 import Signup from '../components/Signup.astro';
+import Mark from '../components/Mark.astro';
 import { getNews, shortDate, isoDate, postUrl } from '../lib/news';
 import { BADGES, localize, t, type Lang } from '../i18n';
 
@@ -10,6 +11,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const latest = (await getNews(lang)).slice(0, 3);
+const seen = new Set<string>();
 const tagline = t(lang, 'home.tagline');
 const badges = BADGES[lang];
 // Apple's translated badges keep the English badge's height, at their own width.
@@ -30,7 +32,7 @@ const shots = [1, 2, 3, 4] as const;
 const trail = ['levels', 'rooms', 'ways', 'tellings'] as const;
 const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.classic', 'where.emulator'] as const;
 ---
-<Base title="One Flame" description={tagline} lang={lang} path="/" home>
+<Base title="One Flame" description={tagline} lang={lang} path="/" home ccs>
 
 <header class="hero"><NightSky /><div><picture><source srcset="/img/title-art.png" media="(prefers-reduced-motion: reduce)"><img src="/img/title-art-animated.gif" alt={t(lang, 'home.title_alt')} width="1024" height="636"></picture>
 <p class="tag">{tagline}</p><p class="soon">{t(lang, 'home.coming')}</p><p class="cue">{t(lang, 'home.scroll')}<b>&#9660;</b></p></div></header>
@@ -93,7 +95,7 @@ const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.
 )}
 <span class="store gpw"><img class="gp" src={badges.google.src} alt={badges.google.alt}></span>
 <span class="store box steam"><img class="st" src="/img/steam-logo-white.png" alt="Steam"></span>
-<span class="box ccs"><img class="ci" src="/img/ccs-icon.png" alt=""><img class="cw" src="/img/ccs-wordmark.png" alt="Classic Cart Studio"></span>
+<span class="box ccs"><img class="ci" src="/img/ccs-icon.png" alt=""><span class="ccs-name"><img class="cw" src="/img/ccs-wordmark.png" alt="Classic Cart Studio"><Mark lang={lang} /></span></span>
 <a class="box rom" href={localize(lang, '/download/')} title={t(lang, 'where.rom.title')}><img class="ri" src="/img/rom-chip.png" alt=""><span><small>{t(lang, 'where.rom.small')}</small><b>{t(lang, 'where.rom.big')}</b></span></a>
 <span class="box rom cart"><img class="ci" src="/img/one-flame-cart.png" alt=""><span><small>{t(lang, 'where.cartbox.small')}</small><b>{t(lang, 'where.cartbox.big')}</b></span></span>
 </div>
@@ -104,7 +106,7 @@ const where = ['where.steam', 'where.mobile', 'where.ccs', 'where.cart', 'where.
 <h2>{t(lang, 'news.latest')}</h2>
 <div class="grid">
 {latest.map((item) => (
-<a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={item.inEnglish ? 'en' : undefined}>{item.entry.data.title}</h3><p lang={item.inEnglish ? 'en' : undefined}>{item.entry.data.summary}</p></div></article></a>
+<a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={item.inEnglish ? 'en' : undefined}><Mark lang={lang} text={item.entry.data.title} /></h3><p lang={item.inEnglish ? 'en' : undefined}><Mark lang={lang} text={item.entry.data.summary} seen={seen} /></p></div></article></a>
 ))}
 </div>
 <a class="more" href={localize(lang, '/news/')}>{t(lang, 'news.all')}</a>

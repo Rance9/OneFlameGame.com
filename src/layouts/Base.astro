@@ -35,6 +35,8 @@ interface Props {
   englishCanonical?: boolean;
   /** True on a page search engines should leave out. */
   noindex?: boolean;
+  /** True when the page shows Classic Cart Studio's name or logo, or a CCS product: each page says so itself, for its language. */
+  ccs: boolean;
   /** True for a twinkling night sky behind the whole page. */
   starry?: boolean;
 }
@@ -52,6 +54,7 @@ const {
   canonical = true,
   englishCanonical = false,
   noindex = false,
+  ccs,
   starry = false,
 } = Astro.props;
 
@@ -102,7 +105,7 @@ const firstVisit = lang === 'en' && canonical;
 {starry && <NightSky fixed />}
 <Nav home={home} active={active} lang={lang} path={path} />
 <slot />
-<Footer linksOnly={!home} lang={lang} />
+<Footer linksOnly={!home} lang={lang} ccs={ccs} />
 <audio id="music" src="/audio/one-flame-bone-hollows.m4a" loop preload="none" transition:persist="music-audio"></audio>
 </body>
 </html>

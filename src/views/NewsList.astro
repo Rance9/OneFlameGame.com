@@ -2,7 +2,9 @@
 import type { Page } from 'astro';
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
+import Mark from '../components/Mark.astro';
 import { shortDate, isoDate, postUrl, type NewsItem } from '../lib/news';
+import { namesCCS } from '../lib/marks';
 import { t, type Lang } from '../i18n';
 
 interface Props {
@@ -14,12 +16,14 @@ const { lang, page } = Astro.props;
 const title = page.currentPage === 1 ? `${t(lang, 'news.title')} - One Flame` : t(lang, 'news.page_n', { n: page.currentPage });
 const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
 const path = page.currentPage === 1 ? '/news/' : `/news/${page.currentPage}/`;
+const ccs = namesCCS(...page.data.flatMap(({ entry }) => [entry.data.title, entry.data.summary]));
+const seen = new Set<string>();
 const en = (item: NewsItem) => (item.inEnglish ? 'en' : undefined);
 // Buttondown sends people here after they click Confirm in the newsletter's confirmation email, with ?subscribed=1
 // on the address. Only then is the note shown, and the ?subscribed=1 comes off the address so a reload or a shared
 // link doesn't show it again. The sign-up box under the posts is hidden for them, as they've just signed up.
 ---
-<Base title={title} description={t(lang, 'news.lead')} lang={lang} path={path} active="news" starry>
+<Base title={title} description={t(lang, 'news.lead')} lang={lang} path={path} active="news" starry ccs={ccs}>
 <section class="page-head"><div class="wrap"><h1>{t(lang, 'news.title')}</h1>
 <p class="lead">{t(lang, 'news.lead')}</p>
 {page.currentPage === 1 && <>
@@ -28,7 +32,7 @@ const en = (item: NewsItem) => (item.inEnglish ? 'en' : undefined);
 </>}
 </div></section>
 <section class="news" style="border-top:0;padding-top:8px"><div class="wrap">
-{page.data.length > 0 && <div class="grid">{page.data.map((item) => <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={en(item)}>{item.entry.data.title}</h3><p lang={en(item)}>{item.entry.data.summary}</p></div></article></a>)}</div>}
+{page.data.length > 0 && <div class="grid">{page.data.map((item) => <a href={postUrl(lang, item)}><article class="post"><img src={item.cover} alt=""><div><time datetime={isoDate(item.date)}>{shortDate(lang, item.date)}</time><h3 lang={en(item)}><Mark lang={lang} text={item.entry.data.title} /></h3><p lang={en(item)}><Mark lang={lang} text={item.entry.data.summary} seen={seen} /></p></div></article></a>)}</div>}
 {(page.url.prev || page.url.next) && <div class="pager">{page.url.prev && <a class="more" href={withSlash(page.url.prev)}>{t(lang, 'news.newer_posts')}</a>}{page.url.next && <a class="more" href={withSlash(page.url.next)}>{t(lang, 'news.older_posts')}</a>}</div>}
 <div class="news-signup"><Signup lang={lang} where="news" /></div>
 {page.currentPage === 1 && <script is:inline>(function(){var n=document.querySelector('.subscribed');if(n&&!n.hidden)document.currentScript.previousElementSibling.hidden=true})();</script>}
