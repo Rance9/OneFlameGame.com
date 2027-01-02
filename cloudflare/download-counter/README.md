@@ -1,8 +1,16 @@
-# One Flame download counter
+# One Flame download service
 
-A Cloudflare Worker that answers `https://download.oneflamegame.com/one-flame-v<version>.nes`. It hands over that version's ROM file from this repository's GitHub Release and counts the download.
+A Cloudflare Worker at `https://download.oneflamegame.com/get`. The download page's form is the only way in: it sends the release, the version of the terms and the ticked box. When all three are right, the service reads that release's ZIP from a private R2 bucket, checks that it is exactly the approved file, hands it over and counts one download.
 
-For each successful download it records one data point in Workers Analytics Engine, with six values:
+Nothing else gives out a file. There is no address for a ZIP or a game file, no GET, no signed link, and the bucket has no public address. Old addresses such as `/one-flame-v1.0.0.nes` answer "not found". A missing tick, a changed form, old terms, a form on another website, or a stored file that isn't the approved one gets a short page in the visitor's language, with the way back to the download page. It is never counted or cached.
+
+**It is closed until a release is in `src/releases.js`.** With no entries, even a perfect form gets nothing.
+
+A ticked box that arrives here says that someone ticked it. It can't prove who. Nothing about it is stored.
+
+## What is counted
+
+For each ZIP it hands over, the service records one data point in Workers Analytics Engine, with six values:
 
 | Column | Holds | Example |
 |---|---|---|
@@ -11,36 +19,50 @@ For each successful download it records one data point in Workers Analytics Engi
 | `blob3` | operating system | `Windows`, `macOS`, `iOS`, `Android`, `ChromeOS`, `Linux`, `other` |
 | `blob4` | device type | `desktop`, `phone`, `tablet` |
 | `blob5` | country, from Cloudflare's request data | `US` (`unknown` if Cloudflare gives none) |
-| `blob6` | the referring page's path on oneflamegame.com | `/download/`, or `other` for another site, or `none` |
+| `blob6` | which download page the form was on | `/download/`, `/de/download/`, or `other`, or `none` |
 
-It stores no IP address, no user-agent string, no cookie and no identifier of any kind. It doesn't count HEAD requests, failed requests, or requests whose user agent says bot, crawler or spider. A version without a release file returns 404.
+It keeps no IP address, user-agent string, cookie or identifier, and nothing about the box. The Worker writes no logs, and `deploy.mjs` keeps Cloudflare's stored request logs off for it. Bots, crawlers and spiders aren't counted. If counting fails, the download still works. One count means the service began handing over the file. It doesn't show that the download finished.
 
-It runs within the Workers Free plan: 100,000 requests a day, and for Analytics Engine 100,000 data points written and 10,000 queries a day. Cloudflare keeps the data points for three months.
+GitHub's own count of release files no longer exists as a second number, because the game isn't a public GitHub file.
+
+## Cost
+
+It is made for the free plans: 100,000 Worker requests a day, 100,000 data points a day, and in R2 10 GB stored, 10 million reads a month, and no charge for sending files out. One release is about half a megabyte. Cloudflare keeps the data points for three months and the ZIPs until they are deleted.
 
 ## Set it up
 
-Before you start, oneflamegame.com must be an active zone in your Cloudflare account, and this repository must be public (release files of a private repository can't be downloaded by visitors).
+`deploy.mjs` uses Cloudflare's API and nothing else. It needs `CLOUDFLARE_API_TOKEN` in its environment, never in a file. It puts up the Worker and attaches `download.oneflamegame.com`. From the first release on it also makes and checks the private bucket, so the token then needs **Workers R2 Storage: Edit** too. It changes nothing without `--apply`, and it never touches another Worker, bucket or DNS record.
 
-1. Open a terminal in this folder, `cloudflare/download-counter`.
-2. Sign Wrangler, Cloudflare's command-line tool, in to your Cloudflare account. The first time, `npx` downloads Wrangler.
-   ```
-   npx wrangler@4 login
-   ```
-   Your browser opens. Approve the access, then come back to the terminal.
-3. Deploy the Worker.
-   ```
-   npx wrangler@4 deploy
-   ```
-   This creates the Worker `one-flame-download-counter`, connects it to the Analytics Engine dataset `one_flame_downloads`, and attaches the address `download.oneflamegame.com`. Cloudflare creates the DNS record for that address itself. If a CNAME record for `download.oneflamegame.com` already exists, delete it first; Cloudflare can't attach the address while it's there.
-4. Check it: open `https://download.oneflamegame.com/one-flame-v9.9.9.nes`. You should see "Not found", which means the Worker answers and that version has no release.
+```
+node cloudflare/download-counter/deploy.mjs
+node cloudflare/download-counter/deploy.mjs --apply
+```
 
-The dataset itself is created the first time a download is counted.
+Check the code first, with made-up data and nothing online:
+
+```
+node --test cloudflare/download-counter/test/service.test.mjs
+```
 
 ## Each release
 
-1. On GitHub, create a release with the tag `v<version>`, for example `v1.0.0`, and attach the ROM file named exactly `one-flame-v<version>.nes`, for example `one-flame-v1.0.0.nes`.
-2. Open `https://download.oneflamegame.com/one-flame-v<version>.nes` and check that the file downloads. Nothing needs to change in the Worker; it serves any version that has a release file.
-3. Update `src/data/release.json` on the site with `"released": true`, the `version`, `fileName`, `sizeText` and `sha256`, then commit and push.
+The game file, and any ZIP with it, never goes in this repository, in GitHub, or on the website.
+
+1. Have the exact approved game file, its approved SHA-256, and the owner's yes for this release and this version of the terms.
+2. Check that the terms are live first: `https://oneflamegame.com/terms/v2/` and the addresses in `NOTICE.txt`.
+3. Make the ZIP in a folder outside every repository. It holds three files, just as they are: `one-flame-v<version>.nes`, `TERMS.txt` and `NOTICE.txt`. The same files always make the same ZIP.
+   ```
+   node cloudflare/download-counter/make-release.mjs <game file> --version 1.0.0 --game-sha256 <approved SHA-256> --terms 2 --texts <built site>/terms/v2 --out <private folder>
+   ```
+4. Open that exact ZIP in Classic Cart Studio. It should show one game, ignore the two text files, and give back a game file with the approved SHA-256. Playing it through is a separate check.
+5. Put the first printed record in `src/releases.js`, and run the tests.
+6. Upload the ZIP and the service: `node cloudflare/download-counter/deploy.mjs --zip <the ZIP> --apply`. It refuses a ZIP that isn't in `src/releases.js`.
+7. Put the second printed record in `src/data/release.json`, build the site, and look at the download page in every language. Commit, push, and check the live form: unticked, ticked, and without scripts. Compare the SHA-256 of the file it gives you with both records.
+8. Keep a private dated record: pictures of the terms, the notice and both states of the form, their text and SHA-256, the release and deployment IDs, the exact addresses, and the date, time and time zone. Keep nothing about the people who download.
+
+**To close a release:** set `src/data/release.json` back to `{"released":false}`, take the release out of `src/releases.js` or set its `open` to `false`, and run `deploy.mjs --apply`. The service stops at once. The ZIP can stay in the private bucket.
+
+**To take the whole service down:** in Cloudflare, remove the custom domain `download.oneflamegame.com` from the Worker `one-flame-download-counter`, then delete the Worker. Delete the bucket `one-flame-downloads` last, and only when it is empty.
 
 ## Read the counts
 
@@ -90,4 +112,4 @@ Downloads per referring page:
 SELECT blob6 AS page, SUM(_sample_interval) AS downloads FROM one_flame_downloads GROUP BY page ORDER BY downloads DESC
 ```
 
-Add `WHERE timestamp > NOW() - INTERVAL '30' DAY` before `GROUP BY` to look at the last 30 days only. Because Cloudflare keeps data points for three months, run the per-version query now and then and keep the totals if you want a running count over a longer time. GitHub's own download count for each release file is a second number to compare with.
+Add `WHERE timestamp > NOW() - INTERVAL '30' DAY` before `GROUP BY` to look at the last 30 days only. Because Cloudflare keeps data points for three months, run the per-version query now and then and keep the totals if you want a running count over a longer time.
