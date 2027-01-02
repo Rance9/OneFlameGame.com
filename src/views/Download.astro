@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Agreement from '../components/Agreement.astro';
 import releaseData from '../data/release.json';
 import { termsPath, termsVersion, withLinks } from '../lib/terms';
 import { localize, t, tn, type Lang } from '../i18n';
@@ -62,6 +63,16 @@ const how = ['dl.how.emulator', 'dl.how.ccs', 'dl.how.classic'] as const;
 <button class="getit" type="submit">{t(lang, 'dl.button', { version: release.version!.toUpperCase() })}</button>
 </form>
 <p class="free">{t(lang, 'dl.free')}</p>
+<dialog class="askbox" aria-labelledby="ask-title" aria-describedby="ask-hint">
+<h2 id="ask-title">{t(lang, 'dl.terms')}</h2>
+<div class="words" role="region" aria-labelledby="ask-title" tabindex="0" autofocus>
+{termsNote && <p class="note">{termsNote}</p>}
+<p class="guardian">{t(lang, 'dl.guardian')}</p>
+<div class="body agreement" lang={lang === 'en' ? undefined : 'en'}><Agreement terms={terms} apart /></div>
+</div>
+<div class="picks"><p class="hint" id="ask-hint" role="status"><span class="more-below">{t(lang, 'dl.ask.scroll')}</span><span class="at-end" hidden>{t(lang, 'dl.ask.end')}</span></p>
+<div><button type="button" class="no">{t(lang, 'dl.ask.cancel')}</button><button type="button" class="yes" disabled>{t(lang, 'dl.ask.agree')}</button></div></div>
+</dialog>
 <div class="body">
 <h2>{t(lang, 'dl.how')}</h2>
 <p>{t(lang, 'dl.zipHelp')}</p>
@@ -72,8 +83,9 @@ const how = ['dl.how.emulator', 'dl.how.ccs', 'dl.how.classic'] as const;
 <a class="more" href={readTerms}>{t(lang, 'dl.read_terms')}</a>
 </div>
 <script>
-  // The form works without this. With it, the button waits for the box, and a second press right after the first
-  // does nothing. The browser sends the form itself, and the download service checks it again.
+  // The form works without this. With it, ticking the box opens the terms, and only Agree there ticks it, once the end of
+  // the terms has been reached. The button waits for the box, and a second press right after the first does nothing. The
+  // browser sends the form itself, and the download service checks it again.
   let stop: AbortController | undefined;
   document.addEventListener('astro:before-swap', () => stop?.abort());
   document.addEventListener('astro:page-load', () => {
@@ -81,12 +93,35 @@ const how = ['dl.how.emulator', 'dl.how.ccs', 'dl.how.classic'] as const;
     const form = document.querySelector<HTMLFormElement>('form.agree');
     const box = form?.querySelector<HTMLInputElement>('[name=agree]');
     const button = form?.querySelector<HTMLButtonElement>('button');
-    if (!form || !box || !button) return;
+    const ask = document.querySelector<HTMLDialogElement>('dialog.askbox');
+    const words = ask?.querySelector<HTMLElement>('.words');
+    const yes = ask?.querySelector<HTMLButtonElement>('.yes');
+    if (!form || !box || !button || !ask || !words || !yes) return;
     stop = new AbortController();
     const { signal } = stop;
     let sent = 0;
     const show = () => { button.disabled = sent > 0 || !box.checked; };
-    const fresh = () => { clearTimeout(sent); sent = 0; box.checked = false; show(); };
+    const fresh = () => { clearTimeout(sent); sent = 0; box.checked = false; if (ask.open) ask.close(); show(); };
+    const ready = (on: boolean) => {
+      yes.disabled = !on;
+      ask.classList.toggle('read', on);
+      ask.querySelector<HTMLElement>('.more-below')!.hidden = on;
+      ask.querySelector<HTMLElement>('.at-end')!.hidden = !on;
+    };
+    const look = () => { if (ask.open && yes.disabled && words.scrollTop + words.clientHeight >= words.scrollHeight - 8) ready(true); };
+    box.addEventListener('click', (event) => {
+      // unticking needs no question, and a browser too old for the box of terms has the link above
+      if (!box.checked || !ask.showModal) return;
+      event.preventDefault();
+      ready(false);
+      ask.showModal();
+      words.scrollTop = 0;
+      look();
+    }, { signal });
+    words.addEventListener('scroll', look, { signal, passive: true });
+    window.addEventListener('resize', look, { signal });
+    ask.querySelector('.no')!.addEventListener('click', () => ask.close(), { signal });
+    yes.addEventListener('click', () => { box.checked = true; show(); ask.close(); box.focus(); }, { signal });
     box.addEventListener('change', show, { signal });
     form.addEventListener('submit', (event) => {
       if (sent) return event.preventDefault();

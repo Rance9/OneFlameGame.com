@@ -1,0 +1,18 @@
+---
+// The whole license agreement, word for word, as the Terms pages and the download page's box show it.
+import { withLinks, type Terms } from '../lib/terms';
+
+interface Props {
+  terms: Terms;
+  /** Its links open in a tab of their own, so following one doesn't close what is open here. */
+  apart?: boolean;
+}
+const { terms, apart } = Astro.props;
+const tab = apart ? { target: '_blank', rel: 'noopener' } : {};
+---
+<h2>{terms.title}</h2>
+<p class="vers">{terms.header[0]}</p>
+<p>{terms.header[1]}</p>
+{terms.sections.map((section) => (
+<Fragment><h3>{section.number}. {section.head}</h3>{section.paragraphs.map((text) => <p>{withLinks(text).map(({ part, link }) => link ? <a href={part} {...tab}>{part}</a> : part)}</p>)}{section.items.length > 0 && <ol>{section.items.map((item) => <li><b>{item.mark}.</b><span>{withLinks(item.text).map(({ part, link }) => link ? <a href={part} {...tab}>{part}</a> : part)}</span></li>)}</ol>}</Fragment>
+))}

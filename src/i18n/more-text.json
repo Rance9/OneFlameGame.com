@@ -280,6 +280,46 @@
    "ru": "Если по местным законам вы ещё не можете самостоятельно принять условия, попросите родителя или опекуна сначала принять их.",
    "ja": "お住まいの地域で自分で同意できる年齢に達していない場合は、先に保護者に同意してもらってください。"
   },
+  "dl.ask.scroll": {
+   "en": "Scroll to the end of the terms to turn on Agree.",
+   "es": "Desplázate hasta el final de los términos para activar el botón Aceptar.",
+   "fr": "Faites défiler les conditions jusqu’à la fin pour activer le bouton Accepter.",
+   "de": "Scrolle bis zum Ende der Bedingungen, um „Zustimmen“ zu aktivieren.",
+   "it": "Scorri le condizioni fino alla fine per attivare il pulsante Accetta.",
+   "pt-br": "Role até o fim dos termos para ativar o botão Concordar.",
+   "ru": "Прокрутите условия до конца, чтобы включить кнопку «Принять».",
+   "ja": "最後までスクロールすると、「同意する」を押せるようになります。"
+  },
+  "dl.ask.end": {
+   "en": "You’ve reached the end. Press Agree to accept the terms.",
+   "es": "Has llegado al final. Pulsa Aceptar para aceptar los términos.",
+   "fr": "Vous avez atteint la fin. Appuyez sur Accepter pour accepter les conditions.",
+   "de": "Du hast das Ende erreicht. Drücke auf „Zustimmen“, um den Bedingungen zuzustimmen.",
+   "it": "Hai raggiunto la fine. Premi Accetta per accettare le condizioni.",
+   "pt-br": "Você chegou ao fim. Pressione Concordar para aceitar os termos.",
+   "ru": "Вы дошли до конца. Нажмите «Принять», чтобы принять условия.",
+   "ja": "最後まで表示されました。利用規約に同意する場合は「同意する」を押してください。"
+  },
+  "dl.ask.agree": {
+   "en": "Agree",
+   "es": "Aceptar",
+   "fr": "Accepter",
+   "de": "Zustimmen",
+   "it": "Accetta",
+   "pt-br": "Concordar",
+   "ru": "Принять",
+   "ja": "同意する"
+  },
+  "dl.ask.cancel": {
+   "en": "Cancel",
+   "es": "Cancelar",
+   "fr": "Annuler",
+   "de": "Abbrechen",
+   "it": "Annulla",
+   "pt-br": "Cancelar",
+   "ru": "Отмена",
+   "ja": "キャンセル"
+  },
   "dl.zip": {
    "en": "Download ZIP",
    "es": "Descargar ZIP",

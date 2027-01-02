@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Agreement from '../components/Agreement.astro';
 import { CURRENT_VERSION, termsPath, termsVersion, withLinks } from '../lib/terms';
 import { namesCCS } from '../lib/marks';
 import { t, tn, type Lang } from '../i18n';
@@ -28,12 +29,7 @@ const englishProps = lang === 'en' ? {} : { lang: 'en', class: 'in-english' };
 <English {...englishProps}>
 <div class="notice"><p class="nt">In short</p><p><b>{name}</b><br>{rights}</p>{notice.map((text) => <p>{withLinks(text).map(({ part, link }) => link ? <a href={part}>{part}</a> : part)}</p>)}</div>
 <div class="body agreement">
-<h2>{terms.title}</h2>
-<p class="vers">{terms.header[0]}</p>
-<p>{terms.header[1]}</p>
-{terms.sections.map((section) => (
-<Fragment><h3>{section.number}. {section.head}</h3>{section.paragraphs.map((text) => <p>{withLinks(text).map(({ part, link }) => link ? <a href={part}>{part}</a> : part)}</p>)}{section.items.length > 0 && <ol>{section.items.map((item) => <li><b>{item.mark}.</b><span>{withLinks(item.text).map(({ part, link }) => link ? <a href={part}>{part}</a> : part)}</span></li>)}</ol>}</Fragment>
-))}</div>
+<Agreement terms={terms} /></div>
 </English>
 </div></section>
 </Base>

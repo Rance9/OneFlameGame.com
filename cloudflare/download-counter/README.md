@@ -57,7 +57,7 @@ The game file, and any ZIP with it, never goes in this repository, in GitHub, or
 4. Open that exact ZIP in Classic Cart Studio. It should show one game, ignore the two text files, and give back a game file with the approved SHA-256. Playing it through is a separate check.
 5. Put the first printed record in `src/releases.js`, and run the tests.
 6. Upload the ZIP and the service: `node cloudflare/download-counter/deploy.mjs --zip <the ZIP> --apply`. It refuses a ZIP that isn't in `src/releases.js`.
-7. Put the second printed record in `src/data/release.json`, build the site, and look at the download page in every language. Commit, push, and check the live form: unticked, ticked, and without scripts. Compare the SHA-256 of the file it gives you with both records.
+7. Put the second printed record in `src/data/release.json`, build the site, and look at the download page in every language. Commit, push, and check the live form: unticked, ticked through the box of terms (Agree works only at the end of them), and without scripts. Compare the SHA-256 of the file it gives you with both records.
 8. Keep a private dated record: pictures of the terms, the notice and both states of the form, their text and SHA-256, the release and deployment IDs, the exact addresses, and the date, time and time zone. Keep nothing about the people who download.
 
 **To close a release:** set `src/data/release.json` back to `{"released":false}`, take the release out of `src/releases.js` or set its `open` to `false`, and run `deploy.mjs --apply`. The service stops at once. The ZIP can stay in the private bucket.
